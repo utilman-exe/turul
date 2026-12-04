@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="20dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <ScrollView
@@ -33,7 +33,7 @@
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:scaleType="centerCrop"
-                    android:src="@color/stryker_accent"
+                    android:src="@color/hud_text"
                     app:shapeAppearanceOverlay="@style/ShapeAppearance.News.Image" />
 
                 <LinearLayout
@@ -103,10 +103,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:backgroundTint="@color/stryker_accent"
+                        android:backgroundTint="@color/hud_text"
                         android:gravity="center"
                         android:text="Button 1"
-                        android:textColor="@color/light_contrast"
+                        android:textColor="@color/hud_surface_1"
                         android:visibility="gone"
                         app:cornerRadius="14dp" />
                 </LinearLayout>

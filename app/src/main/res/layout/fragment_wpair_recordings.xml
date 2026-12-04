@@ -49,13 +49,13 @@
             app:icon="@drawable/ic_renew"
             app:iconSize="16dp"
             app:iconTint="@color/grey"
-            app:strokeColor="@color/light_lite_contrast" />
+            app:strokeColor="@color/hud_hairline" />
     </LinearLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/light_lite_contrast" />
+        android:background="@color/hud_hairline" />
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -91,7 +91,7 @@
                     android:layout_height="40dp"
                     android:layout_gravity="center"
                     android:src="@drawable/save_outlined"
-                    app:tint="#3949AB" />
+                    app:tint="@color/hud_text" />
             </FrameLayout>
 
             <com.google.android.material.textview.MaterialTextView

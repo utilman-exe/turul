@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     android:fillViewport="true"
     android:scrollbars="none"
     tools:context=".vnc.VNCFragment">
@@ -41,10 +41,10 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -73,14 +73,14 @@
                             android:layout_height="24dp"
                             android:layout_gravity="center"
                             android:src="@drawable/vnc"
-                            app:tint="#5E35B1" />
+                            app:tint="@color/hud_text" />
 
                         <ProgressBar
                             android:id="@+id/vnc_status_spinner"
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:layout_gravity="center"
-                            android:indeterminateTint="#5E35B1"
+                            android:indeterminateTint="@color/hud_text"
                             android:visibility="gone" />
                     </FrameLayout>
 
@@ -136,8 +136,8 @@
                     android:layout_marginBottom="14dp"
                     android:indeterminate="true"
                     android:visibility="gone"
-                    app:indicatorColor="#5E35B1"
-                    app:trackColor="@color/light_lite_contrast"
+                    app:indicatorColor="@color/hud_text"
+                    app:trackColor="@color/hud_hairline"
                     app:trackCornerRadius="2dp" />
 
                 <com.google.android.material.textview.MaterialTextView
@@ -166,7 +166,7 @@
             android:letterSpacing="0.08"
             android:text="@string/vnc_section_stages"
             android:textAllCaps="true"
-            android:textColor="#AB47BC"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold"
             android:visibility="gone" />
@@ -176,10 +176,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -203,7 +203,7 @@
             android:letterSpacing="0.08"
             android:text="@string/vnc_section_log"
             android:textAllCaps="true"
-            android:textColor="#E53935"
+            android:textColor="@color/signal_crit"
             android:textSize="12sp"
             android:textStyle="bold"
             android:visibility="gone" />
@@ -226,7 +226,7 @@
             android:letterSpacing="0.08"
             android:text="CONNECTION"
             android:textAllCaps="true"
-            android:textColor="#5E35B1"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold"
             android:visibility="gone" />
@@ -236,10 +236,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -268,7 +268,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/lan"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -307,7 +307,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="66dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/vnc_copy_port_row"
@@ -330,7 +330,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/number"
-                        app:tint="#00897B" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -369,7 +369,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="66dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/vnc_copy_password_row"
@@ -392,7 +392,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/key"
-                        app:tint="#EF6C00" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -440,7 +440,7 @@
             android:letterSpacing="0.08"
             android:text="SETTINGS"
             android:textAllCaps="true"
-            android:textColor="@color/stryker_accent"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold"
             android:visibility="gone" />
@@ -517,16 +517,16 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="20dp"
-            android:backgroundTint="#5E35B1"
+            android:backgroundTint="@color/hud_text"
             android:text="Start VNC server"
-            android:textColor="@color/light_contrast"
+            android:textColor="@color/hud_surface_1"
             android:textSize="15sp"
             android:visibility="gone"
             app:cornerRadius="16dp"
             app:icon="@drawable/run"
             app:iconGravity="textStart"
             app:iconPadding="8dp"
-            app:iconTint="@color/light_contrast" />
+            app:iconTint="@color/hud_surface_1" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/change_passwd"
@@ -549,29 +549,29 @@
             android:layout_height="44dp"
             android:layout_marginTop="6dp"
             android:text="Uninstall VNC server"
-            android:textColor="@color/red"
+            android:textColor="@color/signal_crit"
             android:textSize="13sp"
             android:visibility="gone"
             app:icon="@drawable/delete"
             app:iconGravity="textStart"
             app:iconPadding="8dp"
-            app:iconTint="@color/red" />
+            app:iconTint="@color/signal_crit" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/install_vnc"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="20dp"
-            android:backgroundTint="#5E35B1"
+            android:backgroundTint="@color/hud_text"
             android:text="Install VNC server"
-            android:textColor="@color/light_contrast"
+            android:textColor="@color/hud_surface_1"
             android:textSize="15sp"
             android:visibility="gone"
             app:cornerRadius="16dp"
             app:icon="@drawable/download"
             app:iconGravity="textStart"
             app:iconPadding="8dp"
-            app:iconTint="@color/light_contrast" />
+            app:iconTint="@color/hud_surface_1" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -593,7 +593,7 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:src="@drawable/question"
-                    app:tint="@color/stryker_accent" />
+                    app:tint="@color/hud_text" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="0dp"

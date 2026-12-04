@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="20dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -33,7 +33,7 @@
                     android:layout_height="22dp"
                     android:layout_gravity="center"
                     android:src="@drawable/webscan"
-                    app:tint="#3949AB" />
+                    app:tint="@color/hud_text" />
             </FrameLayout>
 
             <com.google.android.material.textview.MaterialTextView
@@ -138,12 +138,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:backgroundTint="#3949AB"
+                android:backgroundTint="@color/hud_text"
                 android:text="@string/nuclei_dialog_start"
-                android:textColor="@color/light_contrast"
+                android:textColor="@color/hud_surface_1"
                 app:cornerRadius="14dp"
                 app:icon="@drawable/scanner"
-                app:iconTint="@color/light_contrast" />
+                app:iconTint="@color/hud_surface_1" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

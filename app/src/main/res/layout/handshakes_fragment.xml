@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/hs_refresh"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".handshakes.HandshakeStorage">
@@ -52,17 +52,17 @@
                 android:letterSpacing="0.08"
                 android:text="@string/hs_section_storage"
                 android:textAllCaps="true"
-                android:textColor="@color/stryker_accent"
+                android:textColor="@color/hud_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -137,7 +137,7 @@
                             app:iconGravity="textStart"
                             app:iconPadding="0dp"
                             app:iconSize="20dp"
-                            app:iconTint="@color/stryker_accent" />
+                            app:iconTint="@color/hud_text" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/hs_share_all_btn"
@@ -154,7 +154,7 @@
                             app:iconGravity="textStart"
                             app:iconPadding="0dp"
                             app:iconSize="20dp"
-                            app:iconTint="@color/stryker_accent" />
+                            app:iconTint="@color/hud_text" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/hs_refresh_btn"
@@ -169,7 +169,7 @@
                             app:iconGravity="textStart"
                             app:iconPadding="0dp"
                             app:iconSize="20dp"
-                            app:iconTint="@color/stryker_accent" />
+                            app:iconTint="@color/hud_text" />
                     </LinearLayout>
 
                     <View
@@ -177,7 +177,7 @@
                         android:layout_height="1dp"
                         android:layout_marginStart="14dp"
                         android:layout_marginEnd="14dp"
-                        android:background="@color/light_lite_contrast" />
+                        android:background="@color/hud_hairline" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -221,7 +221,7 @@
                             android:layout_width="1dp"
                             android:layout_height="36dp"
                             android:layout_gravity="center_vertical"
-                            android:background="@color/light_lite_contrast" />
+                            android:background="@color/hud_hairline" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -255,7 +255,7 @@
                             android:layout_width="1dp"
                             android:layout_height="36dp"
                             android:layout_gravity="center_vertical"
-                            android:background="@color/light_lite_contrast" />
+                            android:background="@color/hud_hairline" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -297,7 +297,7 @@
                 android:letterSpacing="0.08"
                 android:text="@string/hs_section_files"
                 android:textAllCaps="true"
-                android:textColor="#AB47BC"
+                android:textColor="@color/hud_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -306,10 +306,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:visibility="visible"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -357,10 +357,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:visibility="gone"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <androidx.recyclerview.widget.RecyclerView

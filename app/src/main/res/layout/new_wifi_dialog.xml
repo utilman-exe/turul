@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="12dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="24dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -28,7 +28,7 @@
                 android:layout_height="56dp"
                 android:layout_gravity="center"
                 android:src="@drawable/wifi"
-                app:tint="@color/stryker_accent" />
+                app:tint="@color/hud_text" />
         </FrameLayout>
 
         <com.google.android.material.textview.MaterialTextView
@@ -96,7 +96,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_outline_help"
-                    app:tint="@color/stryker_accent" />
+                    app:tint="@color/hud_text" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/additional_text"
@@ -148,7 +148,7 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="20dp"
-            android:backgroundTint="#FFEBEE"
+            android:backgroundTint="@color/hud_surface_2"
             android:checkable="true"
             app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
@@ -169,14 +169,14 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:src="@drawable/warning"
-                    app:tint="#C62828" />
+                    app:tint="@color/signal_crit" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="WPS LOCKED"
-                    android:textColor="#B71C1C"
+                    android:textColor="@color/signal_crit"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -225,7 +225,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:src="@drawable/magic_button"
-                                app:tint="@color/stryker_accent" />
+                                app:tint="@color/hud_text" />
 
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="wrap_content"
@@ -263,7 +263,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:src="@drawable/restart_alt"
-                                app:tint="@color/stryker_accent" />
+                                app:tint="@color/hud_text" />
 
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="wrap_content"
@@ -307,7 +307,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:src="@drawable/password"
-                                app:tint="@color/stryker_accent" />
+                                app:tint="@color/hud_text" />
 
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="wrap_content"
@@ -345,7 +345,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:src="@drawable/fiber_pin"
-                                app:tint="@color/stryker_accent" />
+                                app:tint="@color/hud_text" />
 
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="wrap_content"
@@ -383,7 +383,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/fiber_pin"
-                            app:tint="@color/stryker_accent" />
+                            app:tint="@color/hud_text" />
 
                         <com.google.android.material.textview.MaterialTextView
                             android:layout_width="wrap_content"
@@ -463,7 +463,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:src="@drawable/latest_wifi"
-                                app:tint="@color/stryker_accent" />
+                                app:tint="@color/hud_text" />
 
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="wrap_content"
@@ -501,7 +501,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:src="@drawable/unlock"
-                                app:tint="@color/stryker_accent" />
+                                app:tint="@color/hud_text" />
 
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="wrap_content"
@@ -546,7 +546,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:src="@drawable/key"
-                                app:tint="@color/stryker_accent" />
+                                app:tint="@color/hud_text" />
 
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="wrap_content"
@@ -584,7 +584,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:src="@drawable/deauth"
-                                app:tint="#C62828" />
+                                app:tint="@color/signal_crit" />
 
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="wrap_content"

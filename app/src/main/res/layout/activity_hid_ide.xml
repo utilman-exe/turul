@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     android:fitsSystemWindows="true">
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -14,14 +14,14 @@
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/light_contrast"
+            android:background="@color/hud_surface_1"
             app:elevation="0dp">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/ide_toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
-                android:background="@color/light_contrast"
+                android:background="@color/hud_surface_1"
                 app:contentInsetStartWithNavigation="0dp"
                 app:navigationIcon="@drawable/close"
                 app:navigationIconTint="@color/grey"
@@ -31,7 +31,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/light_contrast"
+                android:background="@color/hud_surface_1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingStart="16dp"
@@ -67,7 +67,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/light_contrast"
+                android:background="@color/hud_surface_1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingStart="16dp"
@@ -87,7 +87,7 @@
                     android:paddingEnd="10dp"
                     android:paddingBottom="5dp"
                     android:text="EMPTY"
-                    android:textColor="#EF6C00"
+                    android:textColor="@color/hud_text"
                     android:textSize="10sp"
                     android:textStyle="bold" />
 
@@ -135,14 +135,14 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/light_lite_contrast" />
+                android:background="@color/hud_hairline" />
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/ide_editor_scroll"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/light_contrast"
+            android:background="@color/hud_surface_1"
             android:fillViewport="true"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
@@ -168,7 +168,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
-            android:background="@color/light_contrast"
+            android:background="@color/hud_surface_1"
             android:elevation="6dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -206,7 +206,7 @@
                 android:enabled="false"
                 android:minWidth="0dp"
                 android:text="@string/hid_stop"
-                android:textColor="#C62828"
+                android:textColor="@color/signal_crit"
                 android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -214,7 +214,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:backgroundTint="#C62828"
+                android:backgroundTint="@color/signal_crit"
                 android:minWidth="0dp"
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp"
@@ -235,10 +235,10 @@
             android:layout_marginEnd="0dp"
             android:layout_marginBottom="56dp"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="8dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -289,8 +289,8 @@
                     android:layout_marginTop="6dp"
                     android:max="100"
                     android:progress="0"
-                    app:indicatorColor="#C62828"
-                    app:trackColor="@color/light_lite_contrast"
+                    app:indicatorColor="@color/signal_crit"
+                    app:trackColor="@color/hud_hairline"
                     app:trackCornerRadius="2dp" />
 
                 <androidx.core.widget.NestedScrollView
@@ -318,10 +318,10 @@
         android:layout_height="match_parent"
         android:layout_gravity="end"
         android:visibility="gone"
-        app:cardBackgroundColor="@color/light_contrast"
+        app:cardBackgroundColor="@color/hud_surface_1"
         app:cardCornerRadius="0dp"
         app:cardElevation="12dp"
-        app:strokeColor="@color/light_lite_contrast"
+        app:strokeColor="@color/hud_hairline"
         app:strokeWidth="1dp">
 
         <androidx.core.widget.NestedScrollView
@@ -371,7 +371,7 @@
                     android:paddingEnd="12dp"
                     android:paddingBottom="6dp"
                     android:text="PROBING…"
-                    android:textColor="#EF6C00"
+                    android:textColor="@color/hud_text"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
@@ -391,7 +391,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:backgroundTint="#1565C0"
+                    android:backgroundTint="@color/hud_text"
                     android:text="@string/ide_caps_open_arsenal"
                     android:textColor="@android:color/white"
                     android:visibility="gone"

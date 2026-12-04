@@ -8,10 +8,10 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="18dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -40,7 +40,7 @@
                     android:layout_gravity="center"
                     android:scaleType="fitCenter"
                     android:src="@drawable/wpair"
-                    app:tint="#3949AB" />
+                    app:tint="@color/hud_text" />
             </FrameLayout>
 
             <LinearLayout
@@ -139,7 +139,7 @@
                 android:paddingEnd="6dp"
                 android:paddingBottom="2dp"
                 android:text="@string/wpair_badge_pairing"
-                android:textColor="@color/stryker_accent"
+                android:textColor="@color/hud_text"
                 android:textSize="9sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
@@ -174,10 +174,10 @@
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"
                 android:text="@string/wpair_btn_test"
-                android:textColor="@color/stryker_accent"
+                android:textColor="@color/hud_text"
                 android:textSize="12sp"
                 app:cornerRadius="12dp"
-                app:strokeColor="@color/light_lite_contrast" />
+                app:strokeColor="@color/hud_hairline" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/wpair_btn_magic"
@@ -185,14 +185,14 @@
                 android:layout_height="42dp"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:backgroundTint="#3949AB"
+                android:backgroundTint="@color/hud_text"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:minHeight="0dp"
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"
                 android:text="@string/wpair_btn_magic"
-                android:textColor="@color/light_contrast"
+                android:textColor="@color/hud_surface_1"
                 android:textSize="12sp"
                 app:cornerRadius="12dp" />
 
@@ -210,7 +210,7 @@
                 app:icon="@drawable/expand_icon"
                 app:iconSize="16dp"
                 app:iconTint="@color/grey"
-                app:strokeColor="@color/light_lite_contrast" />
+                app:strokeColor="@color/hud_hairline" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

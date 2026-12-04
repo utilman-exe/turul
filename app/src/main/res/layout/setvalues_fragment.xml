@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     android:orientation="vertical"
     tools:context=".metasploit.SetValues">
 
@@ -47,10 +47,10 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -70,7 +70,7 @@
                             android:layout_height="22dp"
                             android:layout_gravity="center"
                             android:src="@drawable/rocket_launch"
-                            app:tint="#E53935" />
+                            app:tint="@color/signal_crit" />
                     </FrameLayout>
 
                     <LinearLayout
@@ -113,7 +113,7 @@
                             android:maxLines="1"
                             android:text=""
                             android:textColor="@color/grey"
-                            android:textColorLink="@color/stryker_accent"
+                            android:textColorLink="@color/hud_text"
                             android:textSize="11sp"
                             android:visibility="gone" />
                     </LinearLayout>
@@ -126,7 +126,7 @@
                 android:layout_height="4dp"
                 android:layout_marginTop="12dp"
                 android:indeterminate="true"
-                app:indicatorColor="@color/stryker_accent"
+                app:indicatorColor="@color/hud_text"
                 app:trackCornerRadius="2dp" />
 
             <com.google.android.material.textview.MaterialTextView
@@ -138,7 +138,7 @@
                 android:letterSpacing="0.08"
                 android:text="@string/msf_values_section_required"
                 android:textAllCaps="true"
-                android:textColor="@color/stryker_accent"
+                android:textColor="@color/hud_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -146,10 +146,10 @@
                 android:id="@+id/values_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -168,7 +168,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/light_contrast"
+        android:background="@color/hud_surface_1"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="12dp">
@@ -193,13 +193,13 @@
             android:layout_height="52dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:backgroundTint="#E53935"
+            android:backgroundTint="@color/signal_crit"
             android:text="@string/msf_values_launch"
-            android:textColor="@color/light_contrast"
+            android:textColor="@color/hud_surface_1"
             app:cornerRadius="14dp"
             app:icon="@drawable/rocket_launch"
             app:iconGravity="textStart"
             app:iconSize="18dp"
-            app:iconTint="@color/light_contrast" />
+            app:iconTint="@color/hud_surface_1" />
     </LinearLayout>
 </LinearLayout>

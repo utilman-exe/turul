@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="14dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <com.zalexdev.stryker.utils.NoNestedScrollView
@@ -46,7 +46,7 @@
                             android:layout_height="20dp"
                             android:layout_gravity="center"
                             android:src="@drawable/key"
-                            app:tint="#C62828" />
+                            app:tint="@color/signal_crit" />
                     </com.facebook.shimmer.ShimmerFrameLayout>
                 </FrameLayout>
 
@@ -131,10 +131,10 @@
                 android:layout_marginEnd="16dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -236,7 +236,7 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginEnd="16dp"
                 android:visibility="gone"
-                app:cardBackgroundColor="#0F0F0F"
+                app:cardBackgroundColor="@color/hud_base"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="0dp">
 

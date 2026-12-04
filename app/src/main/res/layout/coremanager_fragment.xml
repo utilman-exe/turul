@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cm_refresh"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".coremanger.CoreManager">
@@ -52,17 +52,17 @@
                 android:letterSpacing="0.08"
                 android:text="@string/tools_section_title"
                 android:textAllCaps="true"
-                android:textColor="#E53935"
+                android:textColor="@color/signal_crit"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -81,17 +81,17 @@
                 android:letterSpacing="0.08"
                 android:text="@string/core_mgr_section_source"
                 android:textAllCaps="true"
-                android:textColor="@color/stryker_accent"
+                android:textColor="@color/hud_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -119,7 +119,7 @@
                                 android:layout_height="22dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/storage"
-                                app:tint="@color/stryker_accent" />
+                                app:tint="@color/hud_text" />
                         </FrameLayout>
 
                         <LinearLayout
@@ -172,8 +172,8 @@
                         android:layout_marginStart="14dp"
                         android:layout_marginEnd="14dp"
                         android:indeterminate="true"
-                        app:indicatorColor="@color/stryker_accent"
-                        app:trackColor="@color/light_lite_contrast"
+                        app:indicatorColor="@color/hud_text"
+                        app:trackColor="@color/hud_hairline"
                         app:trackCornerRadius="2dp" />
 
                     <View
@@ -182,7 +182,7 @@
                         android:layout_marginStart="14dp"
                         android:layout_marginTop="14dp"
                         android:layout_marginEnd="14dp"
-                        android:background="@color/light_lite_contrast" />
+                        android:background="@color/hud_hairline" />
 
                     <com.google.android.material.chip.ChipGroup
                         android:id="@+id/cm_source_group"
@@ -230,17 +230,17 @@
                 android:letterSpacing="0.08"
                 android:text="@string/core_mgr_section_search"
                 android:textAllCaps="true"
-                android:textColor="#AB47BC"
+                android:textColor="@color/hud_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -256,7 +256,7 @@
                     app:boxCornerRadiusTopStart="14dp"
                     app:endIconDrawable="@drawable/search"
                     app:endIconMode="custom"
-                    app:endIconTint="@color/stryker_accent">
+                    app:endIconTint="@color/hud_text">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/search"
@@ -278,7 +278,7 @@
                 android:letterSpacing="0.08"
                 android:text="@string/core_mgr_section_packages"
                 android:textAllCaps="true"
-                android:textColor="@color/stryker_accent"
+                android:textColor="@color/hud_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -287,10 +287,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:visibility="gone"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -336,10 +336,10 @@
                 android:id="@+id/cm_list_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <androidx.recyclerview.widget.RecyclerView

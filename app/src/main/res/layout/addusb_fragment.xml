@@ -32,10 +32,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="14dp"
-        app:cardBackgroundColor="@color/light_contrast"
+        app:cardBackgroundColor="@color/hud_surface_1"
         app:cardCornerRadius="18dp"
         app:cardElevation="0dp"
-        app:strokeColor="@color/stryker_accent"
+        app:strokeColor="@color/hud_text"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -53,7 +53,7 @@
                 android:background="@drawable/settings_icon_bg"
                 android:padding="8dp"
                 android:src="@drawable/terminal"
-                app:tint="@color/stryker_accent" />
+                app:tint="@color/hud_text" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="0dp"
@@ -72,15 +72,15 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginBottom="14dp"
-        android:backgroundTint="@color/stryker_accent"
+        android:backgroundTint="@color/hud_text"
         android:text="@string/cmd_add_device"
-        android:textColor="@color/light_contrast"
+        android:textColor="@color/hud_surface_1"
         android:textSize="14sp"
         app:cornerRadius="18dp"
         app:icon="@drawable/usb"
         app:iconGravity="textStart"
         app:iconSize="22dp"
-        app:iconTint="@color/light_contrast" />
+        app:iconTint="@color/hud_surface_1" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/custom_list"

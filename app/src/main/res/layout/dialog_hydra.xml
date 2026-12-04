@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="14dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <com.zalexdev.stryker.utils.NoNestedScrollView
@@ -46,7 +46,7 @@
                             android:layout_height="20dp"
                             android:layout_gravity="center"
                             android:src="@drawable/key"
-                            app:tint="#E53935" />
+                            app:tint="@color/signal_crit" />
                     </com.facebook.shimmer.ShimmerFrameLayout>
                 </FrameLayout>
 
@@ -94,7 +94,7 @@
                 android:layout_height="1dp"
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
-                android:background="@color/light_lite_contrast" />
+                android:background="@color/hud_hairline" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="wrap_content"
@@ -464,7 +464,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="monospace"
                     android:text="16"
-                    android:textColor="#E53935"
+                    android:textColor="@color/signal_crit"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -479,10 +479,10 @@
                 android:value="16"
                 android:valueFrom="1"
                 android:valueTo="64"
-                app:thumbColor="#E53935"
-                app:tickColor="@color/light_lite_contrast"
-                app:trackColorActive="#E53935"
-                app:trackColorInactive="@color/light_lite_contrast" />
+                app:thumbColor="@color/signal_crit"
+                app:tickColor="@color/hud_hairline"
+                app:trackColorActive="@color/signal_crit"
+                app:trackColorInactive="@color/hud_hairline" />
 
             <com.google.android.material.chip.ChipGroup
                 android:layout_width="wrap_content"
@@ -518,8 +518,8 @@
                 android:layout_marginEnd="16dp"
                 android:indeterminate="true"
                 android:visibility="gone"
-                app:indicatorColor="#E53935"
-                app:trackColor="@color/light_lite_contrast"
+                app:indicatorColor="@color/signal_crit"
+                app:trackColor="@color/hud_hairline"
                 app:trackCornerRadius="2dp" />
 
             <com.google.android.material.card.MaterialCardView
@@ -530,7 +530,7 @@
                 android:layout_marginTop="14dp"
                 android:layout_marginEnd="16dp"
                 android:visibility="gone"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="0dp"
                 app:strokeColor="#43A047"
@@ -596,7 +596,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="monospace"
-                        android:textColor="#D4D4D4"
+                        android:textColor="@color/hud_text_dim"
                         android:textIsSelectable="true"
                         android:textSize="10sp" />
                 </com.zalexdev.stryker.utils.NoNestedScrollView>
@@ -615,15 +615,15 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:backgroundTint="#E53935"
+                    android:backgroundTint="@color/signal_crit"
                     android:maxLines="1"
                     android:text="@string/hydra_btn_launch"
-                    android:textColor="@color/light_contrast"
+                    android:textColor="@color/hud_surface_1"
                     app:cornerRadius="14dp"
                     app:icon="@drawable/rocket_launch"
                     app:iconGravity="textStart"
                     app:iconSize="18dp"
-                    app:iconTint="@color/light_contrast" />
+                    app:iconTint="@color/hud_surface_1" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/hydra_btn_stop"

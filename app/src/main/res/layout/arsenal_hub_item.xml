@@ -9,11 +9,11 @@
     android:background="?attr/selectableItemBackground"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
     app:rippleColor="#1A1565C0"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -37,7 +37,7 @@
                 android:layout_height="16dp"
                 android:layout_gravity="center"
                 android:src="@drawable/motion_blur"
-                app:tint="@color/stryker_accent" />
+                app:tint="@color/hud_text" />
         </FrameLayout>
 
         <LinearLayout
@@ -103,6 +103,6 @@
             android:background="@drawable/arsenal_icon_circle"
             android:padding="5dp"
             android:src="@drawable/rocket_launch"
-            app:tint="@color/stryker_accent" />
+            app:tint="@color/hud_text" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -52,7 +52,7 @@
                 android:layout_height="40dp"
                 app:icon="@drawable/share"
                 app:iconSize="18dp"
-                app:iconTint="@color/stryker_accent" />
+                app:iconTint="@color/hud_text" />
         </LinearLayout>
 
         <LinearLayout
@@ -84,7 +84,7 @@
                 android:paddingEnd="10dp"
                 android:paddingBottom="3dp"
                 android:text="DONE"
-                android:textColor="@color/green"
+                android:textColor="@color/signal_ok"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -97,8 +97,8 @@
             android:layout_marginTop="10dp"
             android:max="100"
             android:visibility="gone"
-            app:indicatorColor="#3949AB"
-            app:trackColor="@color/light_lite_contrast"
+            app:indicatorColor="@color/hud_text"
+            app:trackColor="@color/hud_hairline"
             app:trackCornerRadius="2dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -113,15 +113,15 @@
             android:textSize="12sp"
             app:icon="@drawable/terminal"
             app:iconSize="14dp"
-            app:iconTint="@color/stryker_accent" />
+            app:iconTint="@color/hud_text" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -161,7 +161,7 @@
             android:letterSpacing="0.08"
             android:text="FINDINGS"
             android:textAllCaps="true"
-            android:textColor="#3949AB"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -169,10 +169,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -303,14 +303,14 @@
                     android:layout_height="32dp"
                     android:layout_gravity="center"
                     android:src="@drawable/done"
-                    app:tint="@color/green" />
+                    app:tint="@color/signal_ok" />
 
                 <ProgressBar
                     android:id="@+id/report_empty_spinner"
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     android:layout_gravity="center"
-                    android:indeterminateTint="#3949AB"
+                    android:indeterminateTint="@color/hud_text"
                     android:visibility="gone" />
             </FrameLayout>
 

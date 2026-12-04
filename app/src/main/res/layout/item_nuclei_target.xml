@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="18dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -41,7 +41,7 @@
                     android:layout_height="22dp"
                     android:layout_gravity="center"
                     android:src="@drawable/webscan"
-                    app:tint="#3949AB" />
+                    app:tint="@color/hud_text" />
             </FrameLayout>
 
             <LinearLayout
@@ -84,7 +84,7 @@
                 android:paddingEnd="10dp"
                 android:paddingBottom="5dp"
                 android:text="DONE"
-                android:textColor="@color/green"
+                android:textColor="@color/signal_ok"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -96,8 +96,8 @@
             android:layout_marginTop="10dp"
             android:max="100"
             android:visibility="gone"
-            app:indicatorColor="#3949AB"
-            app:trackColor="@color/light_lite_contrast"
+            app:indicatorColor="@color/hud_text"
+            app:trackColor="@color/hud_hairline"
             app:trackCornerRadius="2dp" />
 
         <LinearLayout
@@ -141,12 +141,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/nuclei_action_stop"
-                android:textColor="@color/red"
+                android:textColor="@color/signal_crit"
                 android:textSize="12sp"
                 android:visibility="gone"
                 app:icon="@drawable/stop"
                 app:iconSize="14dp"
-                app:iconTint="@color/red" />
+                app:iconTint="@color/signal_crit" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/target_btn_rescan"

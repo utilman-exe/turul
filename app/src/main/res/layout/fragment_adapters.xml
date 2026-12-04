@@ -20,9 +20,9 @@
         app:boxCornerRadiusTopStart="15dp"
         app:endIconDrawable="@drawable/search"
         app:endIconMode="custom"
-        app:endIconTint="@color/stryker_accent"
+        app:endIconTint="@color/hud_text"
         app:startIconDrawable="@drawable/filter"
-        app:startIconTint="@color/stryker_accent">
+        app:startIconTint="@color/hud_text">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/search"

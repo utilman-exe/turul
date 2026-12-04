@@ -11,11 +11,11 @@
     android:background="?attr/selectableItemBackground"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
     app:rippleColor="#1A1565C0"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -85,7 +85,7 @@
                 android:background="@drawable/arsenal_icon_circle"
                 android:padding="5dp"
                 android:src="@drawable/add"
-                app:tint="@color/stryker_accent" />
+                app:tint="@color/hud_text" />
         </LinearLayout>
 
         <LinearLayout
@@ -120,7 +120,7 @@
                 android:paddingEnd="8dp"
                 android:paddingBottom="3dp"
                 android:text="remote"
-                android:textColor="#E65100"
+                android:textColor="@color/hud_text"
                 android:textSize="10sp"
                 android:textStyle="bold" />
         </LinearLayout>

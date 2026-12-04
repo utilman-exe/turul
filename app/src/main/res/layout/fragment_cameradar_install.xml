@@ -51,10 +51,10 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -131,7 +131,7 @@
                     android:indeterminate="true"
                     android:visibility="gone"
                     app:indicatorColor="@color/accent_geomac"
-                    app:trackColor="@color/light_lite_contrast"
+                    app:trackColor="@color/hud_hairline"
                     app:trackCornerRadius="2dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -156,10 +156,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -204,22 +204,22 @@
             android:backgroundTint="@color/accent_geomac"
             android:maxLines="1"
             android:text="@string/cameradar_btn_install"
-            android:textColor="@color/light_contrast"
+            android:textColor="@color/hud_surface_1"
             android:visibility="gone"
             app:cornerRadius="14dp"
             app:icon="@drawable/download"
             app:iconGravity="textStart"
             app:iconSize="18dp"
-            app:iconTint="@color/light_contrast" />
+            app:iconTint="@color/hud_surface_1" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="#F9A825"
+            app:strokeColor="@color/signal_warn"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -235,7 +235,7 @@
                     android:background="@drawable/settings_icon_bg"
                     android:padding="7dp"
                     android:src="@drawable/warning"
-                    app:tint="#F57C00" />
+                    app:tint="@color/hud_text" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="0dp"

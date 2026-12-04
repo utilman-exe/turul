@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     android:fillViewport="true"
     android:scrollbars="none"
     tools:context=".nuclei.InstallNuclei">
@@ -45,17 +45,17 @@
             android:letterSpacing="0.08"
             android:text="@string/nuclei_section_status"
             android:textAllCaps="true"
-            android:textColor="#3949AB"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -84,14 +84,14 @@
                             android:layout_height="24dp"
                             android:layout_gravity="center"
                             android:src="@drawable/webscan"
-                            app:tint="#3949AB" />
+                            app:tint="@color/hud_text" />
 
                         <ProgressBar
                             android:id="@+id/nuclei_status_spinner"
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:layout_gravity="center"
-                            android:indeterminateTint="#3949AB"
+                            android:indeterminateTint="@color/hud_text"
                             android:visibility="gone" />
                     </FrameLayout>
 
@@ -131,8 +131,8 @@
                     android:layout_marginBottom="14dp"
                     android:indeterminate="true"
                     android:visibility="gone"
-                    app:indicatorColor="#3949AB"
-                    app:trackColor="@color/light_lite_contrast"
+                    app:indicatorColor="@color/hud_text"
+                    app:trackColor="@color/hud_hairline"
                     app:trackCornerRadius="2dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -147,7 +147,7 @@
             android:letterSpacing="0.08"
             android:text="@string/nuclei_section_stages"
             android:textAllCaps="true"
-            android:textColor="#5E35B1"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold"
             android:visibility="gone" />
@@ -157,10 +157,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -184,7 +184,7 @@
             android:letterSpacing="0.08"
             android:text="@string/nuclei_section_log"
             android:textAllCaps="true"
-            android:textColor="#3949AB"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold"
             android:visibility="gone" />
@@ -202,25 +202,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:backgroundTint="#3949AB"
+            android:backgroundTint="@color/hud_text"
             android:maxLines="1"
             android:text="@string/nuclei_btn_install"
-            android:textColor="@color/light_contrast"
+            android:textColor="@color/hud_surface_1"
             android:visibility="gone"
             app:cornerRadius="14dp"
             app:icon="@drawable/download"
             app:iconGravity="textStart"
             app:iconSize="18dp"
-            app:iconTint="@color/light_contrast" />
+            app:iconTint="@color/hud_surface_1" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="#F9A825"
+            app:strokeColor="@color/signal_warn"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -236,7 +236,7 @@
                     android:background="@drawable/settings_icon_bg"
                     android:padding="7dp"
                     android:src="@drawable/warning"
-                    app:tint="#F57C00" />
+                    app:tint="@color/hud_text" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="0dp"

@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -27,7 +27,7 @@
             android:background="@drawable/settings_icon_bg"
             android:padding="9dp"
             android:src="@drawable/usb"
-            app:tint="@color/stryker_accent" />
+            app:tint="@color/hud_text" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -67,6 +67,6 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:padding="9dp"
             android:src="@drawable/delete"
-            app:tint="@color/red" />
+            app:tint="@color/signal_crit" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

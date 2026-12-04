@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     tools:context=".geomac.GeoMac">
 
     <org.osmdroid.views.MapView
@@ -16,12 +16,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="12dp"
-        app:cardBackgroundColor="@color/light_contrast"
+        app:cardBackgroundColor="@color/hud_surface_1"
         app:cardCornerRadius="20dp"
         app:cardElevation="2dp"
         app:layout_anchor="@id/geomap"
         app:layout_anchorGravity="top|center_horizontal"
-        app:strokeColor="@color/light_lite_contrast"
+        app:strokeColor="@color/hud_hairline"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -49,7 +49,7 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:src="@drawable/point"
-                        app:tint="#E53935" />
+                        app:tint="@color/signal_crit" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -85,7 +85,7 @@
                     android:layout_height="22dp"
                     android:indeterminate="true"
                     android:visibility="gone"
-                    app:indicatorColor="#E53935"
+                    app:indicatorColor="@color/signal_crit"
                     app:indicatorSize="22dp"
                     app:trackThickness="2dp" />
             </LinearLayout>
@@ -111,7 +111,7 @@
                     app:boxCornerRadiusTopStart="14dp"
                     app:endIconDrawable="@drawable/search"
                     app:endIconMode="custom"
-                    app:endIconTint="#E53935">
+                    app:endIconTint="@color/signal_crit">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/geomac_search"
@@ -188,10 +188,10 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
         android:layout_margin="14dp"
-        app:cardBackgroundColor="@color/light_contrast"
+        app:cardBackgroundColor="@color/hud_surface_1"
         app:cardCornerRadius="24dp"
         app:cardElevation="4dp"
-        app:strokeColor="@color/light_lite_contrast"
+        app:strokeColor="@color/hud_hairline"
         app:strokeWidth="1dp">
 
         <LinearLayout
@@ -213,14 +213,14 @@
                 app:icon="@drawable/expand_icon"
                 app:iconPadding="0dp"
                 app:iconSize="20dp"
-                app:iconTint="#E53935" />
+                app:iconTint="@color/signal_crit" />
 
             <View
                 android:layout_width="1dp"
                 android:layout_height="22dp"
                 android:layout_marginStart="6dp"
                 android:layout_marginEnd="6dp"
-                android:background="@color/light_lite_contrast" />
+                android:background="@color/hud_hairline" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/geomac_btn_import"
@@ -275,7 +275,7 @@
         android:layout_gravity="bottom|start"
         android:layout_marginStart="14dp"
         android:layout_marginBottom="22dp"
-        app:cardBackgroundColor="#0F0F0F"
+        app:cardBackgroundColor="@color/hud_base"
         app:cardCornerRadius="14dp"
         app:cardElevation="4dp">
 
@@ -289,7 +289,7 @@
             android:paddingEnd="10dp"
             android:paddingBottom="6dp"
             android:text="0"
-            android:textColor="#D4D4D4"
+            android:textColor="@color/hud_text_dim"
             android:textSize="11sp" />
     </com.google.android.material.card.MaterialCardView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     android:fillViewport="true"
     android:overScrollMode="never"
     android:scrollbars="none">
@@ -36,7 +36,7 @@
             android:letterSpacing="0.08"
             android:text="@string/about_section_links"
             android:textAllCaps="true"
-            android:textColor="@color/stryker_accent"
+            android:textColor="@color/hud_text"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -48,10 +48,10 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -71,7 +71,7 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:src="@drawable/webscan"
-                        app:tint="#1565C0" />
+                        app:tint="@color/hud_text" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -102,7 +102,7 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/arrow_right"
-                    app:tint="@color/light_lite_contrast" />
+                    app:tint="@color/hud_hairline" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -113,10 +113,10 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -136,7 +136,7 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:src="@drawable/github"
-                        app:tint="#3949AB" />
+                        app:tint="@color/hud_text" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -167,7 +167,7 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/arrow_right"
-                    app:tint="@color/light_lite_contrast" />
+                    app:tint="@color/hud_hairline" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -178,10 +178,10 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -232,7 +232,7 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/arrow_right"
-                    app:tint="@color/light_lite_contrast" />
+                    app:tint="@color/hud_hairline" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -243,10 +243,10 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -266,7 +266,7 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:src="@drawable/chat"
-                        app:tint="#00897B" />
+                        app:tint="@color/hud_text" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -297,7 +297,7 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/arrow_right"
-                    app:tint="@color/light_lite_contrast" />
+                    app:tint="@color/hud_hairline" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -311,7 +311,7 @@
             android:letterSpacing="0.08"
             android:text="@string/about_section_legal"
             android:textAllCaps="true"
-            android:textColor="@color/stryker_accent"
+            android:textColor="@color/hud_text"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -323,10 +323,10 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -346,7 +346,7 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:src="@drawable/shield"
-                        app:tint="#00897B" />
+                        app:tint="@color/hud_text" />
                 </FrameLayout>
 
                 <com.google.android.material.textview.MaterialTextView
@@ -363,7 +363,7 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/arrow_right"
-                    app:tint="@color/light_lite_contrast" />
+                    app:tint="@color/hud_hairline" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -374,10 +374,10 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -397,7 +397,7 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:src="@drawable/bolt"
-                        app:tint="#5E35B1" />
+                        app:tint="@color/hud_text" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -427,7 +427,7 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/arrow_right"
-                    app:tint="@color/light_lite_contrast" />
+                    app:tint="@color/hud_hairline" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

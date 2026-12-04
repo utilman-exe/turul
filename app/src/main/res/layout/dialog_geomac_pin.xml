@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="14dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -71,7 +71,7 @@
                 android:paddingTop="3dp"
                 android:paddingEnd="8dp"
                 android:paddingBottom="3dp"
-                android:textColor="#E53935"
+                android:textColor="@color/signal_crit"
                 android:textSize="10sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -81,7 +81,7 @@
             android:layout_height="1dp"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="10dp"
-            android:background="@color/light_lite_contrast" />
+            android:background="@color/hud_hairline" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -168,13 +168,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:backgroundTint="#FFEBEE"
+                android:backgroundTint="@color/hud_surface_2"
                 android:text="@string/geomac_pin_btn_delete"
-                android:textColor="#C62828"
+                android:textColor="@color/signal_crit"
                 app:cornerRadius="14dp"
                 app:icon="@drawable/delete"
                 app:iconSize="16dp"
-                app:iconTint="#C62828" />
+                app:iconTint="@color/signal_crit" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

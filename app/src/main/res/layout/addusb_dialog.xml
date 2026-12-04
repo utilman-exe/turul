@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="16dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -47,7 +47,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            app:cardBackgroundColor="@color/light_lite_contrast"
+            app:cardBackgroundColor="@color/hud_hairline"
             app:cardCornerRadius="14dp"
             app:cardElevation="0dp">
 
@@ -156,14 +156,14 @@
                 android:id="@+id/add_button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/stryker_accent"
+                android:backgroundTint="@color/hud_text"
                 android:text="@string/cmd_add"
-                android:textColor="@color/light_contrast"
+                android:textColor="@color/hud_surface_1"
                 app:cornerRadius="14dp"
                 app:icon="@drawable/add"
                 app:iconGravity="textStart"
                 app:iconSize="18dp"
-                app:iconTint="@color/light_contrast" />
+                app:iconTint="@color/hud_surface_1" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

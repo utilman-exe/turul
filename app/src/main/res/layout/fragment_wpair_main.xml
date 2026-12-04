@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     tools:context=".wpair.WpairFragment">
 
     <androidx.core.widget.NestedScrollView
@@ -45,10 +45,10 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -69,7 +69,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="@color/stryker_accent"
+                            android:textColor="@color/hud_text"
                             android:textSize="22sp"
                             android:textStyle="bold" />
 
@@ -85,7 +85,7 @@
                     <View
                         android:layout_width="1dp"
                         android:layout_height="match_parent"
-                        android:background="@color/light_lite_contrast" />
+                        android:background="@color/hud_hairline" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -99,7 +99,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="#C62828"
+                            android:textColor="@color/signal_crit"
                             android:textSize="22sp"
                             android:textStyle="bold" />
 
@@ -115,7 +115,7 @@
                     <View
                         android:layout_width="1dp"
                         android:layout_height="match_parent"
-                        android:background="@color/light_lite_contrast" />
+                        android:background="@color/hud_hairline" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -129,7 +129,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="#2E7D32"
+                            android:textColor="@color/signal_ok"
                             android:textSize="22sp"
                             android:textStyle="bold" />
 
@@ -204,7 +204,7 @@
                     android:letterSpacing="0.06"
                     android:text="@string/wpair_section_devices"
                     android:textAllCaps="true"
-                    android:textColor="@color/stryker_accent"
+                    android:textColor="@color/hud_text"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
@@ -218,7 +218,7 @@
                     app:icon="@drawable/terminal"
                     app:iconSize="16dp"
                     app:iconTint="@color/grey"
-                    app:strokeColor="@color/light_lite_contrast" />
+                    app:strokeColor="@color/hud_hairline" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/wpair_recordings_btn"
@@ -230,7 +230,7 @@
                     app:icon="@drawable/save_outlined"
                     app:iconSize="16dp"
                     app:iconTint="@color/grey"
-                    app:strokeColor="@color/light_lite_contrast" />
+                    app:strokeColor="@color/hud_hairline" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/wpair_clear_btn"
@@ -241,7 +241,7 @@
                     app:icon="@drawable/delete"
                     app:iconSize="16dp"
                     app:iconTint="@color/grey"
-                    app:strokeColor="@color/light_lite_contrast" />
+                    app:strokeColor="@color/hud_hairline" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
@@ -271,7 +271,7 @@
                         android:layout_height="40dp"
                         android:layout_gravity="center"
                         android:src="@drawable/wpair"
-                        app:tint="#3949AB" />
+                        app:tint="@color/hud_text" />
                 </FrameLayout>
 
                 <com.google.android.material.textview.MaterialTextView
@@ -305,8 +305,8 @@
         android:layout_margin="20dp"
         android:contentDescription="@string/wpair_fab_scan"
         android:text="@string/wpair_fab_scan"
-        android:textColor="@color/light_contrast"
-        app:backgroundTint="#3949AB"
+        android:textColor="@color/hud_surface_1"
+        app:backgroundTint="@color/hud_text"
         app:icon="@drawable/scanner"
-        app:iconTint="@color/light_contrast" />
+        app:iconTint="@color/hud_surface_1" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

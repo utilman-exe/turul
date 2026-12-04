@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     android:orientation="vertical"
     tools:context=".utils.LicenseActivity">
 
@@ -12,7 +12,7 @@
         android:id="@+id/license_toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/light_contrast"
+        android:background="@color/hud_surface_1"
         app:navigationIcon="@drawable/ic_arrow_back"
         app:navigationIconTint="?android:attr/textColorPrimary"
         app:title="@string/about_oss_licenses_label"
