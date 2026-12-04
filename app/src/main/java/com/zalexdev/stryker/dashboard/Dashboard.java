@@ -1170,11 +1170,22 @@ public class Dashboard extends Fragment {
         populateBluetooth(view);
     }
 
+    // Command Deck radars are a one-shot snapshot taken once per app launch, not a
+    // continuous scan on every return to Home. Cache the first results statically and
+    // re-render them on later visits; the standalone Signal/Bluetooth radar tools are
+    // the place for live, continuous scanning.
+    private static java.util.List<android.net.wifi.ScanResult> sWifiSnapshot;
+    private static java.util.List<android.bluetooth.le.ScanResult> sBtSnapshot;
+
     private void populateNearbyWireless(View view) {
         android.widget.LinearLayout list = view.findViewById(R.id.home_ap_list);
         com.zalexdev.stryker.utils.RadarView radar = view.findViewById(R.id.home_radar);
         TextView mAps = view.findViewById(R.id.home_m_aps);
         if (list == null) return;
+        if (sWifiSnapshot != null) {              // already scanned this launch — reuse it
+            renderWifi(list, radar, mAps, sWifiSnapshot);
+            return;
+        }
         list.removeAllViews();
         java.util.List<android.net.wifi.ScanResult> results;
         try {
@@ -1189,9 +1200,16 @@ public class Dashboard extends Fragment {
             if (radar != null) radar.clear();
             return;
         }
+        sWifiSnapshot = results;
+        renderWifi(list, radar, mAps, results);
+    }
+
+    private void renderWifi(android.widget.LinearLayout list,
+                            com.zalexdev.stryker.utils.RadarView radar,
+                            TextView mAps,
+                            java.util.List<android.net.wifi.ScanResult> results) {
+        list.removeAllViews();
         java.util.Collections.sort(results, (a, b) -> b.level - a.level);
-        int open = 0;
-        for (android.net.wifi.ScanResult r : results) if (isOpen(r)) open++;
         if (mAps != null) mAps.setText(String.valueOf(results.size()));
         if (radar != null) radar.setNetworks(toRadarBlips(results));
         int shown = Math.min(4, results.size());
@@ -1278,6 +1296,10 @@ public class Dashboard extends Fragment {
         android.widget.LinearLayout list = view.findViewById(R.id.home_bt_list);
         final com.zalexdev.stryker.utils.RadarView radar = view.findViewById(R.id.home_bt_radar);
         if (list == null) return;
+        if (sBtSnapshot != null) {                // already scanned this launch — reuse it
+            renderBluetooth(list, radar, sBtSnapshot);
+            return;
+        }
         list.removeAllViews();
         if (radar != null) radar.clear();
         android.bluetooth.BluetoothManager bm = (android.bluetooth.BluetoothManager)
@@ -1317,7 +1339,8 @@ public class Dashboard extends Fragment {
         list.postDelayed(() -> {
             try { scanner.stopScan(btCallback); } catch (Throwable ignored) {}
             if (!isAdded() || getContext() == null) return; // fragment left before scan finished
-            renderBluetooth(list, radar, new java.util.ArrayList<>(found.values()));
+            sBtSnapshot = new java.util.ArrayList<>(found.values());
+            renderBluetooth(list, radar, sBtSnapshot);
         }, 5000);
     }
 
