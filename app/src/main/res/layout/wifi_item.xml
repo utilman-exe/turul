@@ -32,7 +32,7 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:src="@drawable/wifi"
-                app:tint="@color/stryker_accent" />
+                app:tint="@color/hud_text" />
         </FrameLayout>
 
         <LinearLayout
@@ -66,14 +66,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:background="@drawable/chip_pill_bg"
-                    android:backgroundTint="#D2F1E7"
+                    android:backgroundTint="@color/hud_surface_2"
                     android:letterSpacing="0.04"
                     android:paddingStart="5dp"
                     android:paddingTop="1dp"
                     android:paddingEnd="5dp"
                     android:paddingBottom="1dp"
                     android:text="@string/wifi_chip_wps"
-                    android:textColor="#00695C"
+                    android:textColor="@color/hud_text_dim"
                     android:textSize="9sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -84,14 +84,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:background="@drawable/chip_pill_bg"
-                    android:backgroundTint="#FFD7DA"
+                    android:backgroundTint="@color/hud_surface_2"
                     android:letterSpacing="0.04"
                     android:paddingStart="5dp"
                     android:paddingTop="1dp"
                     android:paddingEnd="5dp"
                     android:paddingBottom="1dp"
                     android:text="@string/wifi_chip_lock"
-                    android:textColor="#B71C1C"
+                    android:textColor="@color/hud_text_dim"
                     android:textSize="9sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -102,14 +102,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:background="@drawable/chip_pill_bg"
-                    android:backgroundTint="#FFE0B2"
+                    android:backgroundTint="@color/hud_surface_2"
                     android:letterSpacing="0.04"
                     android:paddingStart="5dp"
                     android:paddingTop="1dp"
                     android:paddingEnd="5dp"
                     android:paddingBottom="1dp"
                     android:text="@string/wifi_chip_pixie"
-                    android:textColor="#E65100"
+                    android:textColor="@color/signal_warn"
                     android:textSize="9sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -120,14 +120,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:background="@drawable/chip_pill_bg"
-                    android:backgroundTint="#D7EFD9"
+                    android:backgroundTint="@color/hud_surface_2"
                     android:letterSpacing="0.04"
                     android:paddingStart="5dp"
                     android:paddingTop="1dp"
                     android:paddingEnd="5dp"
                     android:paddingBottom="1dp"
                     android:text="@string/wifi_chip_key"
-                    android:textColor="#1B5E20"
+                    android:textColor="@color/signal_ok"
                     android:textSize="9sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -138,7 +138,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:background="@drawable/chip_pill_bg"
-                    android:backgroundTint="@color/light_lite_contrast"
+                    android:backgroundTint="@color/hud_hairline"
                     android:letterSpacing="0.04"
                     android:paddingStart="5dp"
                     android:paddingTop="1dp"
@@ -215,5 +215,5 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginStart="68dp"
-        android:background="@color/light_lite_contrast" />
+        android:background="@color/hud_hairline" />
 </LinearLayout>

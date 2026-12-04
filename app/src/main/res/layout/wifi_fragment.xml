@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     app:overlay_openingAnimationDurationMs="300"
     tools:context=".wifi.Wifi">
 
@@ -57,17 +57,17 @@
                     android:letterSpacing="0.08"
                     android:text="@string/wifi_section_status"
                     android:textAllCaps="true"
-                    android:textColor="@color/stryker_accent"
+                    android:textColor="@color/hud_text"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/light_contrast"
+                    app:cardBackgroundColor="@color/hud_surface_1"
                     app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
-                    app:strokeColor="@color/light_lite_contrast"
+                    app:strokeColor="@color/hud_hairline"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -99,7 +99,7 @@
                                     android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:src="@drawable/wifi"
-                                    app:tint="@color/stryker_accent" />
+                                    app:tint="@color/hud_text" />
                             </FrameLayout>
 
                             <LinearLayout
@@ -168,8 +168,8 @@
                             android:layout_marginStart="14dp"
                             android:layout_marginEnd="14dp"
                             android:indeterminate="true"
-                            app:indicatorColor="@color/stryker_accent"
-                            app:trackColor="@color/light_lite_contrast"
+                            app:indicatorColor="@color/hud_text"
+                            app:trackColor="@color/hud_hairline"
                             app:trackCornerRadius="2dp" />
 
                         <View
@@ -178,7 +178,7 @@
                             android:layout_marginStart="14dp"
                             android:layout_marginTop="14dp"
                             android:layout_marginEnd="14dp"
-                            android:background="@color/light_lite_contrast" />
+                            android:background="@color/hud_hairline" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -222,7 +222,7 @@
                                 android:layout_width="1dp"
                                 android:layout_height="36dp"
                                 android:layout_gravity="center_vertical"
-                                android:background="@color/light_lite_contrast" />
+                                android:background="@color/hud_hairline" />
 
                             <LinearLayout
                                 android:layout_width="0dp"
@@ -256,7 +256,7 @@
                                 android:layout_width="1dp"
                                 android:layout_height="36dp"
                                 android:layout_gravity="center_vertical"
-                                android:background="@color/light_lite_contrast" />
+                                android:background="@color/hud_hairline" />
 
                             <LinearLayout
                                 android:layout_width="0dp"
@@ -298,7 +298,7 @@
                     android:letterSpacing="0.08"
                     android:text="@string/wifi_section_networks"
                     android:textAllCaps="true"
-                    android:textColor="#AB47BC"
+                    android:textColor="@color/hud_text"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -306,10 +306,10 @@
                     android:id="@+id/wifi_empty_card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/light_contrast"
+                    app:cardBackgroundColor="@color/hud_surface_1"
                     app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
-                    app:strokeColor="@color/light_lite_contrast"
+                    app:strokeColor="@color/hud_hairline"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -358,13 +358,13 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="16dp"
                             android:text="@string/wifi_retry"
-                            android:textColor="@color/stryker_accent"
+                            android:textColor="@color/hud_text"
                             android:visibility="gone"
                             app:cornerRadius="14dp"
                             app:icon="@drawable/update"
                             app:iconGravity="textStart"
                             app:iconSize="18dp"
-                            app:iconTint="@color/stryker_accent" />
+                            app:iconTint="@color/hud_text" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -373,10 +373,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:visibility="gone"
-                    app:cardBackgroundColor="@color/light_contrast"
+                    app:cardBackgroundColor="@color/hud_surface_1"
                     app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
-                    app:strokeColor="@color/light_lite_contrast"
+                    app:strokeColor="@color/hud_hairline"
                     app:strokeWidth="1dp">
 
                     <androidx.recyclerview.widget.RecyclerView

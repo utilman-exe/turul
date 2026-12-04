@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="12dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -246,7 +246,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="monospace"
                     android:padding="10dp"
-                    android:textColor="#D7DAE0"
+                    android:textColor="@color/hud_text_dim"
                     android:textIsSelectable="true"
                     android:textSize="10sp" />
             </ScrollView>
@@ -267,7 +267,7 @@
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/stryker_accent_contrast"
+                android:textColor="@color/hud_text"
                 android:visibility="gone"
                 app:cornerRadius="14dp" />
 
@@ -281,26 +281,26 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:backgroundTint="@color/green"
-                android:textColor="@color/light_contrast"
+                android:backgroundTint="@color/signal_ok"
+                android:textColor="@color/hud_surface_1"
                 android:visibility="gone"
                 app:cornerRadius="14dp"
                 app:iconGravity="textStart"
                 app:iconSize="18dp"
-                app:iconTint="@color/light_contrast" />
+                app:iconTint="@color/hud_surface_1" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/attack_stop"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/red"
+                android:backgroundTint="@color/signal_crit"
                 android:text="@string/stop"
-                android:textColor="@color/light_contrast"
+                android:textColor="@color/hud_surface_1"
                 app:cornerRadius="14dp"
                 app:icon="@drawable/stop"
                 app:iconGravity="textStart"
                 app:iconSize="18dp"
-                app:iconTint="@color/light_contrast" />
+                app:iconTint="@color/hud_surface_1" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

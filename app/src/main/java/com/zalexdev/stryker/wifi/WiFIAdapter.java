@@ -273,13 +273,13 @@ public class WiFIAdapter extends RecyclerView.Adapter<WiFIAdapter.ViewHolder> {
             adapter.wifi_model.setText(context.getString(R.string.wifi_card_model, wifi.getModel()));
             if (wifi.isVulnVerified()) {
                 adapter.pixie_mark.setText(R.string.wifi_chip_pixie_verified);
-                adapter.pixie_mark.setBackgroundTintList(ColorStateList.valueOf(0xFFE65100));
-                adapter.pixie_mark.setTextColor(0xFFFFFFFF);
+                adapter.pixie_mark.setBackgroundTintList(ColorStateList.valueOf(0xFFFFB020));
+                adapter.pixie_mark.setTextColor(0xFF000000);
                 adapter.pixie_mark.setVisibility(View.VISIBLE);
             } else if (wifi.isVulnerable()) {
                 adapter.pixie_mark.setText(R.string.wifi_chip_pixie);
-                adapter.pixie_mark.setBackgroundTintList(ColorStateList.valueOf(0xFFFFE0B2));
-                adapter.pixie_mark.setTextColor(0xFFE65100);
+                adapter.pixie_mark.setBackgroundTintList(ColorStateList.valueOf(0xFF141518));
+                adapter.pixie_mark.setTextColor(0xFFFFB020);
                 adapter.pixie_mark.setVisibility(View.VISIBLE);
             }
         }
