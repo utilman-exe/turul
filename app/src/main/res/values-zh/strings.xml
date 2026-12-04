@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StrykerOSS</string>
+    <string name="app_name">Turul</string>
     <string name="install">安装</string>
     <string name="install2">核心加载中</string>
     <string name="install3">正在安装核心</string>
@@ -82,14 +82,14 @@
     <string name="exploit_wizard">漏洞利用向导</string>
     <string name="exploit_wizard_step_1_of_2">漏洞利用向导（第 1 步，共 2 步）</string>
     <string name="arguments">参数</string>
-    <string name="allowed_shortcuts_n_ip_ip_address_n_port_port_n_gw_gateway_n_mask_subnet_mask_n_mac_mac_address_n_ncustom_shortcuts_n_customtext_app_will_ask_you_to_enter_variable_manually">快捷变量：\n{IP} — IP 地址\n{PORT} — 端口\n{GW} — 网关\n{MASK} — 子网掩码\n{MAC} — MAC 地址\n\n自定义：\n{CUSTOMTEXT} — Stryker 会在启动前询问其值</string>
+    <string name="allowed_shortcuts_n_ip_ip_address_n_port_port_n_gw_gateway_n_mask_subnet_mask_n_mac_mac_address_n_ncustom_shortcuts_n_customtext_app_will_ask_you_to_enter_variable_manually">快捷变量：\n{IP} — IP 地址\n{PORT} — 端口\n{GW} — 网关\n{MASK} — 子网掩码\n{MAC} — MAC 地址\n\n自定义：\n{CUSTOMTEXT} — Turul 会在启动前询问其值</string>
     <string name="example_n_myexploit_t_ip_p_port_threads_n_n_n_n_works_as_customtext_and_you_will_be_able_to_enter_it_before_scan_starts">示例：\n./myexploit -t {IP} -p {PORT} --threads {N}\n\n{N} 的作用类似 {CUSTOMTEXT} — 在扫描开始前输入它。</string>
     <string name="exploit_wizard_step_2_of_2">漏洞利用向导（第 2 步，共 2 步）</string>
     <string name="title">标题</string>
     <string name="successful_pattern">成功匹配模式</string>
     <string name="how_it_works_nenter_message_or_part_of_it_which_script_displays_on_success_result_if_no_msg_found_result_marked_as_failed">输入脚本成功时打印的消息，或其中一部分。没有匹配则该次运行标记为失败。</string>
     <string name="example_n_exploit_successful_marked_as_good_result_nif_no_such_msg_failed">示例：\n[vuln] Target vulnerable — 标记为成功。\n无匹配 — 标记为失败。</string>
-    <string name="error_mount">挂载失败。请检查 Stryker 文件夹是否存在。</string>
+    <string name="error_mount">挂载失败。请检查 Turul 文件夹是否存在。</string>
     <string name="exploit_list">漏洞利用列表</string>
     <string name="enter_mac">输入 MAC 地址</string>
     <string name="captured_be_here">捕获的握手包将在这里！</string>
@@ -125,7 +125,7 @@
     <string name="permissions_is_not_granted">未授予权限</string>
     <string name="permissions_check_again">重新检查</string>
     <string name="device_is_not_supported">您的设备不受支持。</string>
-    <string name="support_only_64bit">Stryker 需要 64 位设备。</string>
+    <string name="support_only_64bit">Turul 需要 64 位设备。</string>
     <string name="notification_channel_updater">更新程序</string>
     <string name="downloading_core">正在下载核心…</string>
     <string name="installing_core">正在安装核心…</string>
@@ -149,7 +149,7 @@
     <string name="error">错误</string>
     <string name="ok">确定</string>
     <string name="settings_title">设置</string>
-    <string name="settings_subtitle">自定义 Stryker 以适应您的工作流</string>
+    <string name="settings_subtitle">自定义 Turul 以适应您的工作流</string>
     <string name="settings_section_wifi">WiFi</string>
     <string name="settings_section_local">本地网络</string>
     <string name="settings_section_privacy">隐私</string>
@@ -178,16 +178,16 @@
     <string name="settings_logs_title">显示调试日志</string>
     <string name="settings_logs_subtitle">打开应用内日志查看器</string>
     <string name="settings_unmount_title">卸载 chroot</string>
-    <string name="settings_unmount_subtitle">分离 Stryker 环境并关闭应用</string>
+    <string name="settings_unmount_subtitle">分离 Turul 环境并关闭应用</string>
     <string name="settings_unmount_confirm_title">卸载 chroot 吗？</string>
-    <string name="settings_unmount_confirm_message">Stryker 将关闭。chroot 会在下次启动时重新挂载。</string>
+    <string name="settings_unmount_confirm_message">Turul 将关闭。chroot 会在下次启动时重新挂载。</string>
     <string name="settings_unmount_success">已卸载</string>
     <string name="settings_unmount_failed">卸载失败 — 可能仍有进程在使用它</string>
-    <string name="settings_delete_title">删除 Stryker</string>
+    <string name="settings_delete_title">删除 Turul</string>
     <string name="settings_delete_subtitle">清除 chroot 并卸载应用</string>
-    <string name="settings_delete_confirm_title">删除 Stryker 吗？</string>
-    <string name="settings_delete_confirm_message">将删除 chroot 和其中的所有工具、全部应用数据、已保存的网络和设置，然后卸载 Stryker。此操作无法撤销。</string>
-    <string name="settings_delete_progress_title">正在删除 Stryker</string>
+    <string name="settings_delete_confirm_title">删除 Turul 吗？</string>
+    <string name="settings_delete_confirm_message">将删除 chroot 和其中的所有工具、全部应用数据、已保存的网络和设置，然后卸载 Turul。此操作无法撤销。</string>
+    <string name="settings_delete_progress_title">正在删除 Turul</string>
     <string name="settings_delete_step_unmount">正在卸载 chroot</string>
     <string name="settings_delete_step_wipe">正在擦除 /data/local/stryker</string>
     <string name="settings_delete_step_uninstall">正在卸载应用</string>
@@ -796,7 +796,7 @@
     <string name="settings_geo_satellite_subtitle">将地图背景切换为 USGS 卫星图像 (资源占用大)</string>
     <string name="settings_section_msf">Metasploit</string>
     <string name="settings_msf_autostart_title">启动时运行</string>
-    <string name="settings_msf_autostart_subtitle">Stryker 启动时引导 Metasploit 框架 (使用额外内存)</string>
+    <string name="settings_msf_autostart_subtitle">Turul 启动时引导 Metasploit 框架 (使用额外内存)</string>
     <string name="settings_msf_stop_title">停止 Metasploit</string>
     <string name="settings_msf_stop_subtitle">终止运行的 msfconsole 进程以释放内存</string>
     <string name="settings_msf_stop_toast">正在停止 Metasploit…</string>
@@ -928,7 +928,7 @@
     <string name="wpair_status_patched">已修补</string>
     <string name="wpair_status_error">错误</string>
     <string name="wpair_status_paired">已配对</string>
-    <string name="about_title_label" translatable="false">StrykerOSS</string>
+    <string name="about_title_label" translatable="false">Turul</string>
     <string name="about_tagline">一个免费且开源的移动渗透测试套件，仅供授权测试。</string>
     <string name="about_pill_oss">开源</string>
     <string name="about_pill_root">Root 驱动</string>
@@ -954,10 +954,10 @@
     <string name="about_link_github_url" translatable="false">github.com/zalexdev/strykerapp</string>
     <string name="about_oss_licenses_label">开源许可证</string>
     <string name="license_subtitle">基于这些开源项目构建。点按任一条目查看其源码。</string>
-    <string name="about_footer">StrykerOSS — 自由软件 (GNU GPL v3.0) — 仅限授权测试</string>
+    <string name="about_footer">Turul — 自由软件 (GNU GPL v3.0) — 仅限授权测试</string>
     <string name="shortcut_terminal_short">终端</string>
-    <string name="shortcut_terminal_long">打开 Stryker 终端</string>
-    <string name="terminal_launcher_label" translatable="false">Stryker 终端</string>
+    <string name="shortcut_terminal_long">打开 Turul 终端</string>
+    <string name="terminal_launcher_label" translatable="false">Turul 终端</string>
     <string name="mac_title">MAC 更改器</string>
     <string name="mac_subtitle">欺骗或恢复任何无线接口的硬件地址。</string>
     <string name="mac_iface_sub_idle">点击接口下拉菜单进行切换</string>
@@ -1246,7 +1246,7 @@
     <string name="vm_stats_cpu">虚拟机 CPU</string>
     <string name="vm_stats_ram">虚拟机 RAM</string>
     <string name="vm_boot_elapsed">%1$02d:%2$02d</string>
-    <string name="local_location_rationale">位置权限让 Stryker 读取 BSSID，从而在扫描结果中显示路由器 MAC 和厂商。</string>
+    <string name="local_location_rationale">位置权限让 Turul 读取 BSSID，从而在扫描结果中显示路由器 MAC 和厂商。</string>
     <string name="vm_stat_cpu">CPU 负载</string>
     <string name="vm_stat_ram">内存</string>
     <string name="vm_stat_placeholder">—</string>
@@ -1302,7 +1302,7 @@
     <string name="vm_usb_pick_title">USB 设备</string>
     <string name="welcome_cta">开始使用</string>
     <string name="welcome_subtitle">用手机做渗透测试。</string>
-    <string name="welcome_title">StrykerOSS</string>
+    <string name="welcome_title">Turul</string>
     <string name="wifi_pin_source">PIN 码从哪里来？</string>
     <string name="wifi_pin_source_generated">为此 BSSID 生成</string>
     <string name="wifi_pin_source_wordlist">来自 PIN 码字典</string>

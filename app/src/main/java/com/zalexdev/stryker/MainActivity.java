@@ -151,7 +151,7 @@ public class MainActivity extends AppCompatActivity {
             int id = item.getItemId();
             if (id == R.id.nav_home) {
                 if (landed) receiver.changeFragment(R.id.dasboard_item);
-                if (logo != null) logo.setText("StrykerOSS");
+                if (logo != null) logo.setText("Turul");
                 updateBackAffordance();
                 return true;
             } else if (id == R.id.nav_tools) {
@@ -607,7 +607,7 @@ public class MainActivity extends AppCompatActivity {
     private void goHome() {
         receiver.changeFragment(R.id.dasboard_item);
         if (bottomNav != null) bottomNav.setSelectedItemId(R.id.nav_home);
-        if (logo != null) logo.setText("StrykerOSS");
+        if (logo != null) logo.setText("Turul");
         updateBackAffordance();
     }
 
@@ -680,7 +680,7 @@ public class MainActivity extends AppCompatActivity {
         @SuppressLint("SetTextI18n")
         @Override
         public void restoreTitle() {
-            logo.setText("StrykerOSS");
+            logo.setText("Turul");
         }
 
         @Override

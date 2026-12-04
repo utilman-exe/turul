@@ -25,7 +25,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:text="StrykerOSS"
+        android:text="Turul"
         android:textAppearance="@style/TextAppearance.Stryker.Brand" />
 
     <TextView

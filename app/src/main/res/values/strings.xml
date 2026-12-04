@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">StrykerOSS</string>
+    <string name="app_name">Turul</string>
     <string name="install">Install</string>
     <string name="install2">Core loading</string>
     <string name="install3">Installing the Core</string>
@@ -82,14 +82,14 @@
     <string name="exploit_wizard">Exploit Wizard</string>
     <string name="exploit_wizard_step_1_of_2">Exploit Wizard (Step 1 of 2)</string>
     <string name="arguments">Arguments</string>
-    <string name="allowed_shortcuts_n_ip_ip_address_n_port_port_n_gw_gateway_n_mask_subnet_mask_n_mac_mac_address_n_ncustom_shortcuts_n_customtext_app_will_ask_you_to_enter_variable_manually">Shortcuts:\n{IP} — IP address\n{PORT} — port\n{GW} — gateway\n{MASK} — subnet mask\n{MAC} — MAC address\n\nCustom:\n{CUSTOMTEXT} — Stryker asks for the value before launch</string>
+    <string name="allowed_shortcuts_n_ip_ip_address_n_port_port_n_gw_gateway_n_mask_subnet_mask_n_mac_mac_address_n_ncustom_shortcuts_n_customtext_app_will_ask_you_to_enter_variable_manually">Shortcuts:\n{IP} — IP address\n{PORT} — port\n{GW} — gateway\n{MASK} — subnet mask\n{MAC} — MAC address\n\nCustom:\n{CUSTOMTEXT} — Turul asks for the value before launch</string>
     <string name="example_n_myexploit_t_ip_p_port_threads_n_n_n_n_works_as_customtext_and_you_will_be_able_to_enter_it_before_scan_starts">Example:\n./myexploit -t {IP} -p {PORT} --threads {N}\n\n{N} works like {CUSTOMTEXT} — enter it before the scan starts.</string>
     <string name="exploit_wizard_step_2_of_2">Exploit Wizard (Step 2 of 2)</string>
     <string name="title">Title</string>
     <string name="successful_pattern">successful pattern</string>
     <string name="how_it_works_nenter_message_or_part_of_it_which_script_displays_on_success_result_if_no_msg_found_result_marked_as_failed">Enter the message the script prints on success, or part of it. No match means the run is marked failed.</string>
     <string name="example_n_exploit_successful_marked_as_good_result_nif_no_such_msg_failed">Example:\n[vuln] Target vulnerable — flagged as success.\nNo match — flagged as failed.</string>
-    <string name="error_mount">Mount failed. Check that the Stryker folder exists.</string>
+    <string name="error_mount">Mount failed. Check that the Turul folder exists.</string>
     <string name="exploit_list">List of exploits</string>
     <string name="enter_mac">Enter MAC address</string>
     <string name="captured_be_here">Caught handshakes will be here!</string>
@@ -125,7 +125,7 @@
     <string name="permissions_is_not_granted">Permissions not granted</string>
     <string name="permissions_check_again">Check again</string>
     <string name="device_is_not_supported">Your device isn\'t supported.</string>
-    <string name="support_only_64bit">Stryker needs a 64-bit device.</string>
+    <string name="support_only_64bit">Turul needs a 64-bit device.</string>
     <string name="notification_channel_updater">Updater</string>
     <string name="downloading_core">Downloading core…</string>
     <string name="installing_core">Installing core…</string>
@@ -150,7 +150,7 @@
     <string name="ok">OK</string>
 
     <string name="settings_title">Settings</string>
-    <string name="settings_subtitle">Customize Stryker to fit your workflow</string>
+    <string name="settings_subtitle">Customize Turul to fit your workflow</string>
 
     <string name="settings_section_wifi">WiFi</string>
     <string name="settings_section_local">Local network</string>
@@ -192,17 +192,17 @@
     <string name="settings_logs_subtitle">Open the in-app log viewer</string>
 
     <string name="settings_unmount_title">Unmount chroot</string>
-    <string name="settings_unmount_subtitle">Detach the Stryker environment and close the app</string>
+    <string name="settings_unmount_subtitle">Detach the Turul environment and close the app</string>
     <string name="settings_unmount_confirm_title">Unmount chroot?</string>
-    <string name="settings_unmount_confirm_message">Stryker will close. The chroot reattaches on next launch.</string>
+    <string name="settings_unmount_confirm_message">Turul will close. The chroot reattaches on next launch.</string>
     <string name="settings_unmount_success">Unmounted</string>
     <string name="settings_unmount_failed">Unmount failed — there may be processes still using it</string>
 
-    <string name="settings_delete_title">Delete Stryker</string>
+    <string name="settings_delete_title">Delete Turul</string>
     <string name="settings_delete_subtitle">Wipe the chroot and uninstall the app</string>
-    <string name="settings_delete_confirm_title">Delete Stryker?</string>
+    <string name="settings_delete_confirm_title">Delete Turul?</string>
     <string name="settings_delete_confirm_message">Removes the chroot and every tool in it, all app data, saved networks and settings, then uninstalls Stryker. This cannot be undone.</string>
-    <string name="settings_delete_progress_title">Deleting Stryker</string>
+    <string name="settings_delete_progress_title">Deleting Turul</string>
     <string name="settings_delete_step_unmount">Unmounting the chroot</string>
     <string name="settings_delete_step_wipe">Wiping /data/local/stryker</string>
     <string name="settings_delete_step_uninstall">Uninstalling the app</string>
@@ -890,7 +890,7 @@ manager</string>
 
     <string name="settings_section_msf">Metasploit</string>
     <string name="settings_msf_autostart_title">Launch on startup</string>
-    <string name="settings_msf_autostart_subtitle">Boot the Metasploit Framework when Stryker starts (uses extra RAM)</string>
+    <string name="settings_msf_autostart_subtitle">Boot the Metasploit Framework when Turul starts (uses extra RAM)</string>
     <string name="settings_msf_stop_title">Stop Metasploit</string>
     <string name="settings_msf_stop_subtitle">Kill the running msfconsole processes to free memory</string>
     <string name="settings_msf_stop_toast">Stopping Metasploit…</string>
@@ -1030,7 +1030,7 @@ manager</string>
     <string name="wpair_status_error">ERROR</string>
     <string name="wpair_status_paired">PAIRED</string>
 
-    <string name="about_title_label" translatable="false">StrykerOSS</string>
+    <string name="about_title_label" translatable="false">Turul</string>
     <string name="about_tagline">A free and open-source mobile pentest suite for authorized testing.</string>
     <string name="about_pill_oss">Open-Source</string>
     <string name="about_pill_root">Root Powered</string>
@@ -1061,11 +1061,11 @@ manager</string>
     <string name="about_link_chat_url" translatable="false">t.me/strykerchat</string>
     <string name="about_oss_licenses_label">Open-source licenses</string>
     <string name="license_subtitle">Built on these open-source projects. Tap any entry for its source.</string>
-    <string name="about_footer">StrykerOSS — free software (GNU GPL v3.0) — authorized testing only</string>
+    <string name="about_footer">Turul — free software (GNU GPL v3.0) — authorized testing only</string>
 
     <string name="shortcut_terminal_short">Terminal</string>
-    <string name="shortcut_terminal_long">Open Stryker terminal</string>
-    <string name="terminal_launcher_label" translatable="false">Stryker Terminal</string>
+    <string name="shortcut_terminal_long">Open Turul terminal</string>
+    <string name="terminal_launcher_label" translatable="false">Turul Terminal</string>
 
     <string name="mac_title">MAC Changer</string>
     <string name="mac_subtitle">Spoof or restore the hardware address of any wireless interface.</string>
@@ -1381,12 +1381,12 @@ manager</string>
     <string name="vm_stats_cpu">VM CPU</string>
     <string name="vm_stats_ram">VM RAM</string>
     <string name="vm_boot_elapsed">%1$02d:%2$02d</string>
-    <string name="local_location_rationale">Location access lets Stryker read the BSSID, so the router MAC and vendor appear in the scan.</string>
+    <string name="local_location_rationale">Location access lets Turul read the BSSID, so the router MAC and vendor appear in the scan.</string>
     <string name="vm_stat_cpu">CPU load</string>
     <string name="vm_stat_ram">Memory</string>
     <string name="vm_stat_placeholder">—</string>
 
-    <string name="welcome_title">StrykerOSS</string>
+    <string name="welcome_title">Turul</string>
     <string name="welcome_subtitle">Pentest from your phone.</string>
     <string name="welcome_cta">Get started</string>
     <string name="wl_title">Wordlists</string>
