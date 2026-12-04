@@ -45,4 +45,12 @@
         <attr name="fl_targetFps" format="integer" />
     </declare-styleable>
 
+    <!-- Operator HUD panel (HudFrame): hairline border + corner brackets -->
+    <declare-styleable name="HudFrame">
+        <attr name="hudBorderColor" format="color" />
+        <attr name="hudBracketColor" format="color" />
+        <attr name="hudBracketLength" format="dimension" />
+        <attr name="hudBorderWidth" format="dimension" />
+    </declare-styleable>
+
 </resources>

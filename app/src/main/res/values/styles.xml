@@ -255,4 +255,37 @@
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
     </style>
+
+    <!-- ===================== Operator HUD components ===================== -->
+    <!-- Tool tile: square-ish, hairline border, centered white icon + mono label. -->
+    <style name="Widget.Stryker.Tile" parent="">
+        <item name="android:background">@drawable/hud_tile_bg</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">@dimen/space_md</item>
+        <item name="android:paddingBottom">@dimen/space_sm</item>
+        <item name="android:paddingStart">@dimen/space_xs</item>
+        <item name="android:paddingEnd">@dimen/space_xs</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Section header: mono uppercase label, muted. -->
+    <style name="Widget.Stryker.SectionHeader" parent="TextAppearance.Stryker.Mono.Label">
+        <item name="android:letterSpacing">0.16</item>
+        <item name="android:textColor">@color/hud_text_mute</item>
+        <item name="android:paddingTop">@dimen/space_lg</item>
+        <item name="android:paddingBottom">@dimen/space_sm</item>
+    </style>
+
+    <!-- Status chip: inverted (white bg, black mono text). -->
+    <style name="Widget.Stryker.StatusChip" parent="TextAppearance.Stryker.Mono.Label">
+        <item name="android:background">@color/hud_inverse_bg</item>
+        <item name="android:textColor">@color/hud_inverse_fg</item>
+        <item name="android:paddingStart">@dimen/space_sm</item>
+        <item name="android:paddingEnd">@dimen/space_sm</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+    </style>
 </resources>
