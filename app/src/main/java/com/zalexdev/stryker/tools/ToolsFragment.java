@@ -4,28 +4,41 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.zalexdev.stryker.R;
 import com.zalexdev.stryker.utils.HudGridDrawable;
 
 /**
- * Categorized tool launcher (bottom-nav "Tools"). Placeholder in Task 5; the categorized
- * grid built from the registry is added in Task 6.
+ * Bottom-nav "Tools": a categorized grid of every tool in the registry, reusing the
+ * existing gating via {@link com.zalexdev.stryker.MainActivity#openTool(int)}.
  */
 public class ToolsFragment extends Fragment {
+
+    private static final int SPAN = 3;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        FrameLayout root = new FrameLayout(requireContext());
-        root.setLayoutParams(new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        View root = inflater.inflate(R.layout.fragment_tools, container, false);
         HudGridDrawable.apply(root);
+        RecyclerView rv = (RecyclerView) root;
+        ToolsAdapter adapter = new ToolsAdapter();
+        GridLayoutManager lm = new GridLayoutManager(requireContext(), SPAN);
+        lm.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                return adapter.spanSizeFor(position, SPAN);
+            }
+        });
+        rv.setLayoutManager(lm);
+        rv.setAdapter(adapter);
         return root;
     }
 }

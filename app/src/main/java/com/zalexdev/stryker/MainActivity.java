@@ -833,7 +833,7 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        private static Fragment fragmentFor(int itemId) {
+        static Fragment fragmentFor(int itemId) {
             if (itemId == R.id.wifi_item) return new Wifi();
             if (itemId == R.id.lan_item) return new LocalMain();
             if (itemId == R.id.macchanger_item) return new MACChangerFragment();
@@ -899,12 +899,53 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /** Row ids in registry order that belong to the given category. */
-    static java.util.List<Integer> toolIdsForCategory(String category) {
+    public static java.util.List<Integer> toolIdsForCategory(String category) {
         java.util.List<Integer> ids = new java.util.ArrayList<>();
         for (java.util.Map.Entry<Integer, DrawerSpec> e : DRAWER_SPECS.entrySet()) {
             if (category.equals(e.getValue().category)) ids.add(e.getKey());
         }
         return ids;
+    }
+
+    // ---- Public registry accessors for the Tools screen (Task 6) ----
+    public static java.util.List<String> categoryOrder() { return CATEGORY_ORDER; }
+    public static String toolTitle(int rowId) {
+        DrawerSpec s = DRAWER_SPECS.get(rowId); return s == null ? "" : s.title;
+    }
+    public static int toolIcon(int rowId) {
+        DrawerSpec s = DRAWER_SPECS.get(rowId); return s == null ? 0 : s.iconRes;
+    }
+    public static boolean toolRootOnly(int rowId) { return ROOT_ONLY_IDS.contains(rowId); }
+
+    /** Open a tool from the Tools screen, applying the same gating as the drawer did,
+     *  and adding a back-stack entry so Back returns to the Tools list. */
+    public void openTool(int rowId) {
+        if (rootlessEngine) {
+            String name = toolTitle(rowId);
+            if (ROOT_ONLY_IDS.contains(rowId)) {
+                android.widget.Toast.makeText(this,
+                        name + " needs root hardware — unavailable on the rootless VM",
+                        android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (!vmReady && !VM_INDEPENDENT_IDS.contains(rowId)) {
+                android.widget.Toast.makeText(this,
+                        name + " needs the VM — start it from the dashboard first",
+                        android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
+        if (rowId == R.id.terminal_item) { launchTerminal(); return; }
+        Fragment target = Receiver.fragmentFor(rowId);
+        if (target == null) return;
+        receiver.changeFragmentQuiet(rowId);
+        getSupportFragmentManager().beginTransaction()
+                .setCustomAnimations(R.anim.nav_fade_enter, R.anim.nav_fade_exit,
+                        R.anim.nav_fade_enter, R.anim.nav_fade_exit)
+                .replace(R.id.flContent, target)
+                .addToBackStack("tool")
+                .commit();
+        if (logo != null) logo.setText(toolTitle(rowId));
     }
 
     private static java.util.LinkedHashMap<Integer, DrawerSpec> buildDrawerSpecs() {
