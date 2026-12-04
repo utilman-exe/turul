@@ -1,5 +1,7 @@
 package com.zalexdev.stryker;
 
+import com.zalexdev.stryker.utils.AppPaths;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
@@ -136,7 +138,7 @@ public class MainActivity extends AppCompatActivity {
 
         new Thread(this::copyAssets).start();
         if (core.getBoolean("clean_after_update")) {
-            new Thread(() -> core.deleteFile("/data/data/com.zalexdev.stryker/files/Stryker.apk")).start();
+            new Thread(() -> core.deleteFile(AppPaths.FILES + "/Stryker.apk")).start();
             core.remove("clean_after_update");
         }
 
@@ -567,7 +569,7 @@ public class MainActivity extends AppCompatActivity {
                 if (core != null && core.getBoolean("msf")) {
                     metasploitUtils = new MetasploitUtils(MainActivity.this, MainActivity.this);
                 }
-                if (core != null) core.chmodFolder("/data/data/com.zalexdev.stryker/files");
+                if (core != null) core.chmodFolder(AppPaths.FILES);
             }).start();
         }).start();
     }
@@ -607,11 +609,12 @@ public class MainActivity extends AppCompatActivity {
             OutputStream out = null;
             try {
                 in = assetManager.open(filename);
-                File outFile = new File("/data/data/com.zalexdev.stryker/files/", filename);
+                File outFile = new File(AppPaths.FILES + "/", filename);
                 out = new FileOutputStream(outFile);
                 copyFile(in, out);
                 out.close();
                 out = null;
+                AppPaths.fixExtractedScript(outFile);
                 outFile.setExecutable(true, false);
             } catch (IOException ignored) {
             } finally {
@@ -883,39 +886,64 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    // Operator redesign: tool categories (order defines the Tools-screen grouping).
+    static final String CAT_ESSENTIALS = "ESSENTIALS";
+    static final String CAT_WIRELESS   = "WIRELESS";
+    static final String CAT_NETWORK    = "NETWORK";
+    static final String CAT_OFFENSIVE  = "OFFENSIVE";
+    static final String CAT_TOOLS      = "TOOLS";
+    static final String CAT_ROOT       = "ROOT";
+    static final java.util.List<String> CATEGORY_ORDER = java.util.Arrays.asList(
+            CAT_ESSENTIALS, CAT_WIRELESS, CAT_NETWORK, CAT_OFFENSIVE, CAT_TOOLS, CAT_ROOT);
+
     private static final class DrawerSpec {
         final String title;
         final int iconRes;
         final int activeTint;
+        final String category;
 
-        DrawerSpec(String title, int iconRes, int activeTint) {
+        DrawerSpec(String title, int iconRes, int activeTint, String category) {
             this.title = title;
             this.iconRes = iconRes;
             this.activeTint = activeTint;
+            this.category = category;
         }
+    }
+
+    /** Row ids in registry order that belong to the given category. */
+    static java.util.List<Integer> toolIdsForCategory(String category) {
+        java.util.List<Integer> ids = new java.util.ArrayList<>();
+        for (java.util.Map.Entry<Integer, DrawerSpec> e : DRAWER_SPECS.entrySet()) {
+            if (category.equals(e.getValue().category)) ids.add(e.getKey());
+        }
+        return ids;
     }
 
     private static java.util.LinkedHashMap<Integer, DrawerSpec> buildDrawerSpecs() {
         java.util.LinkedHashMap<Integer, DrawerSpec> m = new java.util.LinkedHashMap<>();
-        m.put(R.id.dasboard_item,     new DrawerSpec("Dashboard",        R.drawable.home,        0xFF1565C0));
-        m.put(R.id.terminal_item,     new DrawerSpec("Terminal",         R.drawable.terminal,    0xFF1565C0));
-        m.put(R.id.logs_item,         new DrawerSpec("Logs",             R.drawable.bug_report,  0xFF1565C0));
-        m.put(R.id.wifi_item,         new DrawerSpec("WiFi networks",    R.drawable.wifi,        0xFF1565C0));
-        m.put(R.id.hs_item,           new DrawerSpec("Handshakes",       R.drawable.storage,     0xFF00897B));
-        m.put(R.id.macchanger_item,   new DrawerSpec("MAC changer",      R.drawable.password,    0xFF1565C0));
-        m.put(R.id.wpair_item,        new DrawerSpec("WhisperPair (BLE)", R.drawable.wpair,      0xFF3949AB));
-        m.put(R.id.lan_item,          new DrawerSpec("Local network",    R.drawable.lan,         0xFFAB47BC));
-        m.put(R.id.nmap_item,         new DrawerSpec("Nmap",             R.drawable.scanner,     0xFFAB47BC));
-        m.put(R.id.nuclei_item,       new DrawerSpec("Web scanner",      R.drawable.webscan,     0xFF3949AB));
-        m.put(R.id.arsenal_item,      new DrawerSpec("Arsenal",          R.drawable.motion_blur, 0xFFEF6C00));
-        m.put(R.id.hid_item,          new DrawerSpec("HID Attacks",      R.drawable.keyboard,    0xFFC62828));
-        m.put(R.id.metasploit_item,   new DrawerSpec("Metasploit",       R.drawable.shield,      0xFFC62828));
-        m.put(R.id.wordlists_item,    new DrawerSpec("Wordlists",        R.drawable.summarize,   0xFF5E35B1));
-        m.put(R.id.geomac_item,       new DrawerSpec("GeoMac",           R.drawable.map,         0xFF00838F));
-        m.put(R.id.vnc_item,          new DrawerSpec("VNC desktop",      R.drawable.vnc,         0xFF5E35B1));
-        m.put(R.id.usb_arsenal_item,  new DrawerSpec("USB Arsenal",      R.drawable.usb,         0xFF1565C0));
-        m.put(R.id.manager_item,      new DrawerSpec("Core manager",     R.drawable.tune,        0xFF5E35B1));
-        m.put(R.id.about_item,        new DrawerSpec("About",            R.drawable.info_outlined, 0xFF1565C0));
+        m.put(R.id.dasboard_item,     new DrawerSpec("Dashboard",        R.drawable.home,        0xFF1565C0, CAT_ESSENTIALS));
+        m.put(R.id.terminal_item,     new DrawerSpec("Terminal",         R.drawable.terminal,    0xFF1565C0, CAT_ESSENTIALS));
+        m.put(R.id.logs_item,         new DrawerSpec("Logs",             R.drawable.bug_report,  0xFF1565C0, CAT_ESSENTIALS));
+        m.put(R.id.wifi_item,         new DrawerSpec("WiFi networks",    R.drawable.wifi,        0xFF1565C0, CAT_WIRELESS));
+        m.put(R.id.hs_item,           new DrawerSpec("Handshakes",       R.drawable.storage,     0xFF00897B, CAT_WIRELESS));
+        m.put(R.id.macchanger_item,   new DrawerSpec("MAC changer",      R.drawable.password,    0xFF1565C0, CAT_ROOT));
+        m.put(R.id.wpair_item,        new DrawerSpec("WhisperPair (BLE)", R.drawable.wpair,      0xFF3949AB, CAT_WIRELESS));
+        m.put(R.id.lan_item,          new DrawerSpec("Local network",    R.drawable.lan,         0xFFAB47BC, CAT_NETWORK));
+        m.put(R.id.nmap_item,         new DrawerSpec("Nmap",             R.drawable.scanner,     0xFFAB47BC, CAT_NETWORK));
+        m.put(R.id.nuclei_item,       new DrawerSpec("Web scanner",      R.drawable.webscan,     0xFF3949AB, CAT_OFFENSIVE));
+        m.put(R.id.arsenal_item,      new DrawerSpec("Arsenal",          R.drawable.motion_blur, 0xFFEF6C00, CAT_OFFENSIVE));
+        m.put(R.id.hid_item,          new DrawerSpec("HID Attacks",      R.drawable.keyboard,    0xFFC62828, CAT_ROOT));
+        m.put(R.id.metasploit_item,   new DrawerSpec("Metasploit",       R.drawable.shield,      0xFFC62828, CAT_OFFENSIVE));
+        m.put(R.id.wordlists_item,    new DrawerSpec("Wordlists",        R.drawable.summarize,   0xFF5E35B1, CAT_TOOLS));
+        m.put(R.id.geomac_item,       new DrawerSpec("GeoMac",           R.drawable.map,         0xFF00838F, CAT_TOOLS));
+        m.put(R.id.vnc_item,          new DrawerSpec("VNC desktop",      R.drawable.vnc,         0xFF5E35B1, CAT_TOOLS));
+        m.put(R.id.usb_arsenal_item,  new DrawerSpec("USB Arsenal",      R.drawable.usb,         0xFF1565C0, CAT_ROOT));
+        m.put(R.id.manager_item,      new DrawerSpec("Core manager",     R.drawable.tune,        0xFF5E35B1, CAT_TOOLS));
+        m.put(R.id.about_item,        new DrawerSpec("About",            R.drawable.info_outlined, 0xFF1565C0, CAT_TOOLS));
+        int uncategorized = 0;
+        for (DrawerSpec s : m.values()) if (s.category == null) uncategorized++;
+        android.util.Log.i("Stryker", "tool registry: " + m.size() + " specs, "
+                + uncategorized + " uncategorized");
         return m;
     }
 }
