@@ -27,6 +27,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -127,6 +128,17 @@ public class MainActivity extends AppCompatActivity {
         StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
         StrictMode.setThreadPolicy(policy);
         fragmentManager = getSupportFragmentManager();
+        // Operator HUD: force every screen's Lottie illustrations to mono as they appear.
+        fragmentManager.registerFragmentLifecycleCallbacks(
+                new FragmentManager.FragmentLifecycleCallbacks() {
+                    @Override
+                    public void onFragmentViewCreated(@NonNull FragmentManager fm,
+                                                      @NonNull Fragment f,
+                                                      @NonNull View v,
+                                                      android.os.Bundle s) {
+                        com.zalexdev.stryker.utils.HudLottie.monoAll(v);
+                    }
+                }, true);
         fragmentManager.beginTransaction().replace(R.id.flContent, new Initializing()).commit();
         appCtx = getApplicationContext();
         logo = findViewById(R.id.stryker_main_logo);
@@ -243,6 +255,7 @@ public class MainActivity extends AppCompatActivity {
         usbDialog = new BottomSheetDialog(this, R.style.ThemeOverlay_Stryker_BottomSheetDialog);
         usbDialog.setDismissWithAnimation(true);
         usbDialog.setContentView(R.layout.usb_dialog);
+        com.zalexdev.stryker.utils.HudLottie.monoAll(usbDialog.findViewById(android.R.id.content));
 
         com.zalexdev.stryker.netdetect.UsbDialogRenderer renderer =
                 new com.zalexdev.stryker.netdetect.UsbDialogRenderer(

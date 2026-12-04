@@ -131,7 +131,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/handshake_interface"
-                        app:tint="#283593" />
+                        app:tint="#F2F2F2" />
 
                     <LinearLayout
                         android:layout_width="0dp"

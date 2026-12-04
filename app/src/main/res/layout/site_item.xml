@@ -55,7 +55,7 @@
         android:layout_height="30dp"
         android:layout_gravity="center"
         android:background="@drawable/circle"
-        android:backgroundTint="#0288D1"
+        android:backgroundTint="#F2F2F2"
         android:gravity="center"
         android:text="0"
         android:textColor="@android:color/white" />

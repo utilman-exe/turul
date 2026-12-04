@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="dialog_background_color">#FFFFFFFF</color>
-    <color name="stryker_accent_contrast">#304FFE</color>
-    <color name="stryker_accent">#1565C0</color>
-    <color name="stryker_logo_accent">#1565C0</color>
+    <color name="stryker_accent_contrast">#F2F2F2</color>
+    <color name="stryker_accent">#F2F2F2</color>
+    <color name="stryker_logo_accent">#F2F2F2</color>
     <color name="yellow">#F9A825</color>
     <color name="red">#C62828</color>
     <color name="green">#2E7D32</color>
@@ -31,19 +31,19 @@
     <color name="toolbar_color">#ededed</color>
     <color name="toolbar_darkness_color">#fff</color>
 
-    <color name="accent_wifi">#1565C0</color>
-    <color name="accent_local">#AB47BC</color>
-    <color name="accent_handshakes">#00897B</color>
-    <color name="accent_exploits">#EF6C00</color>
-    <color name="accent_searchsploit">#D81B60</color>
-    <color name="accent_nuclei">#3949AB</color>
-    <color name="accent_router">#2E7D32</color>
-    <color name="accent_geomac">#00838F</color>
-    <color name="accent_metasploit">#C62828</color>
-    <color name="accent_utilities">#5E35B1</color>
+    <color name="accent_wifi">#F2F2F2</color>
+    <color name="accent_local">#F2F2F2</color>
+    <color name="accent_handshakes">#F2F2F2</color>
+    <color name="accent_exploits">#F2F2F2</color>
+    <color name="accent_searchsploit">#F2F2F2</color>
+    <color name="accent_nuclei">#F2F2F2</color>
+    <color name="accent_router">#F2F2F2</color>
+    <color name="accent_geomac">#F2F2F2</color>
+    <color name="accent_metasploit">#F2F2F2</color>
+    <color name="accent_utilities">#F2F2F2</color>
 
-    <color name="accent_chroot">#2E7D32</color>
-    <color name="accent_vm">#1E88E5</color>
+    <color name="accent_chroot">#F2F2F2</color>
+    <color name="accent_vm">#F2F2F2</color>
     <color name="status_booting">#F9A825</color>
     <color name="status_offline">#9E9E9E</color>
 

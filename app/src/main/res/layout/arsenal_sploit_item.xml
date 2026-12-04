@@ -14,7 +14,7 @@
     app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
-    app:rippleColor="#1A1565C0"
+    app:rippleColor="#1AF2F2F2"
     app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
@@ -105,7 +105,7 @@
                 android:paddingEnd="8dp"
                 android:paddingBottom="3dp"
                 android:text="linux"
-                android:textColor="#0D47A1"
+                android:textColor="#F2F2F2"
                 android:textSize="10sp"
                 android:textStyle="bold" />
 

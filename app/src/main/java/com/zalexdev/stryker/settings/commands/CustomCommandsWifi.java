@@ -76,6 +76,7 @@ public class CustomCommandsWifi extends Fragment {
     private void showAddDialog(CommandsAdapter adapter) {
         Dialog dialog = new Dialog(context);
         dialog.setContentView(R.layout.addusb_dialog);
+        com.zalexdev.stryker.utils.HudLottie.monoAll(dialog.findViewById(android.R.id.content));
         Objects.requireNonNull(dialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         dialog.getWindow().setLayout(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
 

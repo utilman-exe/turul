@@ -257,7 +257,7 @@ public class Metasploit extends Fragment {
                 break;
             case BOOTING:
                 stateChip.setText(R.string.msf_status_pill_loading);
-                stateChip.setTextColor(Color.parseColor("#AB47BC"));
+                stateChip.setTextColor(Color.parseColor("#F2F2F2"));
                 bootProgress.setVisibility(View.VISIBLE);
                 subtitle.setText(R.string.msf_subtitle_loading);
                 initSubtitle.setText(R.string.msf_subtitle_loading);

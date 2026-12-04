@@ -15,11 +15,11 @@ import com.zalexdev.stryker.geomac.model.GeoPin;
 
 public final class GeoMarkers {
 
-    public static final int COLOR_LOOKUP = Color.parseColor("#1565C0");
-    public static final int COLOR_SCAN = Color.parseColor("#7E57C2");
-    public static final int COLOR_CRACKED_HS = Color.parseColor("#F57C00");
+    public static final int COLOR_LOOKUP = Color.parseColor("#F2F2F2");
+    public static final int COLOR_SCAN = Color.parseColor("#F2F2F2");
+    public static final int COLOR_CRACKED_HS = Color.parseColor("#F2F2F2");
     public static final int COLOR_CRACKED_PIXIE = Color.parseColor("#2E7D32");
-    public static final int COLOR_MANUAL = Color.parseColor("#D81B60");
+    public static final int COLOR_MANUAL = Color.parseColor("#F2F2F2");
 
     private static final int W_DP = 32;
     private static final int H_DP = 42;

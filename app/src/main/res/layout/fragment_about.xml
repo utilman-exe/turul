@@ -201,7 +201,7 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:src="@drawable/telegram"
-                        app:tint="#0288D1" />
+                        app:tint="#F2F2F2" />
                 </FrameLayout>
 
                 <LinearLayout

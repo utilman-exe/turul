@@ -100,6 +100,7 @@ public class CommandsAdapter extends RecyclerView.Adapter<CommandsAdapter.ViewHo
     private void showEditDialog(int id) {
         Dialog dialog = new Dialog(context);
         dialog.setContentView(R.layout.addusb_dialog);
+        com.zalexdev.stryker.utils.HudLottie.monoAll(dialog.findViewById(android.R.id.content));
         Objects.requireNonNull(dialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         dialog.getWindow().setLayout(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
 

@@ -397,7 +397,7 @@ public class NmapScanner extends Fragment {
         startBtn.setVisibility(View.GONE);
         stopBtn.setVisibility(View.VISIBLE);
         metricStatus.setText(R.string.nmap_status_running);
-        metricStatus.setTextColor(Color.parseColor("#AB47BC"));
+        metricStatus.setTextColor(Color.parseColor("#F2F2F2"));
         scanStartedAt = System.currentTimeMillis();
         startElapsedTicker();
 

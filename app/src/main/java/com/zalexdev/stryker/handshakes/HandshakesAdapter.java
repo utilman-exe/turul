@@ -237,10 +237,10 @@ public class HandshakesAdapter extends RecyclerView.Adapter<HandshakesAdapter.Vi
                 break;
             case PMKID:
                 h.icon.setImageResource(R.drawable.key);
-                h.icon.setColorFilter(Color.parseColor("#0277BD"));
+                h.icon.setColorFilter(Color.parseColor("#F2F2F2"));
                 h.stateChip.setVisibility(View.VISIBLE);
                 h.stateChip.setText(R.string.hs_kind_pmkid);
-                h.stateChip.setTextColor(Color.parseColor("#0277BD"));
+                h.stateChip.setTextColor(Color.parseColor("#F2F2F2"));
                 break;
             case EMPTY:
                 h.icon.setImageResource(R.drawable.close);
@@ -251,7 +251,7 @@ public class HandshakesAdapter extends RecyclerView.Adapter<HandshakesAdapter.Vi
                 break;
             default:
                 h.icon.setImageResource(R.drawable.file);
-                h.icon.setColorFilter(Color.parseColor("#FB8C00"));
+                h.icon.setColorFilter(Color.parseColor("#F2F2F2"));
                 h.stateChip.setVisibility(View.GONE);
                 break;
         }
@@ -308,7 +308,7 @@ public class HandshakesAdapter extends RecyclerView.Adapter<HandshakesAdapter.Vi
         h.timeLeft.setVisibility(View.VISIBLE);
         h.stateChip.setVisibility(View.VISIBLE);
         h.stateChip.setText(R.string.hs_state_brute);
-        h.stateChip.setTextColor(Color.parseColor("#AB47BC"));
+        h.stateChip.setTextColor(Color.parseColor("#F2F2F2"));
         h.brute.setVisibility(View.GONE);
         h.cancel.setVisibility(View.VISIBLE);
         h.progress.setText(R.string.hs_progress_starting);
@@ -389,7 +389,7 @@ public class HandshakesAdapter extends RecyclerView.Adapter<HandshakesAdapter.Vi
         h.cancel.setVisibility(View.VISIBLE);
         h.stateChip.setVisibility(View.VISIBLE);
         h.stateChip.setText(R.string.hs_state_brute);
-        h.stateChip.setTextColor(Color.parseColor("#AB47BC"));
+        h.stateChip.setTextColor(Color.parseColor("#F2F2F2"));
         h.progress.setVisibility(View.VISIBLE);
         h.progress.setTextColor(Color.parseColor("#9E9E9E"));
         String line = job.progressText();

@@ -60,10 +60,10 @@ public class CoreAdapter extends RecyclerView.Adapter<CoreAdapter.ViewHolder> {
 
         if (temp.isPythonPackage()) {
             h.sourceChip.setText(R.string.core_mgr_chip_python);
-            h.sourceChip.setTextColor(android.graphics.Color.parseColor("#FB8C00"));
+            h.sourceChip.setTextColor(android.graphics.Color.parseColor("#F2F2F2"));
         } else {
             h.sourceChip.setText(R.string.core_mgr_chip_apk);
-            h.sourceChip.setTextColor(android.graphics.Color.parseColor("#1E88E5"));
+            h.sourceChip.setTextColor(android.graphics.Color.parseColor("#F2F2F2"));
         }
 
         if (temp.isInstalled()) {
@@ -74,7 +74,7 @@ public class CoreAdapter extends RecyclerView.Adapter<CoreAdapter.ViewHolder> {
         } else {
             h.installedChip.setVisibility(View.GONE);
             h.action.setImageResource(R.drawable.download);
-            h.action.setColorFilter(android.graphics.Color.parseColor("#AB47BC"));
+            h.action.setColorFilter(android.graphics.Color.parseColor("#F2F2F2"));
             h.action.setOnClickListener(v -> install(h, temp));
         }
     }

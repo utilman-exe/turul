@@ -190,13 +190,13 @@ public class LocalAdapter extends RecyclerView.Adapter<LocalAdapter.ViewHolder> 
             return ContextCompat.getColor(context, R.color.hud_accent);
         }
         String os = device.getOs() == null ? "" : device.getOs().toLowerCase(Locale.ROOT);
-        if (os.contains("windows")) return Color.parseColor("#1565C0");
-        if (os.contains("linux")) return Color.parseColor("#EF6C00");
+        if (os.contains("windows")) return Color.parseColor("#F2F2F2");
+        if (os.contains("linux")) return Color.parseColor("#F2F2F2");
         if (os.contains("mac") || os.contains("ios") || os.contains("apple"))
-            return Color.parseColor("#5E35B1");
+            return Color.parseColor("#F2F2F2");
         if (os.contains("android")) return Color.parseColor("#2E7D32");
-        if (os.contains("camera")) return Color.parseColor("#00897B");
-        if (os.contains("printer")) return Color.parseColor("#3949AB");
+        if (os.contains("camera")) return Color.parseColor("#F2F2F2");
+        if (os.contains("printer")) return Color.parseColor("#F2F2F2");
         return ContextCompat.getColor(context, R.color.grey);
     }
 
@@ -547,6 +547,7 @@ public class LocalAdapter extends RecyclerView.Adapter<LocalAdapter.ViewHolder> 
         }
         LinearProgressIndicator prog = dialog.findViewById(R.id.exploit_prog);
         LottieAnimationView image = dialog.findViewById(R.id.exploit_img);
+        com.zalexdev.stryker.utils.HudLottie.mono(image);
         TextView title = dialog.findViewById(R.id.exploit_title);
         TextView progress = dialog.findViewById(R.id.exploit_progress_text);
         TextView cancel = dialog.findViewById(R.id.exploit_cancel);
@@ -827,6 +828,7 @@ public class LocalAdapter extends RecyclerView.Adapter<LocalAdapter.ViewHolder> 
         }
         RecyclerView recyclerView = dialog.findViewById(R.id.port_recycler);
         LottieAnimationView noports = dialog.findViewById(R.id.noports);
+        com.zalexdev.stryker.utils.HudLottie.mono(noports);
         View emptyState = dialog.findViewById(R.id.ports_empty_state);
         MaterialTextView portsSubtitle = dialog.findViewById(R.id.ports_subtitle);
         recyclerView.setLayoutManager(new LinearLayoutManager(activity));

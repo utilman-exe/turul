@@ -136,6 +136,14 @@ public class AppIntroActivity extends AppCompatActivity {
         getSupportFragmentManager().registerFragmentLifecycleCallbacks(
                 new FragmentManager.FragmentLifecycleCallbacks() {
                     @Override
+                    public void onFragmentViewCreated(@NonNull FragmentManager fm,
+                                                      @NonNull Fragment f,
+                                                      @NonNull View v,
+                                                      android.os.Bundle s) {
+                        com.zalexdev.stryker.utils.HudLottie.monoAll(v);
+                    }
+
+                    @Override
                     public void onFragmentResumed(@NonNull FragmentManager fm,
                                                   @NonNull Fragment f) {
                         if (f instanceof IntroPage) refreshPrimary();

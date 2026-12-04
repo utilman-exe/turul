@@ -293,7 +293,7 @@ public class WiFIAdapter extends RecyclerView.Adapter<WiFIAdapter.ViewHolder> {
 
     private int signalColor(int percent) {
         if (percent >= 65) return android.graphics.Color.parseColor("#2E7D32");
-        if (percent >= 40) return android.graphics.Color.parseColor("#F57C00");
+        if (percent >= 40) return android.graphics.Color.parseColor("#F2F2F2");
         return android.graphics.Color.parseColor("#C62828");
     }
     public void resizeImage(ImageView imageView, ProgressBar circle, boolean s) {

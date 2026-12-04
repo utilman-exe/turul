@@ -436,10 +436,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:cardBackgroundColor="#1A1565C0"
+            app:cardBackgroundColor="#1AF2F2F2"
             app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
-            app:strokeColor="#331565C0"
+            app:strokeColor="#33F2F2F2"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -471,10 +471,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:visibility="gone"
-            app:cardBackgroundColor="#1AEF6C00"
+            app:cardBackgroundColor="#1AF2F2F2"
             app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
-            app:strokeColor="#33EF6C00"
+            app:strokeColor="#33F2F2F2"
             app:strokeWidth="1dp">
 
             <LinearLayout
