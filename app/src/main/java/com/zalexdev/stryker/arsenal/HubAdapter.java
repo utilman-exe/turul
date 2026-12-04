@@ -53,18 +53,14 @@ public class HubAdapter extends RecyclerView.Adapter<HubAdapter.VH> {
         if (isSystem) {
             h.badge.setVisibility(View.VISIBLE);
             h.badge.setText(R.string.arsenal_hub_badge_system);
-            h.badge.setBackgroundResource(R.drawable.arsenal_chip_blue);
-            h.badge.setTextColor(0xFF0D47A1);
+            h.badge.setBackgroundResource(R.drawable.arsenal_chip_grey);
+            h.badge.setTextColor(ContextCompat.getColor(context, R.color.night_contrast));
         } else {
             h.badge.setVisibility(View.GONE);
         }
 
-        int tint;
-        if ("Python".equalsIgnoreCase(exploit.getLang())) {
-            tint = ContextCompat.getColor(context, R.color.stryker_accent);
-        } else {
-            tint = 0xFF6A1B9A;
-        }
+        // Mono + signal HUD: tool glyphs stay monochrome, colour is reserved for status.
+        int tint = ContextCompat.getColor(context, R.color.hud_text);
         h.icon.setColorFilter(tint);
         h.action.setColorFilter(tint);
 

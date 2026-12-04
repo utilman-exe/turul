@@ -381,6 +381,7 @@ public class Core {
             exp.put("lang",exploit.getLang());
             exp.put("args",exploit.getArgs());
             exp.put("issys",exploit.getIssystem());
+            exp.put("command",exploit.getCommand());
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -419,15 +420,13 @@ public class Core {
             exploit.setLang(exp.getString("lang"));
             exploit.setArgs(exp.getString("args"));
             exploit.setIssystem(exp.getBoolean("issys"));
+            exploit.setCommand(exp.optString("command", ""));
         } catch (JSONException e) {e.printStackTrace();}
         return exploit;
     }
     public ArrayList<Exploit> getExploits(){
-        ArrayList<Exploit> list= new ArrayList<>();
         ArrayList<String> exploits = getListString("exploits");
-        for (String e : exploits){
-            list.add(unparseExploit(e));
-        }
+        // Built-in script checks the LAN screen fires automatically (see LocalAdapter).
         if (!exploits.toString().contains("EternalBlue")){
             Exploit eternal = new Exploit();
             eternal.setTitle("EternalBlue");
@@ -468,7 +467,83 @@ public class Core {
             cve.setLang("Python");
             saveExploit(cve);
         }
+        // Curated "exploit pack" of common service checks and public CVE PoCs,
+        // seeded once so the Arsenal hub is useful out of the box.
+        seedArsenalPack();
+        ArrayList<Exploit> list = new ArrayList<>();
+        for (String e : getListString("exploits")){
+            list.add(unparseExploit(e));
+        }
         return list;
+    }
+
+    /**
+     * {title, label, command (with {IP}/{PORT}/… placeholders), success pattern}.
+     * All run inside the Kali chroot via chroot_exec; patterns flag a likely hit.
+     */
+    private static final String[][] ARSENAL_SEED = {
+        {"MS17-010 EternalBlue", "smb/ms17-010",
+            "nmap -Pn -p445 --script smb-vuln-ms17-010 {IP}", "VULNERABLE"},
+        {"MS08-067 NetAPI", "smb/ms08-067",
+            "nmap -Pn -p445 --script smb-vuln-ms08-067 {IP}", "VULNERABLE"},
+        {"SambaCry CVE-2017-7494", "smb/sambacry",
+            "nmap -Pn -p445 --script smb-vuln-cve-2017-7494 {IP}", "VULNERABLE"},
+        {"SMB signing & OS", "smb/enum",
+            "nmap -Pn -p139,445 --script smb-security-mode,smb-os-discovery {IP}", "message_signing"},
+        {"SMB share enum", "smb/shares",
+            "nmap -Pn -p445 --script smb-enum-shares {IP}", "share"},
+        {"Heartbleed CVE-2014-0160", "ssl/heartbleed",
+            "nmap -Pn -p {PORT} --script ssl-heartbleed {IP}", "VULNERABLE"},
+        {"ShellShock CVE-2014-6271", "http/shellshock",
+            "nmap -Pn -p {PORT} --script http-shellshock --script-args uri=/cgi-bin/status {IP}", "VULNERABLE"},
+        {"Apache Struts CVE-2017-5638", "http/struts",
+            "nmap -Pn -p {PORT} --script http-vuln-cve2017-5638 {IP}", "VULNERABLE"},
+        {"HTTP methods", "http/methods",
+            "nmap -Pn -p {PORT} --script http-methods --script-args http-methods.test-all {IP}", "Supported Methods"},
+        {"HTTP path enum", "http/enum",
+            "nmap -Pn -p {PORT} --script http-enum {IP}", "Potentially"},
+        {"HTTP headers", "http/headers",
+            "curl -skI http://{IP}:{PORT}/", "HTTP/"},
+        {"SMB protocols (SMBv1)", "smb/protocols",
+            "nmap -Pn -p445 --script smb-protocols {IP}", "SMBv1"},
+        {"SMTP open relay", "smtp/relay",
+            "nmap -Pn -p25 --script smtp-open-relay {IP}", "relay"},
+        {"RDP MS12-020", "rdp/ms12-020",
+            "nmap -Pn -p3389 --script rdp-vuln-ms12-020 {IP}", "VULNERABLE"},
+        {"RDP NTLM info", "rdp/ntlm",
+            "nmap -Pn -p3389 --script rdp-ntlm-info {IP}", "Target_Name"},
+        {"POODLE SSLv3", "ssl/poodle",
+            "nmap -Pn -p {PORT} --script ssl-poodle {IP}", "VULNERABLE"},
+        {"TLS cipher audit", "ssl/ciphers",
+            "nmap -Pn -p {PORT} --script ssl-enum-ciphers {IP}", "TLS"},
+        {"FTP anon & vsftpd backdoor", "ftp/anon",
+            "nmap -Pn -p21 --script ftp-anon,ftp-vsftpd-backdoor {IP}", "Anonymous"},
+        {"SSH algos & auth", "ssh/enum",
+            "nmap -Pn -p22 --script ssh2-enum-algos,ssh-auth-methods {IP}", "publickey"},
+        {"MySQL empty root", "mysql/empty",
+            "nmap -Pn -p3306 --script mysql-empty-password {IP}", "empty password"},
+        {"Redis info", "redis/info",
+            "nmap -Pn -p {PORT} --script redis-info {IP}", "redis_version"},
+        {"Service & version recon", "recon/full",
+            "nmap -sV -sC -Pn {IP}", "open"},
+    };
+
+    private void seedArsenalPack(){
+        if (getBoolean("arsenal_pack_v1")) return;
+        String blob = getListString("exploits").toString();
+        for (String[] s : ARSENAL_SEED){
+            if (blob.contains(s[0])) continue;
+            Exploit e = new Exploit();
+            e.setTitle(s[0]);
+            e.setPath(s[1]);
+            e.setLang("Shell");
+            e.setArgs("");
+            e.setCommand(s[2]);
+            e.setSuccesspatern(s[3]);
+            e.setIssystem(false);
+            saveExploit(e);
+        }
+        putBoolean("arsenal_pack_v1", true);
     }
 
     public static boolean isArm64() {
