@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tool registry item ids (formerly declared inline in the removed drawer_content.xml).
+     Referenced by MainActivity.DRAWER_SPECS, gating, and the Tools screen. -->
+<resources>
+    <item name="dasboard_item" type="id" />
+    <item name="terminal_item" type="id" />
+    <item name="logs_item" type="id" />
+    <item name="wifi_item" type="id" />
+    <item name="hs_item" type="id" />
+    <item name="wpair_item" type="id" />
+    <item name="lan_item" type="id" />
+    <item name="nmap_item" type="id" />
+    <item name="nuclei_item" type="id" />
+    <item name="arsenal_item" type="id" />
+    <item name="metasploit_item" type="id" />
+    <item name="wordlists_item" type="id" />
+    <item name="geomac_item" type="id" />
+    <item name="vnc_item" type="id" />
+    <item name="manager_item" type="id" />
+    <item name="about_item" type="id" />
+    <item name="hid_item" type="id" />
+    <item name="usb_arsenal_item" type="id" />
+    <item name="macchanger_item" type="id" />
+</resources>

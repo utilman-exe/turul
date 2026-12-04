@@ -86,12 +86,9 @@ public class MainActivity extends AppCompatActivity {
     private Core core;
     private static FragmentManager fragmentManager;
     private TempFragment tempFragment;
-    private static final HashMap<Integer, View> drawerRows = new HashMap<>();
     private static volatile boolean rootlessEngine;
     private static volatile boolean vmReady;
     private boolean engineWatchPending;
-    private View engineStatusView;
-    private DrawerLayout engineStatusDrawer;
     private static final java.util.LinkedHashMap<Integer, DrawerSpec> DRAWER_SPECS = buildDrawerSpecs();
     private static final java.util.Set<Integer> ROOT_ONLY_IDS = new java.util.HashSet<>(java.util.Arrays.asList(
             R.id.hid_item, R.id.usb_arsenal_item, R.id.macchanger_item));
@@ -208,58 +205,6 @@ public class MainActivity extends AppCompatActivity {
         }, "engine-status").start();
     }
 
-    private void wireDrawerRows(View navView, DrawerLayout drawer) {
-        drawerRows.clear();
-        boolean rootless = core != null && core.isRootless();
-        rootlessEngine = rootless;
-
-        View rootNote = navView.findViewById(R.id.root_section_note);
-        if (rootNote != null) rootNote.setVisibility(rootless ? View.VISIBLE : View.GONE);
-
-        for (java.util.Map.Entry<Integer, DrawerSpec> e : DRAWER_SPECS.entrySet()) {
-            int rowId = e.getKey();
-            DrawerSpec spec = e.getValue();
-            View row = navView.findViewById(rowId);
-            if (row == null) continue;
-            TextView title = row.findViewById(R.id.row_title);
-            ImageView icon = row.findViewById(R.id.row_icon);
-            TextView badge = row.findViewById(R.id.row_badge);
-            if (title != null) title.setText(spec.title);
-            if (icon != null) {
-                icon.setImageResource(spec.iconRes);
-                icon.setColorFilter(ContextCompat.getColor(this, R.color.grey));
-            }
-            drawerRows.put(rowId, row);
-
-            boolean rootOnly = ROOT_ONLY_IDS.contains(rowId);
-            boolean needsVm = rootless && !vmReady && !VM_INDEPENDENT_IDS.contains(rowId);
-            boolean locked = rootless && (rootOnly || needsVm);
-
-            if (badge != null && rootOnly) {
-                badge.setText("ROOT");
-                badge.setTextColor(ContextCompat.getColor(this,
-                        locked ? R.color.grey : R.color.red));
-                badge.setVisibility(View.VISIBLE);
-            }
-
-            if (locked) {
-                final String why = rootOnly
-                        ? spec.title + " needs root hardware — unavailable on the rootless VM"
-                        : spec.title + " needs the VM — start it from the dashboard first";
-                row.setAlpha(0.45f);
-                row.setOnClickListener(v -> android.widget.Toast.makeText(this, why,
-                        android.widget.Toast.LENGTH_SHORT).show());
-            } else {
-                row.setAlpha(1f);
-                row.setOnClickListener(v -> {
-                    if (drawer.isDrawerOpen(GravityCompat.START)) drawer.closeDrawers();
-                    settings.setImageDrawable(ContextCompat.getDrawable(getApplicationContext(), R.drawable.settings));
-                    receiver.changeFragment(rowId);
-                });
-            }
-        }
-        if (lastSelectedItemId != 0) receiver.changeFragmentQuiet(lastSelectedItemId);
-    }
 
     public MetasploitUtils getMetasploitUtils() {
         return metasploitUtils;
@@ -758,36 +703,7 @@ public class MainActivity extends AppCompatActivity {
 
         @Override
         public void changeFragmentQuiet(int itemId) {
-            View prev = drawerRows.get(lastSelectedItemId);
-            if (prev != null) styleDrawerRow(prev, false, lastSelectedItemId);
-            View next = drawerRows.get(itemId);
-            if (next != null) styleDrawerRow(next, true, itemId);
             lastSelectedItemId = itemId;
-        }
-
-        private void styleDrawerRow(View row, boolean active, int itemId) {
-            row.setActivated(active);
-            Context ctx = row.getContext();
-            TextView title = row.findViewById(R.id.row_title);
-            ImageView icon = row.findViewById(R.id.row_icon);
-            DrawerSpec spec = DRAWER_SPECS.get(itemId);
-            if (active) {
-                if (title != null) {
-                    title.setTextColor(ContextCompat.getColor(ctx, R.color.stryker_accent));
-                    title.setTypeface(null, android.graphics.Typeface.BOLD);
-                }
-                if (icon != null && spec != null) {
-                    icon.setColorFilter(spec.activeTint);
-                }
-            } else {
-                if (title != null) {
-                    title.setTextColor(ContextCompat.getColor(ctx, R.color.night_contrast));
-                    title.setTypeface(null, android.graphics.Typeface.NORMAL);
-                }
-                if (icon != null) {
-                    icon.setColorFilter(ContextCompat.getColor(ctx, R.color.grey));
-                }
-            }
         }
 
         @Override
