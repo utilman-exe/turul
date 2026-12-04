@@ -197,7 +197,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <TextView style="@style/Widget.Stryker.SectionHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EXPLOIT FEED" />
+        <TextView android:id="@+id/home_bt_header" style="@style/Widget.Stryker.SectionHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NEARBY BLUETOOTH" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -210,13 +210,13 @@
             android:paddingBottom="4dp">
 
             <LinearLayout
-                android:id="@+id/home_exploit_list"
+                android:id="@+id/home_bt_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
             <TextView
-                android:id="@+id/home_open_arsenal"
+                android:id="@+id/home_bt_more"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackground"
@@ -225,12 +225,12 @@
                 android:letterSpacing="0.1"
                 android:paddingTop="10dp"
                 android:paddingBottom="8dp"
-                android:text="OPEN ARSENAL ›"
+                android:text="OPEN WHISPERPAIR ›"
                 android:textColor="@color/hud_text_mute"
                 android:textSize="10sp" />
         </LinearLayout>
 
-        <TextView style="@style/Widget.Stryker.SectionHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ENGINE" />
+        <TextView android:id="@+id/home_engine_header" style="@style/Widget.Stryker.SectionHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ENGINE" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/vm_card"

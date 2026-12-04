@@ -191,7 +191,15 @@ public class Dashboard extends Fragment {
     private void setupVmCard(View view) {
         vmCard = view.findViewById(R.id.vm_card);
         if (vmCard == null) return;
-        vmCard.setVisibility(View.VISIBLE);
+        // On the chroot engine the home shows no engine card (status is in the app bar + metrics);
+        // keep binding the fields below so nothing NPEs, just hide the card + header.
+        if (!core.isRootless()) {
+            vmCard.setVisibility(View.GONE);
+            View eh = view.findViewById(R.id.home_engine_header);
+            if (eh != null) eh.setVisibility(View.GONE);
+        } else {
+            vmCard.setVisibility(View.VISIBLE);
+        }
 
         TextView cardTitle = view.findViewById(R.id.vm_card_title);
         vmBadge = view.findViewById(R.id.vm_status_badge);
@@ -1131,8 +1139,18 @@ public class Dashboard extends Fragment {
         if (scan != null) scan.setOnClickListener(v -> receiver.changeFragment(R.id.wifi_item));
         View shell = view.findViewById(R.id.cmd_shell);
         if (shell != null) shell.setOnClickListener(v -> openTerminal());
-        View arsenal = view.findViewById(R.id.home_open_arsenal);
-        if (arsenal != null) arsenal.setOnClickListener(v -> receiver.changeFragment(R.id.arsenal_item));
+        View btMore = view.findViewById(R.id.home_bt_more);
+        if (btMore != null) btMore.setOnClickListener(v -> receiver.changeFragment(R.id.wpair_item));
+
+        // "no need for the chroot engine notification": hide the ENGINE section on the chroot engine
+        // (status is already shown in the app bar + metrics). Keep it for rootless/UML (has VM controls).
+        View engineHeader = view.findViewById(R.id.home_engine_header);
+        if (!core.isRootless()) {
+            if (engineHeader != null) engineHeader.setVisibility(View.GONE);
+            if (vmCard != null) vmCard.setVisibility(View.GONE);
+            View vc = view.findViewById(R.id.vm_card);
+            if (vc != null) vc.setVisibility(View.GONE);
+        }
 
         // Metrics
         TextView mEngine = view.findViewById(R.id.home_m_engine);
@@ -1149,7 +1167,7 @@ public class Dashboard extends Fragment {
                 + (core.isRootless() ? "rootless" : "chroot"));
 
         populateNearbyWireless(view);
-        populateExploitFeed(view);
+        populateBluetooth(view);
     }
 
     private void populateNearbyWireless(View view) {
@@ -1207,67 +1225,74 @@ public class Dashboard extends Fragment {
         return !c.contains("WPA") && !c.contains("WEP") && !c.contains("RSN") && !c.contains("PSK");
     }
 
-    private void populateExploitFeed(View view) {
-        android.widget.LinearLayout list = view.findViewById(R.id.home_exploit_list);
+    private android.bluetooth.le.ScanCallback btCallback;
+
+    private void populateBluetooth(View view) {
+        android.widget.LinearLayout list = view.findViewById(R.id.home_bt_list);
         if (list == null) return;
         list.removeAllViews();
-        list.addView(exploitLine("—", "loading ExploitDB…", null));
-        new Thread(() -> {
-            String out = "";
-            try {
-                out = String.join("\n", core.customChrootCommand(
-                        "python3 -c \"import csv;"
-                        + "r=list(csv.reader(open('/opt/exploitdb/files_exploits.csv')));"
-                        + "[print(x[3]+'|'+x[2]) for x in r[-3:]]\" 2>/dev/null", true));
-            } catch (Throwable ignored) {}
-            final java.util.List<String[]> rows = new java.util.ArrayList<>();
-            for (String l : out.split("\n")) {
-                int bar = l.indexOf('|');
-                if (bar > 0) rows.add(new String[]{l.substring(0, bar).trim(), l.substring(bar + 1).trim()});
+        android.bluetooth.BluetoothManager bm = (android.bluetooth.BluetoothManager)
+                context.getSystemService(Context.BLUETOOTH_SERVICE);
+        android.bluetooth.BluetoothAdapter ad = bm == null ? null : bm.getAdapter();
+        if (ad == null || !ad.isEnabled()) {
+            list.addView(apLine("· bluetooth off", R.color.hud_text_mute));
+            return;
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 31
+                && androidx.core.content.ContextCompat.checkSelfPermission(context,
+                        android.Manifest.permission.BLUETOOTH_SCAN)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            list.addView(apLine("· grant Bluetooth permission", R.color.hud_text_mute));
+            return;
+        }
+        final android.bluetooth.le.BluetoothLeScanner scanner = ad.getBluetoothLeScanner();
+        if (scanner == null) {
+            list.addView(apLine("· no BLE scanner", R.color.hud_text_mute));
+            return;
+        }
+        list.addView(apLine("scanning…", R.color.hud_text_mute));
+        final java.util.LinkedHashMap<String, android.bluetooth.le.ScanResult> found =
+                new java.util.LinkedHashMap<>();
+        btCallback = new android.bluetooth.le.ScanCallback() {
+            @Override
+            public void onScanResult(int type, android.bluetooth.le.ScanResult r) {
+                if (r != null && r.getDevice() != null) found.put(r.getDevice().getAddress(), r);
             }
-            activity.runOnUiThread(() -> {
-                list.removeAllViews();
-                if (rows.isEmpty()) {
-                    list.addView(exploitLine("—", "No ExploitDB mirror found", "open Arsenal to search"));
-                    return;
-                }
-                java.util.Collections.reverse(rows);
-                for (String[] r : rows) list.addView(exploitLine(r[0], r[1], null));
-            });
-        }, "home-exploit-feed").start();
+        };
+        try {
+            scanner.startScan(btCallback);
+        } catch (SecurityException e) {
+            list.addView(apLine("· permission denied", R.color.signal_crit));
+            return;
+        }
+        list.postDelayed(() -> {
+            try { scanner.stopScan(btCallback); } catch (Throwable ignored) {}
+            renderBluetooth(list, new java.util.ArrayList<>(found.values()));
+        }, 5000);
     }
 
-    private View exploitLine(String date, String title, String sub) {
-        android.widget.LinearLayout row = new android.widget.LinearLayout(context);
-        row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-        row.setPadding(0, dp(8), 0, dp(8));
-        TextView d = new TextView(context);
-        d.setText(date);
-        d.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.hud_text_mute));
-        d.setTextSize(8.5f);
-        try { d.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(context, R.font.hud_mono)); } catch (Throwable ignored) {}
-        android.widget.LinearLayout.LayoutParams dlp = new android.widget.LinearLayout.LayoutParams(dp(58), android.widget.LinearLayout.LayoutParams.WRAP_CONTENT);
-        d.setLayoutParams(dlp);
-        d.setPadding(0, dp(2), 0, 0);
-        row.addView(d);
-        android.widget.LinearLayout col = new android.widget.LinearLayout(context);
-        col.setOrientation(android.widget.LinearLayout.VERTICAL);
-        TextView t = new TextView(context);
-        t.setText(title);
-        t.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.hud_text));
-        t.setTextSize(11.5f);
-        t.setMaxLines(1);
-        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        col.addView(t);
-        if (sub != null) {
-            TextView s = new TextView(context);
-            s.setText(sub);
-            s.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.hud_text_mute));
-            s.setTextSize(9f);
-            col.addView(s);
+    private void renderBluetooth(android.widget.LinearLayout list,
+                                 java.util.List<android.bluetooth.le.ScanResult> results) {
+        list.removeAllViews();
+        if (results.isEmpty()) {
+            list.addView(apLine("· no devices found", R.color.hud_text_mute));
+            return;
         }
-        row.addView(col);
-        return row;
+        java.util.Collections.sort(results, (a, b) -> b.getRssi() - a.getRssi());
+        int shown = Math.min(4, results.size());
+        for (int i = 0; i < shown; i++) {
+            android.bluetooth.le.ScanResult r = results.get(i);
+            String name = null;
+            if (r.getScanRecord() != null) name = r.getScanRecord().getDeviceName();
+            if (name == null || name.trim().isEmpty()) name = r.getDevice().getAddress();
+            int rssi = r.getRssi();
+            boolean strong = rssi > -75;
+            list.addView(apLine((strong ? "● " : "· ") + name + "   " + rssi + "dBm",
+                    strong ? R.color.hud_text : R.color.hud_text_dim));
+        }
+        if (results.size() > shown) {
+            list.addView(apLine("+ " + (results.size() - shown) + " more…", R.color.hud_text_mute));
+        }
     }
 
     private void openTerminal() {
