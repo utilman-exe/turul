@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_base"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="14dp"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/dash_surface"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="28dp"
             app:cardElevation="0dp"
             app:strokeWidth="0dp">
@@ -85,7 +85,7 @@
                         android:layout_height="wrap_content"
                         android:backgroundTint="#F57C00"
                         android:text="@string/dashboard_magisk_silence"
-                        android:textColor="@color/light_contrast"
+                        android:textColor="@color/hud_base"
                         app:cornerRadius="14dp" />
                 </LinearLayout>
             </LinearLayout>
@@ -97,10 +97,10 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="14dp"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_base"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_surface_2"
             app:strokeWidth="1dp">
 
             <com.zalexdev.stryker.utils.AuroraView
@@ -218,7 +218,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginTop="14dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_surface_2" />
 
                 <LinearLayout
                     android:id="@+id/vm_stats_header"
@@ -356,7 +356,7 @@
                     android:id="@+id/vm_divider_usb"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_surface_2" />
 
                 <LinearLayout
                     android:id="@+id/vm_usb_header"
@@ -449,7 +449,7 @@
                     android:id="@+id/vm_divider_logs"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_surface_2" />
 
                 <LinearLayout
                     android:id="@+id/vm_logs_header"

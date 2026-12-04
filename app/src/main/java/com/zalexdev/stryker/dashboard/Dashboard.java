@@ -106,6 +106,7 @@ public class Dashboard extends Fragment {
     @SuppressLint({"SetTextI18n", "SdCardPath"})
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+        com.zalexdev.stryker.utils.HudGridDrawable.apply(view); // Operator HUD grid background
         this.savedCount = view.findViewById(R.id.saved_count);
         this.recentScanCount = view.findViewById(R.id.recent_scan_count);
         this.toolsGrid = view.findViewById(R.id.tools_grid);
