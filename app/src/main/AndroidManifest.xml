@@ -200,7 +200,7 @@
         <activity-alias
             android:name=".TerminalLauncher"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@mipmap/appicon"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:label="@string/terminal_launcher_label"
             android:targetActivity="com.stryker.terminal.ui.term.NeoTermActivity">
