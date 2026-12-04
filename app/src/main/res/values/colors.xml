@@ -79,4 +79,24 @@
     <color name="dash_surface_high">#EAEAEF</color>
 
     <color name="dash_secondary">#757575</color>
+
+    <!-- ===================== Operator HUD tokens (Phase 1 redesign) ===================== -->
+    <!-- Monochrome ctOS look. Shell UI references these, never raw hex. See
+         docs/superpowers/specs/2026-12-04-operator-redesign-design.md -->
+    <color name="hud_base">#050506</color>
+    <color name="hud_surface_1">#0E0F12</color>
+    <color name="hud_surface_2">#141518</color>
+    <color name="hud_hairline">#24262B</color>
+    <color name="hud_grid">#0FFFFFFF</color>        <!-- white @ ~6% for grid lines -->
+    <color name="hud_text">#F2F2F2</color>
+    <color name="hud_text_dim">#B8B8B8</color>
+    <color name="hud_text_mute">#7A7A7A</color>
+    <color name="hud_text_faint">#555555</color>
+    <color name="hud_inverse_bg">#FFFFFF</color>
+    <color name="hud_inverse_fg">#000000</color>
+    <color name="hud_accent">#FFFFFF</color>
+    <!-- Signal colors: status & severity ONLY -->
+    <color name="signal_ok">#3DDC84</color>
+    <color name="signal_warn">#FFB020</color>
+    <color name="signal_crit">#FF5A5A</color>
 </resources>

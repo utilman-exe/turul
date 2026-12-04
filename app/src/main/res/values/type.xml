@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Operator HUD type scale (Phase 1 redesign).
+     Mono appearances use the bundled @font/hud_mono. -->
+<resources>
+
+    <style name="TextAppearance.Stryker.Brand" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.14</item>
+        <item name="android:textColor">@color/hud_text</item>
+    </style>
+
+    <style name="TextAppearance.Stryker.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/hud_text</item>
+    </style>
+
+    <style name="TextAppearance.Stryker.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/hud_text</item>
+    </style>
+
+    <style name="TextAppearance.Stryker.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/hud_text_dim</item>
+    </style>
+
+    <style name="TextAppearance.Stryker.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/hud_text_mute</item>
+    </style>
+
+    <!-- Data readouts, status lines, tile/section labels. -->
+    <style name="TextAppearance.Stryker.Mono" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/hud_mono</item>
+        <item name="fontFamily">@font/hud_mono</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/hud_text</item>
+    </style>
+
+    <!-- Small uppercase mono used for tile labels and section indices. -->
+    <style name="TextAppearance.Stryker.Mono.Label">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.10</item>
+        <item name="android:textColor">@color/hud_text_mute</item>
+    </style>
+
+</resources>

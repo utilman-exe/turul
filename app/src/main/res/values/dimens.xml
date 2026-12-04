@@ -17,4 +17,7 @@
     <!-- Onboarding -->
     <dimen name="intro_logo_size">44dp</dimen>
     <dimen name="intro_header_height">200dp</dimen>
+    <!-- Operator HUD corner radii (sharper than the shared radius_* scale) -->
+    <dimen name="hud_radius_sm">4dp</dimen>
+    <dimen name="hud_radius_md">6dp</dimen>
 </resources>
