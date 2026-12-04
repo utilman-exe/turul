@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="16dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -35,7 +35,7 @@
                     android:layout_height="22dp"
                     android:layout_gravity="center"
                     android:src="@drawable/lan"
-                    app:tint="#AB47BC" />
+                    app:tint="@color/hud_text" />
             </FrameLayout>
 
             <LinearLayout
@@ -111,15 +111,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:backgroundTint="#AB47BC"
+            android:backgroundTint="@color/hud_text"
             android:maxLines="1"
             android:text="@string/local_scan_target_apply"
-            android:textColor="@color/light_contrast"
+            android:textColor="@color/hud_surface_1"
             app:cornerRadius="14dp"
             app:icon="@drawable/ic_renew"
             app:iconGravity="textStart"
             app:iconSize="16dp"
-            app:iconTint="@color/light_contrast" />
+            app:iconTint="@color/hud_surface_1" />
 
         <LinearLayout
             android:layout_width="match_parent"

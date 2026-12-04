@@ -103,8 +103,8 @@ public class LocalMain extends Fragment {
         mRecyclerView.setAdapter(mAdapter);
 
         refresh.setColorSchemeColors(
-                getResources().getColor(R.color.stryker_accent),
-                0xFFAB47BC);
+                getResources().getColor(R.color.hud_text),
+                0xFFFFFFFF);
         refresh.setOnRefreshListener(this::triggerScan);
         rescanBtn.setOnClickListener(v -> triggerScan());
 
@@ -175,6 +175,12 @@ public class LocalMain extends Fragment {
         mRecyclerView = view.findViewById(R.id.local_list);
         refresh = view.findViewById(R.id.local_refresh);
         img = view.findViewById(R.id.local_img);
+        // Operator HUD: tint the network-scan animation monochrome (it ships blue).
+        if (img != null) {
+            img.addValueCallback(new com.airbnb.lottie.model.KeyPath("**"),
+                    com.airbnb.lottie.LottieProperty.COLOR_FILTER,
+                    frameInfo -> new com.airbnb.lottie.SimpleColorFilter(0xFFB8B8B8));
+        }
         text = view.findViewById(R.id.local_text);
         textSub = view.findViewById(R.id.local_text_sub);
         subtitle = view.findViewById(R.id.local_subtitle);
@@ -360,7 +366,7 @@ public class LocalMain extends Fragment {
         }
 
         String override = core.getString("local_scan_target");
-        int accent = 0xFFAB47BC;
+        int accent = 0xFFFFFFFF;
         int defaultText = themeTextColor();
         if (override != null && !override.isEmpty() && override.contains("/")) {
             String[] parts = override.split("/");

@@ -30,7 +30,7 @@
             app:iconGravity="textStart"
             app:iconPadding="0dp"
             app:iconSize="18dp"
-            app:iconTint="@color/stryker_accent" />
+            app:iconTint="@color/hud_text" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -67,5 +67,5 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginStart="64dp"
-        android:background="@color/light_lite_contrast" />
+        android:background="@color/hud_hairline" />
 </LinearLayout>

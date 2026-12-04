@@ -187,7 +187,7 @@ public class LocalAdapter extends RecyclerView.Adapter<LocalAdapter.ViewHolder> 
             return ContextCompat.getColor(context, R.color.red);
         }
         if (device.getIp().equals(gateway)) {
-            return Color.parseColor("#AB47BC");
+            return ContextCompat.getColor(context, R.color.hud_accent);
         }
         String os = device.getOs() == null ? "" : device.getOs().toLowerCase(Locale.ROOT);
         if (os.contains("windows")) return Color.parseColor("#1565C0");

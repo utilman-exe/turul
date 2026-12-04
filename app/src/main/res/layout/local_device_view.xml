@@ -42,7 +42,7 @@
                         android:layout_height="34dp"
                         android:layout_gravity="center"
                         android:src="@drawable/devices"
-                        app:tint="#AB47BC" />
+                        app:tint="@color/hud_text" />
 
                     <com.google.android.material.textview.MaterialTextView
                         android:id="@+id/port_count"
@@ -52,10 +52,10 @@
                         android:layout_marginEnd="-6dp"
                         android:layout_marginBottom="-4dp"
                         android:background="@drawable/circle"
-                        android:backgroundTint="@color/stryker_accent"
+                        android:backgroundTint="@color/hud_text"
                         android:gravity="center"
                         android:text="0"
-                        android:textColor="@color/light_contrast"
+                        android:textColor="@color/hud_surface_1"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </FrameLayout>
@@ -133,7 +133,7 @@
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="20dp"
-                app:iconTint="@color/stryker_accent" />
+                app:iconTint="@color/hud_text" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/image_dialog_2"
@@ -150,7 +150,7 @@
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="20dp"
-                app:iconTint="@color/stryker_accent" />
+                app:iconTint="@color/hud_text" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/image_dialog_3"
@@ -167,7 +167,7 @@
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="20dp"
-                app:iconTint="@color/stryker_accent" />
+                app:iconTint="@color/hud_text" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/image_dialog_4"
@@ -183,7 +183,7 @@
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="20dp"
-                app:iconTint="@color/stryker_accent" />
+                app:iconTint="@color/hud_text" />
         </LinearLayout>
 
         <com.google.android.material.textview.MaterialTextView
@@ -195,17 +195,17 @@
             android:letterSpacing="0.08"
             android:text="@string/local_section_attacks"
             android:textAllCaps="true"
-            android:textColor="@color/red"
+            android:textColor="@color/signal_crit"
             android:textSize="12sp"
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -234,7 +234,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/screen_search_desktop"
-                        app:tint="@color/red" />
+                        app:tint="@color/signal_crit" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -271,7 +271,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="68dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/netcut"
@@ -294,7 +294,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/cut"
-                        app:tint="#F57C00" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -331,7 +331,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="68dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/launch_hydra"
@@ -354,7 +354,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/key"
-                        app:tint="#D81B60" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -391,7 +391,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="68dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/camera_check"
@@ -414,7 +414,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/nest_cam_indoor"
-                        app:tint="#00897B" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -451,7 +451,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="68dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
 </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -465,17 +465,17 @@
             android:letterSpacing="0.08"
             android:text="@string/local_section_actions"
             android:textAllCaps="true"
-            android:textColor="@color/stryker_accent"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -504,7 +504,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/summarize"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -541,7 +541,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="68dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/generate_payload"
@@ -564,7 +564,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/attachment"
-                        app:tint="#EF6C00" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -601,7 +601,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="68dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/launch_msf"
@@ -624,7 +624,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/shield"
-                        app:tint="@color/red" />
+                        app:tint="@color/signal_crit" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -661,7 +661,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="68dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/wake_on_lan"
@@ -684,7 +684,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/send"
-                        app:tint="#5E35B1" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -721,7 +721,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="68dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/run_exploit"
@@ -744,7 +744,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="9dp"
                         android:src="@drawable/rocket_launch"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"

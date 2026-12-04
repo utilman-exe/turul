@@ -1267,6 +1267,7 @@ public class Dashboard extends Fragment {
         }
         list.postDelayed(() -> {
             try { scanner.stopScan(btCallback); } catch (Throwable ignored) {}
+            if (!isAdded() || getContext() == null) return; // fragment left before scan finished
             renderBluetooth(list, new java.util.ArrayList<>(found.values()));
         }, 5000);
     }

@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="12dp"
-    app:cardBackgroundColor="@color/light_contrast"
+    app:cardBackgroundColor="@color/hud_surface_1"
     app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/light_lite_contrast"
+    app:strokeColor="@color/hud_hairline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -35,7 +35,7 @@
                     android:layout_height="22dp"
                     android:layout_gravity="center"
                     android:src="@drawable/webscan"
-                    app:tint="@color/stryker_accent" />
+                    app:tint="@color/hud_text" />
             </FrameLayout>
 
             <LinearLayout
@@ -101,7 +101,7 @@
                     android:fontFamily="monospace"
                     android:padding="12dp"
                     android:text=""
-                    android:textColor="#D7DAE0"
+                    android:textColor="@color/hud_text_dim"
                     android:textSize="11sp" />
             </ScrollView>
         </LinearLayout>
