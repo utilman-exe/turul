@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nmap_scroll"
-    android:background="@color/light_contrast"
+    android:background="@color/hud_surface_1"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
@@ -48,17 +48,17 @@
             android:letterSpacing="0.08"
             android:text="@string/nmap_section_target"
             android:textAllCaps="true"
-            android:textColor="@color/stryker_accent"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -86,7 +86,7 @@
                             android:layout_height="22dp"
                             android:layout_gravity="center"
                             android:src="@drawable/scanner"
-                            app:tint="#AB47BC" />
+                            app:tint="@color/hud_text" />
                     </FrameLayout>
 
                     <LinearLayout
@@ -127,7 +127,7 @@
                         app:iconGravity="textStart"
                         app:iconPadding="0dp"
                         app:iconSize="20dp"
-                        app:iconTint="@color/stryker_accent" />
+                        app:iconTint="@color/hud_text" />
                 </LinearLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -163,7 +163,7 @@
                     android:layout_marginStart="14dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="14dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -207,7 +207,7 @@
                         android:layout_width="1dp"
                         android:layout_height="36dp"
                         android:layout_gravity="center_vertical"
-                        android:background="@color/light_lite_contrast" />
+                        android:background="@color/hud_hairline" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -241,7 +241,7 @@
                         android:layout_width="1dp"
                         android:layout_height="36dp"
                         android:layout_gravity="center_vertical"
-                        android:background="@color/light_lite_contrast" />
+                        android:background="@color/hud_hairline" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -275,7 +275,7 @@
                         android:layout_width="1dp"
                         android:layout_height="36dp"
                         android:layout_gravity="center_vertical"
-                        android:background="@color/light_lite_contrast" />
+                        android:background="@color/hud_hairline" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -315,8 +315,8 @@
                     android:layout_marginBottom="12dp"
                     android:indeterminate="true"
                     android:visibility="invisible"
-                    app:indicatorColor="#AB47BC"
-                    app:trackColor="@color/light_lite_contrast"
+                    app:indicatorColor="@color/hud_text"
+                    app:trackColor="@color/hud_hairline"
                     app:trackCornerRadius="2dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -330,17 +330,17 @@
             android:letterSpacing="0.08"
             android:text="@string/nmap_section_profile"
             android:textAllCaps="true"
-            android:textColor="#AB47BC"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -402,7 +402,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginTop="12dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="wrap_content"
@@ -486,15 +486,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:backgroundTint="#AB47BC"
+                    android:backgroundTint="@color/hud_text"
                     android:maxLines="1"
                     android:text="@string/nmap_btn_start"
-                    android:textColor="@color/light_contrast"
+                    android:textColor="@color/hud_surface_1"
                     app:cornerRadius="14dp"
                     app:icon="@drawable/scanner"
                     app:iconGravity="textStart"
                     app:iconSize="18dp"
-                    app:iconTint="@color/light_contrast" />
+                    app:iconTint="@color/hud_surface_1" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/nmap_stop_btn"
@@ -504,13 +504,13 @@
                     android:layout_marginTop="6dp"
                     android:maxLines="1"
                     android:text="@string/nmap_btn_stop"
-                    android:textColor="#D32F2F"
+                    android:textColor="@color/signal_crit"
                     android:visibility="gone"
                     app:cornerRadius="14dp"
                     app:icon="@drawable/stop"
                     app:iconGravity="textStart"
                     app:iconSize="18dp"
-                    app:iconTint="#D32F2F" />
+                    app:iconTint="@color/signal_crit" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -523,17 +523,17 @@
             android:letterSpacing="0.08"
             android:text="@string/nmap_section_output"
             android:textAllCaps="true"
-            android:textColor="@color/stryker_accent"
+            android:textColor="@color/hud_text"
             android:textSize="12sp"
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -591,7 +591,7 @@
                         app:iconGravity="textStart"
                         app:iconPadding="0dp"
                         app:iconSize="16dp"
-                        app:iconTint="@color/stryker_accent" />
+                        app:iconTint="@color/hud_text" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -615,7 +615,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="monospace"
                             android:text="@string/nmap_output_placeholder"
-                            android:textColor="#D4D4D4"
+                            android:textColor="@color/hud_text_dim"
                             android:textIsSelectable="true"
                             android:textSize="11sp" />
                     </com.zalexdev.stryker.utils.NoNestedScrollView>
@@ -641,7 +641,7 @@
                         app:iconGravity="textStart"
                         app:iconPadding="0dp"
                         app:iconSize="20dp"
-                        app:iconTint="@color/stryker_accent" />
+                        app:iconTint="@color/hud_text" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/nmap_save_btn"
@@ -657,7 +657,7 @@
                         app:iconGravity="textStart"
                         app:iconPadding="0dp"
                         app:iconSize="20dp"
-                        app:iconTint="@color/stryker_accent" />
+                        app:iconTint="@color/hud_text" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/nmap_share_btn"
@@ -673,7 +673,7 @@
                         app:iconGravity="textStart"
                         app:iconPadding="0dp"
                         app:iconSize="20dp"
-                        app:iconTint="@color/stryker_accent" />
+                        app:iconTint="@color/hud_text" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/nmap_clear_btn"

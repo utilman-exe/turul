@@ -15,6 +15,12 @@
         <item name="colorSurfaceVariant">@color/hud_surface_2</item>
         <item name="colorOnSurfaceVariant">@color/hud_text_dim</item>
         <item name="colorOutline">@color/hud_hairline</item>
+        <item name="colorPrimaryContainer">@color/hud_surface_2</item>
+        <item name="colorOnPrimaryContainer">@color/hud_text</item>
+        <item name="colorSecondaryContainer">@color/hud_surface_2</item>
+        <item name="colorOnSecondaryContainer">@color/hud_text</item>
+        <item name="colorTertiaryContainer">@color/hud_surface_2</item>
+        <item name="colorOnTertiaryContainer">@color/hud_text</item>
         <item name="android:navigationBarColor">@color/hud_base</item>
         <item name="android:statusBarColor">@color/hud_base</item>
         <item name="android:windowLightStatusBar">false</item>
