@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turul — a spread-wing falcon (bird of prey), white on the dark adaptive background. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- body + head + tail -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30
+            c-3.4,0 -5.8,2.8 -5.8,8.4
+            c0,6.2 0.8,12.4 2.2,19.2
+            c-2.6,1.2 -4.4,3.2 -5,6
+            c2.4,-1.4 5,-2 8.6,-2
+            c3.6,0 6.2,0.6 8.6,2
+            c-0.6,-2.8 -2.4,-4.8 -5,-6
+            c1.4,-6.8 2.2,-13 2.2,-19.2
+            c0,-5.6 -2.4,-8.4 -5.8,-8.4 Z" />
+
+    <!-- tail -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,61
+            c-2.4,0 -4,0.4 -5.4,1.2
+            c1,5.4 2.6,10.8 5.4,16.6
+            c2.8,-5.8 4.4,-11.2 5.4,-16.6
+            c-1.4,-0.8 -3,-1.2 -5.4,-1.2 Z" />
+
+    <!-- left wing (swept, feathered lower edge) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M49,44
+            c-9,-7.6 -20,-11.4 -28.4,-4.6
+            c6,1 10.8,2.8 14.4,5.6
+            c-5,-0.4 -9,0.6 -12.4,3
+            c6,0.4 11.2,1.4 15.6,3.6
+            c-3.4,0.8 -6.2,2.4 -8.2,5
+            c7.4,-2.2 14.4,-2 20.8,0.6
+            c-1.2,-6 -2.4,-11.4 -1.8,-17.2 Z" />
+
+    <!-- right wing (mirror) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M59,44
+            c9,-7.6 20,-11.4 28.4,-4.6
+            c-6,1 -10.8,2.8 -14.4,5.6
+            c5,-0.4 9,0.6 12.4,3
+            c-6,0.4 -11.2,1.4 -15.6,3.6
+            c3.4,0.8 6.2,2.4 8.2,5
+            c-7.4,-2.2 -14.4,-2 -20.8,0.6
+            c1.2,-6 2.4,-11.4 1.8,-17.2 Z" />
+</vector>

@@ -3,7 +3,7 @@
 <resources>
 
     <string name="wifi_nodriver_title">Android can\'t use this adapter</string>
-    <string name="wifi_nodriver_body">%1$s is plugged in, but Android\'s kernel has no driver for it — and a driver can\'t be added to a running Android.\n\nStryker can run Wi-Fi inside Linux, which does have the driver. Everything else keeps using root.</string>
+    <string name="wifi_nodriver_body">%1$s is plugged in, but Android\'s kernel has no driver for it — and a driver can\'t be added to a running Android.\n\nTurul can run Wi-Fi inside Linux, which does have the driver. Everything else keeps using root.</string>
     <string name="wifi_nodriver_setup">Set it up</string>
     <string name="wifi_nodriver_later">Not now</string>
 

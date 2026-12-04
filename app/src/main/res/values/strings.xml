@@ -201,7 +201,7 @@
     <string name="settings_delete_title">Delete Turul</string>
     <string name="settings_delete_subtitle">Wipe the chroot and uninstall the app</string>
     <string name="settings_delete_confirm_title">Delete Turul?</string>
-    <string name="settings_delete_confirm_message">Removes the chroot and every tool in it, all app data, saved networks and settings, then uninstalls Stryker. This cannot be undone.</string>
+    <string name="settings_delete_confirm_message">Removes the chroot and every tool in it, all app data, saved networks and settings, then uninstalls Turul. This cannot be undone.</string>
     <string name="settings_delete_progress_title">Deleting Turul</string>
     <string name="settings_delete_step_unmount">Unmounting the chroot</string>
     <string name="settings_delete_step_wipe">Wiping /data/local/stryker</string>
