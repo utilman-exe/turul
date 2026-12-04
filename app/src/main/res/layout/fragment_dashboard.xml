@@ -50,7 +50,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="7dp"
                         android:src="@drawable/magisk"
-                        app:tint="#F57C00" />
+                        app:tint="@color/hud_text_dim" />
 
                     <com.google.android.material.textview.MaterialTextView
                         android:layout_width="0dp"
@@ -83,7 +83,7 @@
                         android:id="@+id/magisk_yes"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:backgroundTint="#F57C00"
+                        android:backgroundTint="@color/hud_inverse_bg"
                         android:text="@string/dashboard_magisk_silence"
                         android:textColor="@color/hud_base"
                         app:cornerRadius="14dp" />
@@ -305,7 +305,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/vm_stat_placeholder"
-                                android:textColor="@color/accent_vm"
+                                android:textColor="@color/hud_text"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -525,7 +525,7 @@
                                     android:focusableInTouchMode="false"
                                     android:fontFamily="monospace"
                                     android:padding="12dp"
-                                    android:textColor="#D7DAE0"
+                                    android:textColor="@color/hud_text_dim"
                                     android:textSize="11sp" />
                             </ScrollView>
                         </LinearLayout>
@@ -579,14 +579,14 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@drawable/wifi"
-                app:tint="@android:color/white" />
+                app:tint="@color/hud_inverse_fg" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:text="@string/dashboard_hero_scan"
-                android:textColor="@android:color/white"
+                android:textColor="@color/hud_inverse_fg"
                 android:textSize="16sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -622,7 +622,7 @@
                 <ImageView
                     style="@style/DashboardRowIcon"
                     android:src="@drawable/latest_wifi"
-                    app:tint="@color/stryker_accent" />
+                    app:tint="@color/hud_text_dim" />
 
                 <com.google.android.material.textview.MaterialTextView
                     style="@style/DashboardRowTitle"
@@ -641,7 +641,7 @@
                 <ImageView
                     style="@style/DashboardRowIcon"
                     android:src="@drawable/latest_local"
-                    app:tint="#AB47BC" />
+                    app:tint="@color/hud_text_dim" />
 
                 <com.google.android.material.textview.MaterialTextView
                     style="@style/DashboardRowTitle"
@@ -673,7 +673,7 @@
                 <ImageView
                     style="@style/DashboardRowIcon"
                     android:src="@drawable/terminal"
-                    app:tint="#5E35B1" />
+                    app:tint="@color/hud_text_dim" />
 
                 <com.google.android.material.textview.MaterialTextView
                     style="@style/DashboardRowTitle"
@@ -691,7 +691,7 @@
                 <ImageView
                     style="@style/DashboardRowIcon"
                     android:src="@drawable/tune"
-                    app:tint="#00897B" />
+                    app:tint="@color/hud_text_dim" />
 
                 <com.google.android.material.textview.MaterialTextView
                     style="@style/DashboardRowTitle"
@@ -709,7 +709,7 @@
                 <ImageView
                     style="@style/DashboardRowIcon"
                     android:src="@drawable/notification"
-                    app:tint="#EF6C00" />
+                    app:tint="@color/hud_text_dim" />
 
                 <com.google.android.material.textview.MaterialTextView
                     style="@style/DashboardRowTitle"
@@ -727,7 +727,7 @@
                 <ImageView
                     style="@style/DashboardRowIcon"
                     android:src="@drawable/bug_report"
-                    app:tint="#C62828" />
+                    app:tint="@color/hud_text_dim" />
 
                 <com.google.android.material.textview.MaterialTextView
                     style="@style/DashboardRowTitle"

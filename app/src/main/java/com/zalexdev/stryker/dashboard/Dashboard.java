@@ -204,6 +204,7 @@ public class Dashboard extends Fragment {
         }
 
         vmAurora = view.findViewById(R.id.vm_aurora);
+        if (vmAurora != null) vmAurora.setVisibility(View.GONE); // Phase 2: drop green aurora for mono VM card
         if (vmAurora != null) {
             vmAurora.setGlow(0.0032f);
             vmAurora.setPillarWidth(10f);
@@ -404,7 +405,7 @@ public class Dashboard extends Fragment {
 
     private void setCardLit(boolean lit) {
         if (vmAurora == null) return;
-        vmAurora.setVisibility(lit ? View.VISIBLE : View.GONE);
+        vmAurora.setVisibility(View.GONE); // Phase 2: VM card is mono; engine state shown by the ring + text
         View card = getView() == null ? null : getView().findViewById(R.id.vm_card);
         if (!(card instanceof ViewGroup)) return;
         if (lit) {
@@ -999,7 +1000,9 @@ public class Dashboard extends Fragment {
 
         android.widget.FrameLayout badge = new android.widget.FrameLayout(context);
         badge.setLayoutParams(new LinearLayout.LayoutParams(dp(58), dp(58)));
-        badge.setBackgroundResource(tool.tile);
+        // Operator HUD (Phase 2): monochrome tiles — white icon on a hairline surface,
+        // ignoring the legacy per-tool tile/tint colors.
+        badge.setBackgroundResource(R.drawable.hud_tile_bg);
 
         android.widget.ImageView icon = new android.widget.ImageView(context);
         android.widget.FrameLayout.LayoutParams ilp =
@@ -1007,7 +1010,7 @@ public class Dashboard extends Fragment {
         ilp.gravity = android.view.Gravity.CENTER;
         icon.setLayoutParams(ilp);
         icon.setImageResource(tool.icon);
-        icon.setColorFilter(tool.tint);
+        icon.setColorFilter(androidx.core.content.ContextCompat.getColor(context, R.color.hud_accent));
         badge.addView(icon);
         cell.addView(badge);
 
