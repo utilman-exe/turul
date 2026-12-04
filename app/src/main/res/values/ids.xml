@@ -21,4 +21,6 @@
     <item name="hid_item" type="id" />
     <item name="usb_arsenal_item" type="id" />
     <item name="macchanger_item" type="id" />
+    <item name="signal_radar_item" type="id" />
+    <item name="bt_radar_item" type="id" />
 </resources>

@@ -34,6 +34,19 @@ public class RadarView extends View {
             this.angleDeg = angleDeg;
             this.alert = alert;
         }
+
+        /**
+         * Build a blip from a signal reading: {@code nearDbm} maps to the centre,
+         * {@code farDbm} to the outer ring, with a stable bearing derived from {@code key}.
+         */
+        public static Blip fromSignal(int rssi, int nearDbm, int farDbm, String key, boolean alert) {
+            float span = (float) (nearDbm - farDbm); // positive
+            float frac = span == 0f ? 0f : (nearDbm - rssi) / span; // 0 near .. 1 far
+            if (frac < 0f) frac = 0f; else if (frac > 1f) frac = 1f;
+            float radiusFrac = 0.1f + frac * 0.85f;
+            float angle = (key == null ? 0 : (key.hashCode() & 0x7fffffff)) % 360;
+            return new Blip(radiusFrac, angle, alert);
+        }
     }
 
     private final Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);

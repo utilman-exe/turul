@@ -768,6 +768,12 @@ public class MainActivity extends AppCompatActivity {
 
         static Fragment fragmentFor(int itemId) {
             if (itemId == R.id.wifi_item) return new Wifi();
+            if (itemId == R.id.signal_radar_item)
+                return com.zalexdev.stryker.radar.RadarScannerFragment.create(
+                        com.zalexdev.stryker.radar.RadarScannerFragment.MODE_WIFI);
+            if (itemId == R.id.bt_radar_item)
+                return com.zalexdev.stryker.radar.RadarScannerFragment.create(
+                        com.zalexdev.stryker.radar.RadarScannerFragment.MODE_BLE);
             if (itemId == R.id.lan_item) return new LocalMain();
             if (itemId == R.id.macchanger_item) return new MACChangerFragment();
             if (itemId == R.id.dasboard_item) return new Dashboard();
@@ -887,6 +893,8 @@ public class MainActivity extends AppCompatActivity {
         m.put(R.id.terminal_item,     new DrawerSpec("Terminal",         R.drawable.terminal,    0xFF1565C0, CAT_ESSENTIALS));
         m.put(R.id.logs_item,         new DrawerSpec("Logs",             R.drawable.bug_report,  0xFF1565C0, CAT_ESSENTIALS));
         m.put(R.id.wifi_item,         new DrawerSpec("WiFi networks",    R.drawable.wifi,        0xFF1565C0, CAT_WIRELESS));
+        m.put(R.id.signal_radar_item, new DrawerSpec("Signal radar",     R.drawable.ic_radar,    0xFF1565C0, CAT_WIRELESS));
+        m.put(R.id.bt_radar_item,     new DrawerSpec("Bluetooth radar",  R.drawable.ic_bt_radar, 0xFF3949AB, CAT_WIRELESS));
         m.put(R.id.hs_item,           new DrawerSpec("Handshakes",       R.drawable.storage,     0xFF00897B, CAT_WIRELESS));
         m.put(R.id.macchanger_item,   new DrawerSpec("MAC changer",      R.drawable.password,    0xFF1565C0, CAT_ROOT));
         m.put(R.id.wpair_item,        new DrawerSpec("WhisperPair (BLE)", R.drawable.wpair,      0xFF3949AB, CAT_WIRELESS));
