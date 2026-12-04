@@ -210,10 +210,26 @@
             android:paddingBottom="4dp">
 
             <LinearLayout
-                android:id="@+id/home_bt_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="8dp"
+                android:paddingBottom="4dp">
+
+                <com.zalexdev.stryker.utils.RadarView
+                    android:id="@+id/home_bt_radar"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp" />
+
+                <LinearLayout
+                    android:id="@+id/home_bt_list"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/home_bt_more"

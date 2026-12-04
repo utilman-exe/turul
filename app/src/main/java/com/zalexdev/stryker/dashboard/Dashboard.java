@@ -1248,12 +1248,38 @@ public class Dashboard extends Fragment {
         return blips;
     }
 
+    /**
+     * Same proximity mapping as the Wi-Fi radar, for BLE devices: RSSI -> distance
+     * from centre (stronger nearer), stable bearing per device address. Very close
+     * devices are flagged for the alert colour.
+     */
+    private java.util.List<com.zalexdev.stryker.utils.RadarView.Blip> btRadarBlips(
+            java.util.List<android.bluetooth.le.ScanResult> results) {
+        java.util.List<com.zalexdev.stryker.utils.RadarView.Blip> blips = new java.util.ArrayList<>();
+        int n = Math.min(results.size(), 18);
+        for (int i = 0; i < n; i++) {
+            android.bluetooth.le.ScanResult r = results.get(i);
+            int rssi = r.getRssi();
+            // BLE RSSI -45 dBm (very close) -> centre; -100 dBm (far) -> outer ring.
+            float frac = (-45f - rssi) / 55f;
+            if (frac < 0f) frac = 0f; else if (frac > 1f) frac = 1f;
+            float radiusFrac = 0.1f + frac * 0.85f;
+            String key = (r.getDevice() != null && r.getDevice().getAddress() != null)
+                    ? r.getDevice().getAddress() : ("b" + i);
+            float angle = (key.hashCode() & 0x7fffffff) % 360;
+            blips.add(new com.zalexdev.stryker.utils.RadarView.Blip(radiusFrac, angle, rssi > -55));
+        }
+        return blips;
+    }
+
     private android.bluetooth.le.ScanCallback btCallback;
 
     private void populateBluetooth(View view) {
         android.widget.LinearLayout list = view.findViewById(R.id.home_bt_list);
+        final com.zalexdev.stryker.utils.RadarView radar = view.findViewById(R.id.home_bt_radar);
         if (list == null) return;
         list.removeAllViews();
+        if (radar != null) radar.clear();
         android.bluetooth.BluetoothManager bm = (android.bluetooth.BluetoothManager)
                 context.getSystemService(Context.BLUETOOTH_SERVICE);
         android.bluetooth.BluetoothAdapter ad = bm == null ? null : bm.getAdapter();
@@ -1291,18 +1317,21 @@ public class Dashboard extends Fragment {
         list.postDelayed(() -> {
             try { scanner.stopScan(btCallback); } catch (Throwable ignored) {}
             if (!isAdded() || getContext() == null) return; // fragment left before scan finished
-            renderBluetooth(list, new java.util.ArrayList<>(found.values()));
+            renderBluetooth(list, radar, new java.util.ArrayList<>(found.values()));
         }, 5000);
     }
 
     private void renderBluetooth(android.widget.LinearLayout list,
+                                 com.zalexdev.stryker.utils.RadarView radar,
                                  java.util.List<android.bluetooth.le.ScanResult> results) {
         list.removeAllViews();
         if (results.isEmpty()) {
             list.addView(apLine("· no devices found", R.color.hud_text_mute));
+            if (radar != null) radar.clear();
             return;
         }
         java.util.Collections.sort(results, (a, b) -> b.getRssi() - a.getRssi());
+        if (radar != null) radar.setNetworks(btRadarBlips(results));
         int shown = Math.min(4, results.size());
         for (int i = 0; i < shown; i++) {
             android.bluetooth.le.ScanResult r = results.get(i);
