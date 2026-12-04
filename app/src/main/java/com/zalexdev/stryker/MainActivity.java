@@ -454,8 +454,9 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         new Thread(() -> {
-            if (core.probeFile(Core.CHROOT_MARKER) == Core.Presence.NO
-                    || core.probeFolder(Core.CHROOT_ROOT + "/usr") == Core.Presence.NO) {
+            // NetHunter integration (approach #1): an attached external chroot (e.g. Kali
+            // NetHunter) has no Stryker version marker, so treat presence of /usr as installed.
+            if (core.probeFolder(Core.CHROOT_ROOT + "/usr") == Core.Presence.NO) {
                 launchRunning = false;
                 Intent update = AppIntroActivity.updateIntent(this,
                         com.zalexdev.stryker.engine.EngineType.CHROOT);

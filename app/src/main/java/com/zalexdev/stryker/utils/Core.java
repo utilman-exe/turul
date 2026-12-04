@@ -96,7 +96,10 @@ public class Core {
     public final static String EXECUTE = AppPaths.FILES + "/chroot_exec ";
     public final static String BUSYBOX = AppPaths.FILES + "/busybox ";
     public final static String SHELL = "bash";
-    public final static String CHROOT_ROOT = "/data/local/stryker/release";
+    // NetHunter integration (approach #1 PoC): attach to the Kali NetHunter chroot
+    // instead of Stryker's own ~4 GB chroot. NetHunter owns these files; Stryker only
+    // adds its CORE/exploits helper subdirs. See docs/.../2026-12-04-nethunter-integration-design.md
+    public final static String CHROOT_ROOT = "/data/local/nhsystem/kali-arm64";
 
     public final static String CHROOT_MARKER_VERSION = "6.5";
     public final static String CHROOT_MARKER = CHROOT_ROOT + "/" + CHROOT_MARKER_VERSION;
@@ -736,6 +739,12 @@ public class Core {
 
     }
     public Boolean mountCore(){
+        // NetHunter integration (approach #1): if the chroot is already mounted (e.g. NetHunter
+        // mounted it), attach without running Stryker's own bind mounts — one owner of mount state.
+        if (isMounted()) {
+            try { GuestCore.ensure(this); } catch (Throwable ignored) {}
+            return true;
+        }
         customMegaCommand(AppPaths.FILES + "/bootroot");
         boolean mounted = isMounted();
         if (mounted) {
@@ -776,6 +785,11 @@ public class Core {
     public boolean safeDeleteTree(String path) {
         if (path == null || path.trim().isEmpty() || path.trim().equals("/")) {
             logger.writeLine("Refusing to delete an empty or root path", 3);
+            return false;
+        }
+        // NetHunter integration safety: never delete NetHunter-owned chroot files.
+        if (path.trim().startsWith("/data/local/nhsystem")) {
+            logger.writeLine("Refusing to delete NetHunter-owned path " + path, 3);
             return false;
         }
         if (!mountTableReadable()) {

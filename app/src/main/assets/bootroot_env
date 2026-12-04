@@ -25,7 +25,8 @@ for helper in chroot_exec bash_exec bootroot killroot; do
 done
 
 ## Define chroot path to MNT variable.
-MNT="/data/local/stryker/release"
+## NetHunter integration (approach #1): attach to the Kali NetHunter chroot.
+MNT="/data/local/nhsystem/kali-arm64"
 
 ## Validate busybox path.
 if [ ! -x "$BUSYBOX" ]; then
