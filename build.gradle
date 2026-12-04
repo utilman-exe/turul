@@ -1,4 +1,6 @@
 buildscript {
+    ext.strykerAppId = "com.zalexdev.stryker"
+    ext.strykerDevSuffix = ".dev"
     ext.kotlin_version = '1.8.22'
     repositories {
         google()

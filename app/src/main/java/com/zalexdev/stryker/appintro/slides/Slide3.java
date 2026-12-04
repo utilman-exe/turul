@@ -1,5 +1,7 @@
 package com.zalexdev.stryker.appintro.slides;
 
+import com.zalexdev.stryker.utils.AppPaths;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.NotificationChannel;
@@ -53,7 +55,7 @@ public class Slide3 extends Fragment implements IntroPage {
 
     @SuppressLint("SdCardPath")
     private static final String DOWNLOADED_CHROOT_PATH =
-            "/data/data/com.zalexdev.stryker/files/chroot64-debian.tar.gz";
+            AppPaths.FILES + "/chroot64-debian.tar.gz";
 
     private static final int NOTIFICATION_ID = 34;
 
@@ -208,10 +210,10 @@ public class Slide3 extends Fragment implements IntroPage {
                         log(LogLevel.WARN, "Stryker payload did not verify — /CORE tools may be missing");
                     }
                     core.deleteFile("/sdcard/Stryker/exploits/");
-                    core.copyFile("/data/data/com.zalexdev.stryker/files/checker.py",
+                    core.copyFile(AppPaths.FILES + "/checker.py",
                             "/data/local/stryker/release/exploits/checker.py");
                     core.copyFile("/data/local/stryker/release/exploits/", "/sdcard/Stryker/exploits");
-                    core.chmodFolder("/data/data/com.zalexdev.stryker/files");
+                    core.chmodFolder(AppPaths.FILES);
                     markStage(InstallStage.DEPLOYING_EXPLOITS, RowState.DONE);
                     log(LogLevel.SUCCESS, "Exploits deployed to /sdcard/Stryker/exploits");
 
@@ -357,7 +359,7 @@ public class Slide3 extends Fragment implements IntroPage {
 
     @SuppressLint("SdCardPath")
     private boolean clear() {
-        core.chmodFolder("/data/data/com.zalexdev.stryker/files/");
+        core.chmodFolder(AppPaths.FILES + "/");
         core.createFolder(core.getStorage() + "/Stryker/");
         core.createFolder("/data/local/stryker");
         boolean anyMount = !core.mountsUnder(Core.CHROOT_ROOT).isEmpty();

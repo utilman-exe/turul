@@ -154,8 +154,7 @@ public class TerminalSession extends TerminalOutput {
     this.mEnv = env;
   }
 
-  private static final String VM_RESIZE_MARKER =
-      "/data/data/com.zalexdev.stryker/files/.vm_pty_resize";
+  private static final String VM_RESIZE_MARKER = com.stryker.terminal.component.config.NeoTermPath.ROOT_PATH + "/.vm_pty_resize";
 
   public void updateSize(int columns, int rows) {
     if (mEmulator == null) {

@@ -36,10 +36,12 @@ android {
 
   buildTypes {
     release {
+      buildConfigField "String", "APP_ID", "\"${rootProject.ext.strykerAppId}\""
       minifyEnabled false
       shrinkResources false
     }
     debug {
+      buildConfigField "String", "APP_ID", "\"${rootProject.ext.strykerAppId}${rootProject.ext.strykerDevSuffix}\""
       minifyEnabled false
       shrinkResources false
     }

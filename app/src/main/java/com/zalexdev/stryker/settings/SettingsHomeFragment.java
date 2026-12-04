@@ -1,5 +1,7 @@
 package com.zalexdev.stryker.settings;
 
+import com.zalexdev.stryker.utils.AppPaths;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
@@ -305,7 +307,7 @@ public class SettingsHomeFragment extends Fragment {
             }
             ui(() -> progress.setMessage(getString(R.string.settings_delete_step_uninstall)));
 
-            core.customCommand("pm uninstall com.zalexdev.stryker");
+            core.customCommand("pm uninstall " + AppPaths.PKG);
         }, "stryker-delete").start();
     }
 

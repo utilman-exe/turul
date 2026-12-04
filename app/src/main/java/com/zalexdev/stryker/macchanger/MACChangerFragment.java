@@ -1,5 +1,7 @@
 package com.zalexdev.stryker.macchanger;
 
+import com.zalexdev.stryker.utils.AppPaths;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ClipData;
@@ -357,7 +359,7 @@ public class MACChangerFragment extends Fragment {
 
     private void runChangemacScript(String iface, String mac) {
         new AdvancedProcess(activity, context,
-                "/data/data/com.zalexdev.stryker/files/changemac " + iface + " " + mac, false) {
+                AppPaths.FILES + "/changemac " + iface + " " + mac, false) {
             @Override
             public void onFinished(ArrayList<String> outputList) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

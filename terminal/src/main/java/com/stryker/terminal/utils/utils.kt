@@ -51,9 +51,22 @@ fun Context.extractAssetsDir(assetDir: String, extractDir: String) = kotlin.runC
           input.copyTo(output)
         }
       }
+      fixScriptPackage(outFile)
     }
     outFile.setExecutable(true, false)
   }
+}
+
+/** Package name the bundled scripts are written for; rewritten for suffixed builds (e.g. ".dev"). */
+private const val ASSET_PKG = "com.zalexdev.stryker"
+
+private fun fixScriptPackage(file: File) {
+  if (com.stryker.terminal.BuildConfig.APP_ID == ASSET_PKG) return
+  val bytes = file.readBytes()
+  if (bytes.size < 2 || bytes[0] != '#'.code.toByte() || bytes[1] != '!'.code.toByte()) return
+  val text = String(bytes, Charsets.UTF_8)
+  val fixed = text.replace("/data/data/$ASSET_PKG/", "/data/data/${com.stryker.terminal.BuildConfig.APP_ID}/")
+  if (fixed != text) file.writeText(fixed, Charsets.UTF_8)
 }
 
 fun Context.runApt(

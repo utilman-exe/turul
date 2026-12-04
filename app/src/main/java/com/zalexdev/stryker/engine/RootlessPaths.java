@@ -1,5 +1,7 @@
 package com.zalexdev.stryker.engine;
 
+import com.zalexdev.stryker.utils.AppPaths;
+
 import android.content.Context;
 
 import java.io.File;
@@ -47,5 +49,5 @@ public final class RootlessPaths {
         return new File(base(c), ".active");
     }
     public static final String ACTIVE_FLAG_PATH =
-            "/data/data/com.zalexdev.stryker/files/rootless/.active";
+            AppPaths.FILES + "/rootless/.active";
 }

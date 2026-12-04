@@ -8,7 +8,7 @@ android {
     ndkVersion '25.1.8937393'
 
     defaultConfig {
-        applicationId "com.zalexdev.stryker"
+        applicationId rootProject.ext.strykerAppId
         minSdk 24
         targetSdk 37
         versionCode 651
@@ -44,6 +44,8 @@ android {
         }
 
         debug {
+            applicationIdSuffix rootProject.ext.strykerDevSuffix
+            versionNameSuffix "-dev"
             minifyEnabled false
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

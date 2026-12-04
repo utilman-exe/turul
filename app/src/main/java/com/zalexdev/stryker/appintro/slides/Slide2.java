@@ -1,5 +1,7 @@
 package com.zalexdev.stryker.appintro.slides;
 
+import com.zalexdev.stryker.utils.AppPaths;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
@@ -189,9 +191,9 @@ public class Slide2 extends Fragment implements IntroPage {
     private void runSetup() {
         boolean rooted = rootGranted;
         if (rooted) {
-            core.customCommand("pm grant com.zalexdev.stryker android.permission.WRITE_EXTERNAL_STORAGE", true);
-            core.customCommand("pm grant com.zalexdev.stryker android.permission.READ_EXTERNAL_STORAGE", true);
-            core.customCommand("dumpsys deviceidle whitelist +com.zalexdev.stryker", true);
+            core.customCommand("pm grant " + AppPaths.PKG + " android.permission.WRITE_EXTERNAL_STORAGE", true);
+            core.customCommand("pm grant " + AppPaths.PKG + " android.permission.READ_EXTERNAL_STORAGE", true);
+            core.customCommand("dumpsys deviceidle whitelist +" + AppPaths.PKG, true);
         }
 
         core.putString("vnc_passwd", "stryker");
@@ -216,7 +218,7 @@ public class Slide2 extends Fragment implements IntroPage {
         core.putBoolean("dash", true);
         core.putInt("night", 2);
         core.putInt("threads", 100);
-        if (rooted) core.chmodFolder("/data/data/com.zalexdev.stryker/files");
+        if (rooted) core.chmodFolder(AppPaths.FILES);
     }
 
     private void refreshStatuses() {
@@ -258,7 +260,7 @@ public class Slide2 extends Fragment implements IntroPage {
         try {
             android.os.PowerManager pm =
                     (android.os.PowerManager) context.getSystemService(Context.POWER_SERVICE);
-            return pm != null && pm.isIgnoringBatteryOptimizations("com.zalexdev.stryker");
+            return pm != null && pm.isIgnoringBatteryOptimizations(AppPaths.PKG);
         } catch (Throwable t) {
             return false;
         }
@@ -281,10 +283,13 @@ public class Slide2 extends Fragment implements IntroPage {
             try {
                 in = assetManager.open(filename, AssetManager.ACCESS_STREAMING);
                 @SuppressLint("SdCardPath") File outFile =
-                        new File("/data/data/com.zalexdev.stryker/files/", filename);
+                        new File(AppPaths.FILES + "/", filename);
                 out = new FileOutputStream(outFile);
                 copyFile(in, out);
                 out.flush();
+                out.close();
+                out = null;
+                AppPaths.fixExtractedScript(outFile);
             } catch (IOException ignored) {
             } finally {
                 if (in != null) try { in.close(); } catch (IOException ignored) {}
@@ -293,8 +298,8 @@ public class Slide2 extends Fragment implements IntroPage {
         }
         Core.extractBusybox(activity);
         if (!core.isRootless()) {
-            core.customCommand("dos2unix /data/data/com.zalexdev.stryker/files/*.sh", true);
-            core.customCommand("dos2unix /data/data/com.zalexdev.stryker/files/*root*", true);
+            core.customCommand("dos2unix " + AppPaths.FILES + "/*.sh", true);
+            core.customCommand("dos2unix " + AppPaths.FILES + "/*root*", true);
         }
     }
 

@@ -93,8 +93,8 @@ import com.stryker.terminal.bridge.StrykerLog;
 
 public class Core {
 
-    public final static String EXECUTE = "/data/data/com.zalexdev.stryker/files/chroot_exec ";
-    public final static String BUSYBOX = "/data/data/com.zalexdev.stryker/files/busybox ";
+    public final static String EXECUTE = AppPaths.FILES + "/chroot_exec ";
+    public final static String BUSYBOX = AppPaths.FILES + "/busybox ";
     public final static String SHELL = "bash";
     public final static String CHROOT_ROOT = "/data/local/stryker/release";
 
@@ -736,7 +736,7 @@ public class Core {
 
     }
     public Boolean mountCore(){
-        customMegaCommand("/data/data/com.zalexdev.stryker/files/bootroot");
+        customMegaCommand(AppPaths.FILES + "/bootroot");
         boolean mounted = isMounted();
         if (mounted) {
             try { GuestCore.ensure(this); } catch (Throwable ignored) {}
@@ -816,7 +816,7 @@ public class Core {
     }
 
     public Boolean unmountCore(){
-        customMegaCommand("/data/data/com.zalexdev.stryker/files/killroot");
+        customMegaCommand(AppPaths.FILES + "/killroot");
         return mountTableReadable() && mountsUnder(CHROOT_ROOT).isEmpty();
     }
     public Boolean isMounted(){
@@ -971,10 +971,10 @@ public class Core {
     public boolean checkMagiskNotification(){
         reCreateProcess();
         if (!getBoolean("offed")){
-        String cmd = "/data/data/com.zalexdev.stryker/files/sqlite3 /data/adb/magisk.db \"SELECT notification FROM policies WHERE package_name='com.zalexdev.stryker';\"";
+        String cmd = AppPaths.FILES + "/sqlite3 /data/adb/magisk.db \"SELECT notification FROM policies WHERE package_name='" + AppPaths.PKG + "';\"";
         boolean b = Core.contains(customCommand(cmd),"1");
         if (!b) {
-            cmd = "/data/data/com.zalexdev.stryker/files/sqlite3 /data/adb/magisk.db \"SELECT notification FROM policies WHERE uid='"+android.os.Process.myUid()+"';\"";
+            cmd = AppPaths.FILES + "/sqlite3 /data/adb/magisk.db \"SELECT notification FROM policies WHERE uid='"+android.os.Process.myUid()+"';\"";
             b = Core.contains(customCommand(cmd),"1");
         }
         return b;}else{
@@ -1307,7 +1307,7 @@ public class Core {
         if (mac == null || mac.length() < 8) return vendor;
         try {
             if (db == null || !db.isOpen()){
-                db = SQLiteDatabase.openDatabase("/data/data/com.zalexdev.stryker/files/vendors.db", null, SQLiteDatabase.OPEN_READONLY);
+                db = SQLiteDatabase.openDatabase(AppPaths.FILES + "/vendors.db", null, SQLiteDatabase.OPEN_READONLY);
             }
             Cursor cursor = db.rawQuery("select MacPrefix,VendorName from macvendor where MacPrefix LIKE '%"+mac.substring(0,8).toUpperCase(Locale.ROOT)+"%' COLLATE NOCASE", null);
             if (cursor.moveToFirst()) {
@@ -1326,7 +1326,7 @@ public class Core {
         String model = "";
         try {
             if (dbCodename == null || !dbCodename.isOpen()){
-                dbCodename = SQLiteDatabase.openDatabase("/data/data/com.zalexdev.stryker/files/codenames.db", null, SQLiteDatabase.OPEN_READONLY);
+                dbCodename = SQLiteDatabase.openDatabase(AppPaths.FILES + "/codenames.db", null, SQLiteDatabase.OPEN_READONLY);
             }
             Cursor cursor = dbCodename.rawQuery("SELECT manufacture,model FROM codename WHERE codename = '"+codename+"';", null);
 
@@ -1540,12 +1540,12 @@ public class Core {
 
     public void disableMagiskNotification() {
 
-                if (contains(customCommand("/data/data/com.zalexdev.stryker/files/sqlite3 "
+                if (contains(customCommand(AppPaths.FILES + "/sqlite3 "
                         + "/data/adb/magisk.db"
                         + " \"UPDATE policies SET logging='0',notification='0' WHERE package_name='"
-                        + "com.zalexdev.stryker"
+                        + AppPaths.PKG
                         + "';\""), "no such"))
-                {customCommand("/data/data/com.zalexdev.stryker/files/sqlite3 "
+                {customCommand(AppPaths.FILES + "/sqlite3 "
                                         + "/data/adb/magisk.db"
                                         + " \"UPDATE policies SET logging='0',notification='0' WHERE uid='"
                                         + android.os.Process.myUid()
