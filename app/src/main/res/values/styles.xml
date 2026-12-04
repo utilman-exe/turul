@@ -282,6 +282,59 @@
         <item name="android:paddingBottom">@dimen/space_sm</item>
     </style>
 
+    <!-- Command Deck metric cell -->
+    <style name="Widget.Turul.Metric" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/hud_tile_bg</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">6dp</item>
+    </style>
+    <style name="Widget.Turul.Metric.Value" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/hud_mono</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/hud_text</item>
+    </style>
+    <style name="Widget.Turul.Metric.Label" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">1dp</item>
+        <item name="android:fontFamily">@font/hud_mono</item>
+        <item name="android:textSize">8sp</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textColor">@color/hud_text_mute</item>
+    </style>
+
+    <!-- Command Deck buttons -->
+    <style name="Widget.Turul.Cmd" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@color/hud_inverse_bg</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">@font/hud_mono</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/hud_inverse_fg</item>
+        <item name="android:paddingTop">13dp</item>
+        <item name="android:paddingBottom">13dp</item>
+    </style>
+    <style name="Widget.Turul.Cmd.Ghost" parent="Widget.Turul.Cmd">
+        <item name="android:background">@drawable/hud_tile_bg</item>
+        <item name="android:textColor">@color/hud_text</item>
+    </style>
+
     <!-- Status chip: inverted (white bg, black mono text). -->
     <style name="Widget.Stryker.StatusChip" parent="TextAppearance.Stryker.Mono.Label">
         <item name="android:background">@color/hud_inverse_bg</item>

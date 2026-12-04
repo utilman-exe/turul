@@ -120,6 +120,7 @@ public class Dashboard extends Fragment {
         view.findViewById(R.id.dash_hero).setOnClickListener(
                 v -> receiver.changeFragment(R.id.wifi_item));
         view.findViewById(R.id.terminal).setOnClickListener(v -> openTerminal());
+        setupCommandDeck(view);
         view.findViewById(R.id.dash_customize).setOnClickListener(v -> showCustomize());
         view.findViewById(R.id.dash_report).setOnClickListener(v -> reportBug());
         view.findViewById(R.id.dash_github).setOnClickListener(
@@ -1118,6 +1119,155 @@ public class Dashboard extends Fragment {
         } catch (Exception e) {
             core.toaster(url);
         }
+    }
+
+    // ===================== Operator Command Deck =====================
+    private void setupCommandDeck(View view) {
+        // Old single hero is replaced by the SCAN/SHELL command row.
+        View hero = view.findViewById(R.id.dash_hero);
+        if (hero != null) hero.setVisibility(View.GONE);
+
+        View scan = view.findViewById(R.id.cmd_scan);
+        if (scan != null) scan.setOnClickListener(v -> receiver.changeFragment(R.id.wifi_item));
+        View shell = view.findViewById(R.id.cmd_shell);
+        if (shell != null) shell.setOnClickListener(v -> openTerminal());
+        View arsenal = view.findViewById(R.id.home_open_arsenal);
+        if (arsenal != null) arsenal.setOnClickListener(v -> receiver.changeFragment(R.id.arsenal_item));
+
+        // Metrics
+        TextView mEngine = view.findViewById(R.id.home_m_engine);
+        TextView mHosts = view.findViewById(R.id.home_m_hosts);
+        TextView mSaved = view.findViewById(R.id.home_m_saved);
+        TextView readout = view.findViewById(R.id.home_readout);
+        com.zalexdev.stryker.engine.EngineType et =
+                com.zalexdev.stryker.engine.EngineType.active(core);
+        if (mEngine != null) mEngine.setText(et == com.zalexdev.stryker.engine.EngineType.CHROOT
+                ? "CH" : (et == com.zalexdev.stryker.engine.EngineType.UML ? "UML" : "VM"));
+        if (mHosts != null) mHosts.setText(String.valueOf(core.getLastNetworkScan().size()));
+        if (mSaved != null) mSaved.setText(String.valueOf(core.getSavedNetworks().size()));
+        if (readout != null) readout.setText("root@turul:~# engine "
+                + (core.isRootless() ? "rootless" : "chroot"));
+
+        populateNearbyWireless(view);
+        populateExploitFeed(view);
+    }
+
+    private void populateNearbyWireless(View view) {
+        android.widget.LinearLayout list = view.findViewById(R.id.home_ap_list);
+        com.zalexdev.stryker.utils.RadarView radar = view.findViewById(R.id.home_radar);
+        TextView mAps = view.findViewById(R.id.home_m_aps);
+        if (list == null) return;
+        list.removeAllViews();
+        java.util.List<android.net.wifi.ScanResult> results;
+        try {
+            android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager)
+                    context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+            results = wm == null ? null : wm.getScanResults();
+        } catch (Throwable t) {
+            results = null;
+        }
+        if (results == null || results.isEmpty()) {
+            list.addView(apLine("no scan yet · tap SCAN", R.color.hud_text_mute));
+            if (radar != null) radar.setBlips(0, 0);
+            return;
+        }
+        java.util.Collections.sort(results, (a, b) -> b.level - a.level);
+        int open = 0;
+        for (android.net.wifi.ScanResult r : results) if (isOpen(r)) open++;
+        if (mAps != null) mAps.setText(String.valueOf(results.size()));
+        if (radar != null) radar.setBlips(results.size(), open);
+        int shown = Math.min(4, results.size());
+        for (int i = 0; i < shown; i++) {
+            android.net.wifi.ScanResult r = results.get(i);
+            String ssid = (r.SSID == null || r.SSID.isEmpty()) ? "<hidden>" : r.SSID;
+            boolean op = isOpen(r);
+            list.addView(apLine((op ? "● " : "· ") + ssid + (op ? "  OPEN" : ""),
+                    op ? R.color.signal_crit : R.color.hud_text_dim));
+        }
+        if (results.size() > shown) {
+            list.addView(apLine("+ " + (results.size() - shown) + " more…", R.color.hud_text_mute));
+        }
+    }
+
+    private TextView apLine(String text, int colorRes) {
+        TextView tv = new TextView(context);
+        tv.setText(text);
+        tv.setTextColor(androidx.core.content.ContextCompat.getColor(context, colorRes));
+        tv.setTextSize(11f);
+        tv.setMaxLines(1);
+        tv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        try { tv.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(context, R.font.hud_mono)); }
+        catch (Throwable ignored) {}
+        tv.setPadding(0, dp(2), 0, dp(2));
+        return tv;
+    }
+
+    private boolean isOpen(android.net.wifi.ScanResult r) {
+        String c = r.capabilities == null ? "" : r.capabilities.toUpperCase();
+        return !c.contains("WPA") && !c.contains("WEP") && !c.contains("RSN") && !c.contains("PSK");
+    }
+
+    private void populateExploitFeed(View view) {
+        android.widget.LinearLayout list = view.findViewById(R.id.home_exploit_list);
+        if (list == null) return;
+        list.removeAllViews();
+        list.addView(exploitLine("—", "loading ExploitDB…", null));
+        new Thread(() -> {
+            String out = "";
+            try {
+                out = String.join("\n", core.customChrootCommand(
+                        "python3 -c \"import csv;"
+                        + "r=list(csv.reader(open('/opt/exploitdb/files_exploits.csv')));"
+                        + "[print(x[3]+'|'+x[2]) for x in r[-3:]]\" 2>/dev/null", true));
+            } catch (Throwable ignored) {}
+            final java.util.List<String[]> rows = new java.util.ArrayList<>();
+            for (String l : out.split("\n")) {
+                int bar = l.indexOf('|');
+                if (bar > 0) rows.add(new String[]{l.substring(0, bar).trim(), l.substring(bar + 1).trim()});
+            }
+            activity.runOnUiThread(() -> {
+                list.removeAllViews();
+                if (rows.isEmpty()) {
+                    list.addView(exploitLine("—", "No ExploitDB mirror found", "open Arsenal to search"));
+                    return;
+                }
+                java.util.Collections.reverse(rows);
+                for (String[] r : rows) list.addView(exploitLine(r[0], r[1], null));
+            });
+        }, "home-exploit-feed").start();
+    }
+
+    private View exploitLine(String date, String title, String sub) {
+        android.widget.LinearLayout row = new android.widget.LinearLayout(context);
+        row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        row.setPadding(0, dp(8), 0, dp(8));
+        TextView d = new TextView(context);
+        d.setText(date);
+        d.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.hud_text_mute));
+        d.setTextSize(8.5f);
+        try { d.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(context, R.font.hud_mono)); } catch (Throwable ignored) {}
+        android.widget.LinearLayout.LayoutParams dlp = new android.widget.LinearLayout.LayoutParams(dp(58), android.widget.LinearLayout.LayoutParams.WRAP_CONTENT);
+        d.setLayoutParams(dlp);
+        d.setPadding(0, dp(2), 0, 0);
+        row.addView(d);
+        android.widget.LinearLayout col = new android.widget.LinearLayout(context);
+        col.setOrientation(android.widget.LinearLayout.VERTICAL);
+        TextView t = new TextView(context);
+        t.setText(title);
+        t.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.hud_text));
+        t.setTextSize(11.5f);
+        t.setMaxLines(1);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        col.addView(t);
+        if (sub != null) {
+            TextView s = new TextView(context);
+            s.setText(sub);
+            s.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.hud_text_mute));
+            s.setTextSize(9f);
+            col.addView(s);
+        }
+        row.addView(col);
+        return row;
     }
 
     private void openTerminal() {

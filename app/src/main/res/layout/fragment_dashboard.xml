@@ -91,6 +91,147 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- ===================== Operator Command Deck ===================== -->
+        <com.zalexdev.stryker.utils.HudFrame
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/home_readout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/hud_mono"
+                    android:text="root@turul:~#"
+                    android:textColor="@color/hud_text_dim"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/Widget.Turul.Metric" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <TextView android:id="@+id/home_m_engine" style="@style/Widget.Turul.Metric.Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" />
+                        <TextView style="@style/Widget.Turul.Metric.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ENGINE" />
+                    </LinearLayout>
+                    <LinearLayout style="@style/Widget.Turul.Metric" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <TextView android:id="@+id/home_m_hosts" style="@style/Widget.Turul.Metric.Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                        <TextView style="@style/Widget.Turul.Metric.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="HOSTS" />
+                    </LinearLayout>
+                    <LinearLayout style="@style/Widget.Turul.Metric" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <TextView android:id="@+id/home_m_aps" style="@style/Widget.Turul.Metric.Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                        <TextView style="@style/Widget.Turul.Metric.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="APS" />
+                    </LinearLayout>
+                    <LinearLayout style="@style/Widget.Turul.Metric" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                        <TextView android:id="@+id/home_m_saved" style="@style/Widget.Turul.Metric.Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                        <TextView style="@style/Widget.Turul.Metric.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="KEYS" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.zalexdev.stryker.utils.HudFrame>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/cmd_scan"
+                style="@style/Widget.Turul.Cmd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="7dp"
+                android:text="⊚  SCAN" />
+
+            <TextView
+                android:id="@+id/cmd_shell"
+                style="@style/Widget.Turul.Cmd.Ghost"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="▸  SHELL" />
+        </LinearLayout>
+
+        <TextView style="@style/Widget.Stryker.SectionHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NEARBY WIRELESS" />
+
+        <LinearLayout
+            android:id="@+id/home_wifi_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/hud_tile_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <com.zalexdev.stryker.utils.RadarView
+                android:id="@+id/home_radar"
+                android:layout_width="88dp"
+                android:layout_height="88dp" />
+
+            <LinearLayout
+                android:id="@+id/home_ap_list"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/hud_mono"
+                    android:text="scanning…"
+                    android:textColor="@color/hud_text_mute"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/Widget.Stryker.SectionHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EXPLOIT FEED" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/hud_tile_bg"
+            android:orientation="vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+
+            <LinearLayout
+                android:id="@+id/home_exploit_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/home_open_arsenal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/hud_mono"
+                android:gravity="center"
+                android:letterSpacing="0.1"
+                android:paddingTop="10dp"
+                android:paddingBottom="8dp"
+                android:text="OPEN ARSENAL ›"
+                android:textColor="@color/hud_text_mute"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <TextView style="@style/Widget.Stryker.SectionHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ENGINE" />
+
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/vm_card"
             android:layout_width="match_parent"
