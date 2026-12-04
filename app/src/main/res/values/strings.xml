@@ -8,7 +8,7 @@
     <string name="local_scan">Scanning the local network — this can take a while</string>
     <string name="no_results">No results found</string>
     <string name="ew_welcome">Add your own exploit. Follow the steps, then tap Continue.</string>
-    <string name="ew_path">(/sdcard/Stryker/exploits/)</string>
+    <string name="ew_path">(/sdcard/Turul/exploits/)</string>
     <string name="select">Path to exploit: click to select</string>
     <string name="no_pattern">That line is not in the file. Obfuscation or a different script format can cause this. Check it and try again.</string>
     <string name="warn">Warning</string>
@@ -299,14 +299,14 @@ manager</string>
     <string name="arsenal_add_subtitle">Pick a script, name it, add a success pattern.</string>
     <string name="arsenal_add_step_file">Source file</string>
     <string name="arsenal_add_file_placeholder">Choose a file</string>
-    <string name="arsenal_add_file_hint">Lives under /sdcard/Stryker/exploits</string>
+    <string name="arsenal_add_file_hint">Lives under /sdcard/Turul/exploits</string>
     <string name="arsenal_add_field_title">Exploit name</string>
     <string name="arsenal_add_field_args">Arguments</string>
     <string name="arsenal_add_field_args_hint">Use {IP}, {PORT}, {MAC}, {GW}, {MASK} or any {VAR} — Arsenal asks for values before launch.</string>
     <string name="arsenal_add_field_success">Success pattern</string>
     <string name="arsenal_add_field_success_hint">Substring printed on success. Empty = always successful.</string>
     <string name="arsenal_add_pick_file_title">Pick a script</string>
-    <string name="arsenal_add_no_files">No files in /sdcard/Stryker/exploits — copy one there first.</string>
+    <string name="arsenal_add_no_files">No files in /sdcard/Turul/exploits — copy one there first.</string>
     <string name="arsenal_add_file_required">Choose a script first.</string>
     <string name="arsenal_add_title_required">Give it a name.</string>
     <string name="arsenal_add_no_pattern_title">No success pattern</string>
@@ -322,7 +322,7 @@ manager</string>
     <string name="arsenal_run_fill_vars">Fill all {variables} before launching.</string>
     <string name="arsenal_run_delete">Remove from hub</string>
     <string name="arsenal_run_delete_confirm_title">Remove from hub?</string>
-    <string name="arsenal_run_delete_confirm_body">Remove %1$s from your hub? The file stays in /sdcard/Stryker/exploits.</string>
+    <string name="arsenal_run_delete_confirm_body">Remove %1$s from your hub? The file stays in /sdcard/Turul/exploits.</string>
 
     <string name="arsenal_db_search_hint">Search ExploitDB (e.g. eternalblue)</string>
     <string name="arsenal_db_search_required">Type a query.</string>
@@ -357,8 +357,8 @@ manager</string>
     <string name="arsenal_db_add_to_hub">Add to Hub</string>
     <string name="arsenal_db_missing_path">No path on this entry.</string>
     <string name="arsenal_db_missing_id">No EDB-ID on this entry.</string>
-    <string name="arsenal_db_copying">Copying script to /sdcard/Stryker/exploits…</string>
-    <string name="arsenal_db_saved_file">Saved to /sdcard/Stryker/exploits</string>
+    <string name="arsenal_db_copying">Copying script to /sdcard/Turul/exploits…</string>
+    <string name="arsenal_db_saved_file">Saved to /sdcard/Turul/exploits</string>
     <string name="arsenal_db_added_to_hub">Added to hub</string>
 
     <string name="arsenal_run_batch_title">Exploit Hub</string>
@@ -541,12 +541,12 @@ manager</string>
     <string name="hs_section_files">Captures</string>
     <string name="hs_status_count">%1$d captured</string>
     <string name="hs_status_empty">No captures yet</string>
-    <string name="hs_storage_path">/sdcard/Stryker/captured</string>
+    <string name="hs_storage_path">/sdcard/Turul/captured</string>
     <string name="hs_meta_size">Size</string>
     <string name="hs_meta_cracked">Cracked</string>
     <string name="hs_meta_total">Total</string>
     <string name="hs_empty_title">Capture handshakes from the Wi-Fi screen</string>
-    <string name="hs_empty_body">Captures in /sdcard/Stryker/captured appear here.</string>
+    <string name="hs_empty_body">Captures in /sdcard/Turul/captured appear here.</string>
     <string name="hs_open_capture">Open Wi-Fi scanner</string>
     <string name="hs_refresh">Refresh</string>
     <string name="hs_action_brute">Crack with wordlist</string>
@@ -577,7 +577,7 @@ manager</string>
     <string name="hs_rename_title">Rename capture</string>
     <string name="hs_rename_hint">new-name.cap</string>
     <string name="hs_wordlist_title">Pick a wordlist</string>
-    <string name="hs_wordlist_empty">Drop wordlists into /sdcard/Stryker/wordlists</string>
+    <string name="hs_wordlist_empty">Drop wordlists into /sdcard/Turul/wordlists</string>
     <string name="hs_password_label">Password</string>
     <string name="hs_password_copy">Copy password</string>
     <string name="hs_password_copied">Password copied</string>
@@ -746,7 +746,7 @@ manager</string>
     <string name="msf_runner_killed">Background jobs killed</string>
 
     <string name="payload_title">Payload generator</string>
-    <string name="payload_subtitle">Forge a stager with msfvenom + msfpc and drop it into Stryker/payloads.</string>
+    <string name="payload_subtitle">Forge a stager with msfvenom + msfpc and drop it into Turul/payloads.</string>
     <string name="payload_section_preset">Preset</string>
     <string name="payload_section_target">Target</string>
     <string name="payload_section_output">Output</string>
@@ -765,7 +765,7 @@ manager</string>
     <string name="payload_log_title">Build log</string>
     <string name="payload_status_idle">Fill in the form and tap Generate</string>
     <string name="payload_status_running">Forging payload — keep dialog open</string>
-    <string name="payload_status_done">Saved to /sdcard/Stryker/payloads</string>
+    <string name="payload_status_done">Saved to /sdcard/Turul/payloads</string>
     <string name="payload_status_failed">Build failed — see log</string>
     <string name="payload_invalid">Fill all four fields first</string>
 
@@ -844,7 +844,7 @@ manager</string>
     <string name="hydra_action_copy">Copy credentials</string>
     <string name="hydra_validation_target">Set a service and a host first</string>
     <string name="hydra_validation_creds">Enter a password (or switch to wordlists)</string>
-    <string name="hydra_validation_wordlist">Pick a wordlist — drop files into /sdcard/Stryker/wordlists</string>
+    <string name="hydra_validation_wordlist">Pick a wordlist — drop files into /sdcard/Turul/wordlists</string>
     <string name="hydra_toast_copied">Copied to clipboard</string>
 
     <string name="geomac_title">GeoMac</string>

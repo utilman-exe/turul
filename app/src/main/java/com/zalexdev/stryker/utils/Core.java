@@ -329,14 +329,14 @@ public class Core {
 
     public String guestShare() {
         if (isRootless()) return guest().guestSharePath();
-        return "/sdcard/Stryker";
+        return "/sdcard/Turul";
     }
 
     public String hostPath(String path) {
         if (path == null || path.isEmpty()) return null;
         String mapped = null;
         String guestRoot = null;
-        for (String candidate : new String[]{"/sdcard/Stryker", "/host"}) {
+        for (String candidate : new String[]{"/sdcard/Turul", "/sdcard/Stryker", "/host"}) {
             if (path.equals(candidate) || path.startsWith(candidate + "/")) {
                 guestRoot = candidate;
                 break;
@@ -500,9 +500,9 @@ public class Core {
             File d = guest().shareDir();
             if (d != null) return d.getAbsolutePath();
             File ext = context.getExternalFilesDir(null);
-            if (ext != null) return new File(ext, "Stryker").getAbsolutePath();
+            if (ext != null) return new File(ext, "Turul").getAbsolutePath();
         }
-        return getStorage() + "Stryker";
+        return getStorage() + "Turul";
     }
 
     public boolean hasAllFilesAccess() {
@@ -843,7 +843,7 @@ public class Core {
             if (s.contains(" " + root + "/proc ")) proc = true;
             if (s.contains(" " + root + "/sys ")) sys = true;
             if (s.contains(" " + root + "/dev ")) dev = true;
-            if (s.contains(" " + root + "/sdcard/Stryker ")) sdcard = true;
+            if (s.contains(" " + root + "/sdcard/Turul ")) sdcard = true;
         }
         return proc && sys && dev && sdcard;
     }

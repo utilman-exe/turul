@@ -19,7 +19,7 @@ f_chk_chroot() {
 
 ######### CHECK IF FS IS ALL MOUNTED ALREADY #########
 f_isAllReady(){
-    for i in proc sys dev dev/pts system sdcard/Stryker; do
+    for i in proc sys dev dev/pts system sdcard/Turul; do
         if $BUSYBOX mountpoint -q "$MNT/$i"; then
             echo "[+] $i was mounted already."
             continue
@@ -33,18 +33,18 @@ f_isAllReady(){
 }
 
 ######### MOUNT SDCARD #########
-# SAFETY: bind ONLY our own /sdcard/Stryker folder into the chroot, never the
+# SAFETY: bind ONLY our own /sdcard/Turul folder into the chroot, never the
 # whole shared storage. Binding the entire /sdcard meant a stray "rm -rf" of the
 # chroot tree (our own uninstall, killroot, or a third-party cleaner run while
 # still mounted) could recurse through the bind and wipe the user's ENTIRE
-# internal storage. Scoping the bind to /sdcard/Stryker bounds that blast radius
-# to our own folder. The chroot still sees the data at /sdcard/Stryker exactly
+# internal storage. Scoping the bind to /sdcard/Turul bounds that blast radius
+# to our own folder. The chroot still sees the data at /sdcard/Turul exactly
 # as before, so nothing else changes.
 f_mount_sdcard() {
-    if $BUSYBOX mountpoint -q "$MNT/sdcard/Stryker"; then
+    if $BUSYBOX mountpoint -q "$MNT/sdcard/Turul"; then
         return 0
     fi
-    mkdir -p "$MNT/sdcard/Stryker"
+    mkdir -p "$MNT/sdcard/Turul"
     for sdcard in \
         "$EXTERNAL_STORAGE" \
         /storage/emulated/0 \
@@ -53,9 +53,9 @@ f_mount_sdcard() {
         /sdcard
     do
         if [ -d "$sdcard" ]; then
-            mkdir -p "$sdcard/Stryker"
-            $BUSYBOX mount -o bind "$sdcard/Stryker" "$MNT/sdcard/Stryker" &&
-                echo "[+] mounted /sdcard/Stryker" && return 0
+            mkdir -p "$sdcard/Turul"
+            $BUSYBOX mount -o bind "$sdcard/Turul" "$MNT/sdcard/Turul" &&
+                echo "[+] mounted /sdcard/Turul" && return 0
         fi
     done
     return 1

@@ -240,18 +240,18 @@ public class Slide3 extends Fragment implements IntroPage {
                     } else {
                         log(LogLevel.WARN, "Stryker payload did not verify — /CORE tools may be missing");
                     }
-                    core.deleteFile("/sdcard/Stryker/exploits/");
+                    core.deleteFile("/sdcard/Turul/exploits/");
                     core.copyFile(AppPaths.FILES + "/checker.py",
                             "/data/local/stryker/release/exploits/checker.py");
-                    core.copyFile("/data/local/stryker/release/exploits/", "/sdcard/Stryker/exploits");
+                    core.copyFile("/data/local/stryker/release/exploits/", "/sdcard/Turul/exploits");
                     core.chmodFolder(AppPaths.FILES);
                     markStage(InstallStage.DEPLOYING_EXPLOITS, RowState.DONE);
-                    log(LogLevel.SUCCESS, "Exploits deployed to /sdcard/Stryker/exploits");
+                    log(LogLevel.SUCCESS, "Exploits deployed to /sdcard/Turul/exploits");
 
                     markStage(InstallStage.FINALIZING, RowState.ACTIVE);
                     log(LogLevel.CMD, "echo update > " + Core.CHROOT_MARKER);
                     core.customCommand("echo update > " + Core.CHROOT_MARKER);
-                    core.deleteFile("/sdcard/Stryker/exploits/checker.py");
+                    core.deleteFile("/sdcard/Turul/exploits/checker.py");
                     markStage(InstallStage.FINALIZING, RowState.DONE);
                     log(LogLevel.SUCCESS, "Version marker written");
 
@@ -391,7 +391,7 @@ public class Slide3 extends Fragment implements IntroPage {
     @SuppressLint("SdCardPath")
     private boolean clear() {
         core.chmodFolder(AppPaths.FILES + "/");
-        core.createFolder(core.getStorage() + "/Stryker/");
+        core.createFolder(core.getStorage() + "/Turul/");
         core.createFolder("/data/local/stryker");
         boolean anyMount = !core.mountsUnder(Core.CHROOT_ROOT).isEmpty();
         if (anyMount || core.isMounted() || core.checkFolder(Core.CHROOT_ROOT + "/bin")) {
@@ -402,15 +402,15 @@ public class Slide3 extends Fragment implements IntroPage {
                 return false;
             }
         }
-        core.deleteFile(core.getStorage() + "Stryker/release");
+        core.deleteFile(core.getStorage() + "Turul/release");
         core.deleteFile(core.getStorage() + "Download/stryker.apk");
-        core.createFolder(core.getStorage() + "Stryker");
-        core.createFolder(core.getStorage() + "Stryker/hs");
-        core.createFolder(core.getStorage() + "Stryker/captured");
-        core.createFolder(core.getStorage() + "Stryker/exploits");
-        core.createFolder(core.getStorage() + "Stryker/wordlists");
-        core.createFolder(core.getStorage() + "Stryker/reports");
-        core.createFolder(core.getStorage() + "Stryker/rs");
+        core.createFolder(core.getStorage() + "Turul");
+        core.createFolder(core.getStorage() + "Turul/hs");
+        core.createFolder(core.getStorage() + "Turul/captured");
+        core.createFolder(core.getStorage() + "Turul/exploits");
+        core.createFolder(core.getStorage() + "Turul/wordlists");
+        core.createFolder(core.getStorage() + "Turul/reports");
+        core.createFolder(core.getStorage() + "Turul/rs");
         return true;
     }
 

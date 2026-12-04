@@ -101,7 +101,7 @@ public class Logger {
             editor.flush();
             fOut.flush();
             editor.close();
-            customCommand("su -c 'cp " + path + filename + " /sdcard/Stryker/reports/'");
+            customCommand("su -c 'cp " + path + filename + " /sdcard/Turul/reports/'");
         } catch (IOException e) {
             e.printStackTrace();
         }
