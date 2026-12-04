@@ -95,7 +95,10 @@ public class MainActivity extends AppCompatActivity {
     private static final java.util.Set<Integer> VM_INDEPENDENT_IDS = new java.util.HashSet<>(java.util.Arrays.asList(
             R.id.dasboard_item, R.id.logs_item, R.id.about_item,
             R.id.wpair_item, R.id.geomac_item,
-            R.id.wordlists_item));
+            R.id.wordlists_item,
+            // Terminal self-reports setup state; the Shell nav launches it ungated, so the
+            // Tools tile must match (otherwise it is dead in rootless-before-VM). See review #4.
+            R.id.terminal_item));
     private MetasploitUtils metasploitUtils;
     private ArrayList<WiFINetwork> networks;
     private ArrayList<Device> devices = new ArrayList<>();
