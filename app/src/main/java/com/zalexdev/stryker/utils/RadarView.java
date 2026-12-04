@@ -2,24 +2,39 @@ package com.zalexdev.stryker.utils;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
 import android.graphics.SweepGradient;
 import android.util.AttributeSet;
 import android.view.View;
 
 import androidx.annotation.Nullable;
 
-import java.util.Random;
+import java.util.List;
 
 /**
- * Operator HUD radar: concentric rings + a continuously rotating sweep, with a few blips.
- * Monochrome; a blip can be flagged "alert" (open network) to draw it in the critical signal color.
- * Purely decorative/live-feel — {@link #setBlips(int, int)} seeds how many dots and how many alerts.
+ * Operator HUD radar: concentric rings + a continuously rotating sweep, plotting the
+ * actual networks found nearby. Each blip is placed by signal strength — the stronger
+ * the signal, the closer to the centre — at a stable bearing per network, so the dots
+ * read as a real proximity map rather than decoration. Monochrome; an "alert" blip
+ * (open network) draws in the critical signal colour. Feed it with {@link #setNetworks(List)}.
  */
 public class RadarView extends View {
+
+    /** One network on the radar. */
+    public static final class Blip {
+        /** 0 = at the centre (strongest), 1 = at the outer ring (weakest). */
+        public final float radiusFrac;
+        /** Bearing in degrees; keep it stable per network so blips don't jump between scans. */
+        public final float angleDeg;
+        /** True for an open network (drawn in the critical colour). */
+        public final boolean alert;
+
+        public Blip(float radiusFrac, float angleDeg, boolean alert) {
+            this.radiusFrac = Math.max(0f, Math.min(1f, radiusFrac));
+            this.angleDeg = angleDeg;
+            this.alert = alert;
+        }
+    }
 
     private final Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -27,10 +42,8 @@ public class RadarView extends View {
     private final Paint alert = new Paint(Paint.ANTI_ALIAS_FLAG);
     private Paint sweep;
     private float angle = 0f;
-    private int blips = 5;
-    private int alerts = 1;
-    private final Random rnd = new Random(42);
-    private float[] bx = new float[0], by = new float[0];
+
+    private float[] bx = new float[0], by = new float[0], bsize = new float[0];
     private boolean[] ba = new boolean[0];
 
     public RadarView(Context c) { this(c, null); }
@@ -43,29 +56,33 @@ public class RadarView extends View {
         line.setColor(0xCCFFFFFF);
         blip.setColor(0xFFFFFFFF);
         alert.setColor(0xFFFF5A5A);
-        seed();
     }
 
     private float dp(float v) {
         return v * getResources().getDisplayMetrics().density;
     }
 
-    public void setBlips(int count, int alertCount) {
-        this.blips = Math.max(0, Math.min(count, 12));
-        this.alerts = Math.max(0, Math.min(alertCount, blips));
-        seed();
+    /** Clear all blips (e.g. before a scan has run). */
+    public void clear() {
+        bx = new float[0]; by = new float[0]; bsize = new float[0]; ba = new boolean[0];
         invalidate();
     }
 
-    private void seed() {
-        bx = new float[blips]; by = new float[blips]; ba = new boolean[blips];
-        for (int i = 0; i < blips; i++) {
-            double ang = rnd.nextDouble() * Math.PI * 2;
-            double r = 0.25 + rnd.nextDouble() * 0.7; // fraction of radius
-            bx[i] = (float) (Math.cos(ang) * r);
-            by[i] = (float) (Math.sin(ang) * r);
-            ba[i] = i < alerts;
+    /** Plot the given networks, nearest (strongest) toward the centre. */
+    public void setNetworks(@Nullable List<Blip> nets) {
+        if (nets == null || nets.isEmpty()) { clear(); return; }
+        int n = Math.min(nets.size(), 18);
+        bx = new float[n]; by = new float[n]; bsize = new float[n]; ba = new boolean[n];
+        for (int i = 0; i < n; i++) {
+            Blip b = nets.get(i);
+            double rad = Math.toRadians(b.angleDeg);
+            bx[i] = (float) (Math.cos(rad) * b.radiusFrac);
+            by[i] = (float) (Math.sin(rad) * b.radiusFrac);
+            ba[i] = b.alert;
+            // Stronger (smaller radiusFrac) reads a touch larger.
+            bsize[i] = dp(2f) + (1f - b.radiusFrac) * dp(1.6f);
         }
+        invalidate();
     }
 
     @Override
@@ -90,9 +107,9 @@ public class RadarView extends View {
         canvas.drawLine(cx, cy, cx, cy - rad, line);
         canvas.restore();
 
-        for (int i = 0; i < blips; i++) {
+        for (int i = 0; i < bx.length; i++) {
             float x = cx + bx[i] * rad, y = cy + by[i] * rad;
-            canvas.drawCircle(x, y, dp(2.4f), ba[i] ? alert : blip);
+            canvas.drawCircle(x, y, bsize[i], ba[i] ? alert : blip);
         }
 
         angle += 1.6f;

@@ -1186,14 +1186,14 @@ public class Dashboard extends Fragment {
         }
         if (results == null || results.isEmpty()) {
             list.addView(apLine("no scan yet · tap SCAN", R.color.hud_text_mute));
-            if (radar != null) radar.setBlips(0, 0);
+            if (radar != null) radar.clear();
             return;
         }
         java.util.Collections.sort(results, (a, b) -> b.level - a.level);
         int open = 0;
         for (android.net.wifi.ScanResult r : results) if (isOpen(r)) open++;
         if (mAps != null) mAps.setText(String.valueOf(results.size()));
-        if (radar != null) radar.setBlips(results.size(), open);
+        if (radar != null) radar.setNetworks(toRadarBlips(results));
         int shown = Math.min(4, results.size());
         for (int i = 0; i < shown; i++) {
             android.net.wifi.ScanResult r = results.get(i);
@@ -1223,6 +1223,29 @@ public class Dashboard extends Fragment {
     private boolean isOpen(android.net.wifi.ScanResult r) {
         String c = r.capabilities == null ? "" : r.capabilities.toUpperCase();
         return !c.contains("WPA") && !c.contains("WEP") && !c.contains("RSN") && !c.contains("PSK");
+    }
+
+    /**
+     * Map scan results onto the radar: signal strength -> distance from centre
+     * (stronger is nearer), with a stable bearing per BSSID so blips hold position
+     * across refreshes. Open networks are flagged for the alert colour.
+     */
+    private java.util.List<com.zalexdev.stryker.utils.RadarView.Blip> toRadarBlips(
+            java.util.List<android.net.wifi.ScanResult> results) {
+        java.util.List<com.zalexdev.stryker.utils.RadarView.Blip> blips = new java.util.ArrayList<>();
+        int n = Math.min(results.size(), 18);
+        for (int i = 0; i < n; i++) {
+            android.net.wifi.ScanResult r = results.get(i);
+            // RSSI -40 dBm (very close) -> centre; -90 dBm (far) -> outer ring.
+            float frac = (-40f - r.level) / 50f;
+            if (frac < 0f) frac = 0f; else if (frac > 1f) frac = 1f;
+            float radiusFrac = 0.1f + frac * 0.85f;
+            String key = (r.BSSID != null && !r.BSSID.isEmpty()) ? r.BSSID
+                    : (r.SSID != null && !r.SSID.isEmpty()) ? r.SSID : ("i" + i);
+            float angle = (key.hashCode() & 0x7fffffff) % 360;
+            blips.add(new com.zalexdev.stryker.utils.RadarView.Blip(radiusFrac, angle, isOpen(r)));
+        }
+        return blips;
     }
 
     private android.bluetooth.le.ScanCallback btCallback;
