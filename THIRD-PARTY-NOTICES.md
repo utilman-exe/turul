@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-StrykerOSS is licensed under the **GNU General Public License v3.0** (see [`LICENSE`](LICENSE)).
+Turul is licensed under the **GNU General Public License v3.0** (see [`LICENSE`](LICENSE)).
 It incorporates and/or bundles the third-party components listed below. Each component
 remains under its own license; only the combined work is distributed under the GPLv3.
 All listed licenses are GPLv3-compatible. The in-app *About → Open-source licenses*
@@ -39,7 +39,7 @@ their licenses in the in-app *About → Open-source licenses* screen.
 ## Guest-core payload (`assets/rootless/stryker-guest-core.tar.enc`)
 
 Unpacked into the Linux environment at first boot. Each tool runs as a separate program
-inside the guest and is aggregated with, not linked into, Stryker.
+inside the guest and is aggregated with, not linked into, Turul.
 
 | Path in tar | Origin | License |
 |---|---|---|

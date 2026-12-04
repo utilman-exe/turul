@@ -23,12 +23,12 @@ android {
 
     signingConfigs {
         release {
-            def storeFilePath = project.findProperty('STRYKER_RELEASE_STORE_FILE') ?: System.getenv('STRYKER_RELEASE_STORE_FILE')
+            def storeFilePath = project.findProperty('TURUL_RELEASE_STORE_FILE') ?: System.getenv('TURUL_RELEASE_STORE_FILE')
             if (storeFilePath) {
                 storeFile file(storeFilePath)
-                storePassword project.findProperty('STRYKER_RELEASE_STORE_PASSWORD') ?: System.getenv('STRYKER_RELEASE_STORE_PASSWORD')
-                keyAlias project.findProperty('STRYKER_RELEASE_KEY_ALIAS') ?: System.getenv('STRYKER_RELEASE_KEY_ALIAS')
-                keyPassword project.findProperty('STRYKER_RELEASE_KEY_PASSWORD') ?: System.getenv('STRYKER_RELEASE_KEY_PASSWORD')
+                storePassword project.findProperty('TURUL_RELEASE_STORE_PASSWORD') ?: System.getenv('TURUL_RELEASE_STORE_PASSWORD')
+                keyAlias project.findProperty('TURUL_RELEASE_KEY_ALIAS') ?: System.getenv('TURUL_RELEASE_KEY_ALIAS')
+                keyPassword project.findProperty('TURUL_RELEASE_KEY_PASSWORD') ?: System.getenv('TURUL_RELEASE_KEY_PASSWORD')
             }
         }
     }
@@ -38,7 +38,7 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            if (project.findProperty('STRYKER_RELEASE_STORE_FILE') || System.getenv('STRYKER_RELEASE_STORE_FILE')) {
+            if (project.findProperty('TURUL_RELEASE_STORE_FILE') || System.getenv('TURUL_RELEASE_STORE_FILE')) {
                 signingConfig signingConfigs.release
             }
         }
