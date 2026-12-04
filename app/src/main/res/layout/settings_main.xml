@@ -50,7 +50,7 @@
                 android:letterSpacing="0.08"
                 android:text="@string/settings_section_engine"
                 android:textAllCaps="true"
-                android:textColor="@color/stryker_accent"
+                android:textColor="@color/hud_text"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -58,10 +58,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -85,7 +85,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/tune"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -125,10 +125,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:visibility="gone"
-                app:cardBackgroundColor="@color/light_contrast"
+                app:cardBackgroundColor="@color/hud_surface_1"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/light_lite_contrast"
+                app:strokeColor="@color/hud_hairline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -152,7 +152,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/wifi"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -194,7 +194,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             android:text="@string/settings_section_wifi"
-            android:textColor="@color/stryker_accent"
+            android:textColor="@color/hud_text"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textAllCaps="true"
@@ -204,10 +204,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -236,7 +236,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/wifi"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -263,6 +263,9 @@
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                         android:id="@+id/autowifi_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -274,7 +277,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/save_aps_row"
@@ -297,7 +300,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/save_outlined"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -324,6 +327,9 @@
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                         android:id="@+id/save_aps"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -335,7 +341,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/pixie_iface_down_row"
@@ -358,7 +364,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/wifi_tethering"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -385,6 +391,9 @@
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                         android:id="@+id/pixie_iface_down_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -396,7 +405,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/internal_deauth_row"
@@ -419,7 +428,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/deauth"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -446,6 +455,9 @@
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                         android:id="@+id/internal_deauth_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -458,7 +470,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/change_interfaces"
@@ -481,7 +493,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/wifi_tethering"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -518,7 +530,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/change_commands"
@@ -541,7 +553,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/terminal"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -583,7 +595,7 @@
             android:layout_marginTop="16dp"
             android:layout_marginBottom="8dp"
             android:text="@string/settings_section_local"
-            android:textColor="#AB47BC"
+            android:textColor="@color/hud_text"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textAllCaps="true"
@@ -593,10 +605,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -625,7 +637,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/screen_search_desktop"
-                        app:tint="#AB47BC" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -652,6 +664,9 @@
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                         android:id="@+id/autoscan_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -663,7 +678,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/banner_row"
@@ -686,7 +701,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/analytics"
-                        app:tint="#AB47BC" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -713,6 +728,9 @@
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                         android:id="@+id/banner_detect"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -724,7 +742,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/max_par"
@@ -747,7 +765,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/devices"
-                        app:tint="#AB47BC" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -801,7 +819,7 @@
             android:letterSpacing="0.08"
             android:text="@string/settings_section_geo"
             android:textAllCaps="true"
-            android:textColor="#7E57C2"
+            android:textColor="@color/hud_text"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -809,10 +827,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -841,7 +859,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/wifi"
-                        app:tint="#7E57C2" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -868,6 +886,9 @@
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                         android:id="@+id/geo_bg_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -879,7 +900,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/geo_satellite_row"
@@ -902,7 +923,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/expand_icon"
-                        app:tint="#7E57C2" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -929,6 +950,9 @@
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                         android:id="@+id/geo_satellite_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -947,7 +971,7 @@
             android:letterSpacing="0.08"
             android:text="@string/settings_section_msf"
             android:textAllCaps="true"
-            android:textColor="#E53935"
+            android:textColor="@color/signal_crit"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -955,10 +979,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -987,7 +1011,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/shield"
-                        app:tint="#E53935" />
+                        app:tint="@color/signal_crit" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -1014,6 +1038,9 @@
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                         android:id="@+id/msf_autostart_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -1025,7 +1052,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/msf_stop_row"
@@ -1048,7 +1075,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/restart_alt"
-                        app:tint="#E53935" />
+                        app:tint="@color/signal_crit" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -1084,7 +1111,7 @@
             android:layout_marginTop="16dp"
             android:layout_marginBottom="8dp"
             android:text="@string/settings_section_privacy"
-            android:textColor="#00897B"
+            android:textColor="@color/hud_text"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textAllCaps="true"
@@ -1094,10 +1121,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -1121,7 +1148,7 @@
                     android:background="@drawable/settings_icon_bg"
                     android:padding="10dp"
                     android:src="@drawable/visibility_off"
-                    app:tint="#00897B" />
+                    app:tint="@color/hud_text" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -1148,6 +1175,9 @@
                 </LinearLayout>
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                     android:id="@+id/hide"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -1163,7 +1193,7 @@
             android:layout_marginTop="16dp"
             android:layout_marginBottom="8dp"
             android:text="@string/settings_section_system"
-            android:textColor="#5E35B1"
+            android:textColor="@color/hud_text"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textAllCaps="true"
@@ -1173,10 +1203,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            app:cardBackgroundColor="@color/light_contrast"
+            app:cardBackgroundColor="@color/hud_surface_1"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/light_lite_contrast"
+            app:strokeColor="@color/hud_hairline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -1205,7 +1235,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/info_outlined"
-                        app:tint="@color/stryker_accent" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -1232,6 +1262,9 @@
                     </LinearLayout>
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        app:useMaterialThemeColors="false"
+                        app:thumbTint="@color/hud_switch_thumb"
+                        app:trackTint="@color/hud_switch_track"
                         android:id="@+id/promo_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -1243,7 +1276,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/debug_view"
@@ -1266,7 +1299,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/bug_report"
-                        app:tint="#5E35B1" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -1303,7 +1336,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/engine_view"
@@ -1364,7 +1397,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/unmount_view"
@@ -1387,7 +1420,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/logout"
-                        app:tint="#5E35B1" />
+                        app:tint="@color/hud_text" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -1424,7 +1457,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="72dp"
-                    android:background="@color/light_lite_contrast" />
+                    android:background="@color/hud_hairline" />
 
                 <LinearLayout
                     android:id="@+id/delete_view"
@@ -1447,7 +1480,7 @@
                         android:background="@drawable/settings_icon_bg"
                         android:padding="10dp"
                         android:src="@drawable/delete"
-                        app:tint="@color/red" />
+                        app:tint="@color/signal_crit" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -1460,7 +1493,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/settings_delete_title"
-                            android:textColor="@color/red"
+                            android:textColor="@color/signal_crit"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -1477,7 +1510,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:src="@drawable/arrow_right"
-                        app:tint="@color/red" />
+                        app:tint="@color/signal_crit" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

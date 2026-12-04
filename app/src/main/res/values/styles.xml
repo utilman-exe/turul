@@ -54,11 +54,14 @@
 
     <style name="Widget.Stryker.Switch" parent="Widget.Material3.CompoundButton.Switch">
         <item name="materialThemeOverlay">@style/ThemeOverlay.App.Switch</item>
+        <item name="thumbTint">@color/hud_switch_thumb</item>
+        <item name="trackTint">@color/hud_switch_track</item>
     </style>
 
     <style name="ThemeOverlay.App.Switch" parent="">
-        <item name="colorOnSurface">#B51565C0</item>
-        <item name="colorSecondary">@color/stryker_accent</item>
+        <item name="colorOnSurface">@color/hud_text_mute</item>
+        <item name="colorSecondary">@color/hud_accent</item>
+        <item name="colorControlActivated">@color/hud_accent</item>
     </style>
 
     <style name="ShapeAppearance.News.Image" parent="">
