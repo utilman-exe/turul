@@ -407,6 +407,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="20dp"
+        app:efab_color="@color/hud_surface_2"
         app:efab_icon="@drawable/auto_awesome"
         app:efab_iconAnimationRotationDeg="0"
         app:efab_orientation="portrait"
@@ -417,22 +418,31 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:fab_icon="@drawable/autopixie"
+        app:fab_color="@color/hud_surface_2"
         app:fab_orientation="portrait"
-        app:label_text="@string/wifi_fab_pixie" />
+        app:label_text="@string/wifi_fab_pixie"
+        app:label_backgroundColor="@color/hud_surface_2"
+        app:label_textColor="@color/hud_text" />
 
     <com.nambimobile.widgets.efab.FabOption
         android:id="@+id/fab_hs"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:fab_icon="@drawable/file"
+        app:fab_color="@color/hud_surface_2"
         app:fab_orientation="portrait"
-        app:label_text="@string/wifi_fab_hs" />
+        app:label_text="@string/wifi_fab_hs"
+        app:label_backgroundColor="@color/hud_surface_2"
+        app:label_textColor="@color/hud_text" />
 
     <com.nambimobile.widgets.efab.FabOption
         android:id="@+id/fab_deauth"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:fab_icon="@drawable/deauth"
+        app:fab_color="@color/hud_surface_2"
         app:fab_orientation="portrait"
-        app:label_text="@string/wifi_fab_deauth" />
+        app:label_text="@string/wifi_fab_deauth"
+        app:label_backgroundColor="@color/hud_surface_2"
+        app:label_textColor="@color/hud_text" />
 </com.nambimobile.widgets.efab.ExpandableFabLayout>
