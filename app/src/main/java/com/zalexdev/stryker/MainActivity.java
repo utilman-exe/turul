@@ -79,6 +79,9 @@ public class MainActivity extends AppCompatActivity {
     private static TextView logo;
     private static ImageView menu;
     private static ImageView settings;
+    private static android.content.Context appCtx;
+    private com.google.android.material.bottomnavigation.BottomNavigationView bottomNav;
+    private android.widget.ImageView appBack;
     private static int lastSelectedItemId = 0;
     private Core core;
     private static FragmentManager fragmentManager;
@@ -125,16 +128,10 @@ public class MainActivity extends AppCompatActivity {
         StrictMode.setThreadPolicy(policy);
         fragmentManager = getSupportFragmentManager();
         fragmentManager.beginTransaction().replace(R.id.flContent, new Initializing()).commit();
-        settings = findViewById(R.id.settings_icon);
-        settings.setOnClickListener(view -> {
-            Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.flContent);
-            if (currentFragment instanceof SettingsNew) {
-                if (((SettingsNew) currentFragment).popChild()) return;
-                closeSettings();
-            } else {
-                openSettings();
-            }
-        });
+        appCtx = getApplicationContext();
+        logo = findViewById(R.id.stryker_main_logo);
+        appBack = findViewById(R.id.app_back);
+        if (appBack != null) appBack.setOnClickListener(v -> onBackPressed());
 
         new Thread(this::copyAssets).start();
         if (core.getBoolean("clean_after_update")) {
@@ -144,48 +141,35 @@ public class MainActivity extends AppCompatActivity {
 
         runLaunchFlow();
 
-        DrawerLayout drawer = findViewById(R.id.drawerLayout);
+        rootlessEngine = core != null && core.isRootless();
 
-        logo = findViewById(R.id.stryker_main_logo);
-        menu = findViewById(R.id.menu_img);
-        menu.setOnClickListener(view -> {
-            if (core != null) {
-                if (core.getBoolean("nav_type")) {
-                    drawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
-                } else {
-                    drawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED);
-                    if (drawer.isDrawerOpen(GravityCompat.START)) {
-                        drawer.closeDrawer(GravityCompat.START);
-                    } else {
-                        drawer.openDrawer(GravityCompat.START);
-                    }
-                }
+        View content = findViewById(R.id.flContent);
+        if (content != null) com.zalexdev.stryker.utils.HudGridDrawable.apply(content);
+
+        bottomNav = findViewById(R.id.bottom_nav);
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_home) {
+                if (landed) receiver.changeFragment(R.id.dasboard_item);
+                if (logo != null) logo.setText("StrykerOSS");
+                updateBackAffordance();
+                return true;
+            } else if (id == R.id.nav_tools) {
+                showTools();
+                return true;
+            } else if (id == R.id.nav_shell) {
+                launchTerminal();
+                return false; // action, not a latched destination
+            } else if (id == R.id.nav_settings) {
+                showSettings();
+                return true;
             }
+            return false;
         });
 
-        View navView = findViewById(R.id.nav_view);
-        wireDrawerRows(navView, drawer);
+        getSupportFragmentManager().addOnBackStackChangedListener(this::updateBackAffordance);
 
-        View menuCloseDrawer = navView.findViewById(R.id.menu_close_drawer);
-        menuCloseDrawer.setOnClickListener(v -> {
-            if (drawer.isDrawerOpen(GravityCompat.START)) drawer.closeDrawers();
-        });
-
-        TextView arch = navView.findViewById(R.id.drawer_arch_badge);
-        if (arch != null) arch.setText("arm64");
-        engineStatusView = navView;
-        engineStatusDrawer = drawer;
-        drawer.addDrawerListener(new DrawerLayout.SimpleDrawerListener() {
-            @Override
-            public void onDrawerOpened(View drawerView) {
-                refreshEngineStatus();
-                wireDrawerRows(navView, drawer);
-            }
-        });
         refreshEngineStatus();
-
-        TextView versionTv = navView.findViewById(R.id.drawer_version);
-        if (versionTv != null) versionTv.setText("v" + BuildConfig.VERSION_NAME);
 
         if (lastSelectedItemId == 0) {
             receiver.changeFragmentQuiet(R.id.dasboard_item);
@@ -197,20 +181,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void refreshEngineStatus() {
-        View navView = engineStatusView;
-        if (navView == null || core == null) return;
-        TextView chrootStatus = navView.findViewById(R.id.drawer_chroot_status);
-        View statusDot = navView.findViewById(R.id.drawer_status_dot);
-        if (chrootStatus == null && statusDot == null) return;
+        if (core == null) return;
+        final TextView sys = findViewById(R.id.app_sysid);
         if (!com.zalexdev.stryker.engine.EngineType.isChosen(core)) {
             vmReady = false;
-            if (chrootStatus != null) chrootStatus.setText(R.string.engine_not_chosen);
-            if (statusDot != null) {
-                try {
-                    statusDot.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
-                            ContextCompat.getColor(this, R.color.status_offline)));
-                } catch (Exception ignored) {}
-            }
+            if (sys != null) sys.setText("ARM64 · NO ENGINE");
             return;
         }
         new Thread(() -> {
@@ -220,27 +195,17 @@ public class MainActivity extends AppCompatActivity {
                     com.zalexdev.stryker.engine.EngineStatus.current(core, mounted, rootless);
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
-                if (chrootStatus != null) chrootStatus.setText(es.label);
-                if (statusDot != null) {
-                    try {
-                        statusDot.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
-                                ContextCompat.getColor(this, es.colorRes)));
-                    } catch (Exception ignored) {}
-                }
-                boolean changed = vmReady != es.ready;
+                if (sys != null) sys.setText("ARM64 · " + String.valueOf(es.label).toUpperCase());
                 vmReady = es.ready;
-                if (changed && engineStatusDrawer != null) {
-                    wireDrawerRows(navView, engineStatusDrawer);
-                }
-                if (rootless && !es.ready && !engineWatchPending) {
+                if (rootless && !es.ready && !engineWatchPending && sys != null) {
                     engineWatchPending = true;
-                    navView.postDelayed(() -> {
+                    sys.postDelayed(() -> {
                         engineWatchPending = false;
                         refreshEngineStatus();
                     }, 3000);
                 }
             });
-        }, "drawer-engine-status").start();
+        }, "engine-status").start();
     }
 
     private void wireDrawerRows(View navView, DrawerLayout drawer) {
@@ -663,21 +628,46 @@ public class MainActivity extends AppCompatActivity {
         }, 0, 300);
     }
 
-    private void openSettings() {
-        settings.setImageDrawable(getDrawable(R.drawable.close));
+    private void showTools() {
+        getSupportFragmentManager().beginTransaction()
+                .setCustomAnimations(R.anim.nav_fade_enter, R.anim.nav_fade_exit)
+                .replace(R.id.flContent, new com.zalexdev.stryker.tools.ToolsFragment())
+                .commit();
+        if (logo != null) logo.setText("TOOLS");
+        updateBackAffordance();
+    }
+
+    private void launchTerminal() {
+        Intent terminal = new Intent(this, com.stryker.terminal.ui.term.NeoTermActivity.class);
+        terminal.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        terminal.putExtra(com.stryker.terminal.ui.term.NeoTermActivity.EXTRA_NEW_SESSION, true);
+        startActivity(terminal);
+    }
+
+    private void showSettings() {
         tempFragment = new TempFragment(getSupportFragmentManager().findFragmentById(R.id.flContent),
                 lastSelectedItemId != 0 ? lastSelectedItemId : R.id.dasboard_item);
         getSupportFragmentManager().beginTransaction()
                 .setCustomAnimations(R.anim.settings_open_enter, R.anim.settings_open_exit)
                 .replace(R.id.flContent, new SettingsNew())
                 .commit();
-        receiver.changeFragmentQuiet(R.id.dasboard_item);
+        if (logo != null) logo.setText("SETTINGS");
+        updateBackAffordance();
     }
 
-    private void closeSettings() {
-        settings.setImageDrawable(getDrawable(R.drawable.settings));
-        receiver.changeFragment(tempFragment != null ? tempFragment.getItemId() : R.id.dasboard_item,
-                R.anim.settings_close_enter, R.anim.settings_close_exit);
+    private void goHome() {
+        receiver.changeFragment(R.id.dasboard_item);
+        if (bottomNav != null) bottomNav.setSelectedItemId(R.id.nav_home);
+        if (logo != null) logo.setText("StrykerOSS");
+        updateBackAffordance();
+    }
+
+    private void updateBackAffordance() {
+        if (appBack == null) return;
+        Fragment cur = getSupportFragmentManager().findFragmentById(R.id.flContent);
+        boolean deep = getSupportFragmentManager().getBackStackEntryCount() > 0
+                || cur instanceof SettingsNew;
+        appBack.setVisibility(deep ? View.VISIBLE : View.GONE);
     }
 
     @Override
@@ -686,21 +676,18 @@ public class MainActivity extends AppCompatActivity {
         Fragment current = fm.findFragmentById(R.id.flContent);
         if (current instanceof SettingsNew) {
             if (((SettingsNew) current).popChild()) return;
-            closeSettings();
+            goHome();
             return;
         }
         if (fm.getBackStackEntryCount() > 0) {
             fm.popBackStack();
-        } else {
-            if (core != null && !core.getBoolean("nav_type")) {
-                DrawerLayout drawer = findViewById(R.id.drawerLayout);
-                if (drawer.isDrawerOpen(GravityCompat.START)) {
-                    drawer.closeDrawer(GravityCompat.START);
-                } else {
-                    drawer.openDrawer(GravityCompat.START);
-                }
-            }
+            return;
         }
+        if (!(current instanceof Dashboard)) {
+            goHome();
+            return;
+        }
+        super.onBackPressed();
     }
 
     private static class TempFragment {
@@ -754,15 +741,19 @@ public class MainActivity extends AppCompatActivity {
 
         @Override
         public void setToolBarMenuEnabled(boolean bool) {
-            menu.setEnabled(bool);
-            menu.setAlpha(bool ? 1f : .75f);
-            settings.setEnabled(bool);
-            settings.setAlpha(bool ? 1f : .75f);
+            if (menu != null) {
+                menu.setEnabled(bool);
+                menu.setAlpha(bool ? 1f : .75f);
+            }
+            if (settings != null) {
+                settings.setEnabled(bool);
+                settings.setAlpha(bool ? 1f : .75f);
+            }
         }
 
         @Override
         public boolean isToolBarMenuEnabled() {
-            return (menu.isEnabled() && settings.isEnabled());
+            return (menu == null || menu.isEnabled()) && (settings == null || settings.isEnabled());
         }
 
         @Override
@@ -805,32 +796,29 @@ public class MainActivity extends AppCompatActivity {
         }
 
         public void changeFragment(int itemId, int enterAnim, int exitAnim) {
-            if (rootlessEngine && settings != null) {
+            if (rootlessEngine && appCtx != null) {
                 DrawerSpec spec = DRAWER_SPECS.get(itemId);
                 String name = spec == null ? "This tool" : spec.title;
                 if (ROOT_ONLY_IDS.contains(itemId)) {
-                    android.widget.Toast.makeText(settings.getContext(),
+                    android.widget.Toast.makeText(appCtx,
                             name + " needs root hardware — unavailable on the rootless VM",
                             android.widget.Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (!vmReady && !VM_INDEPENDENT_IDS.contains(itemId)) {
-                    android.widget.Toast.makeText(settings.getContext(),
+                    android.widget.Toast.makeText(appCtx,
                             name + " needs the VM — start it from the dashboard first",
                             android.widget.Toast.LENGTH_SHORT).show();
                     return;
                 }
             }
-            if (settings != null) {
-                settings.setImageDrawable(settings.getContext().getDrawable(R.drawable.settings));
-            }
             changeFragmentQuiet(itemId);
             if (itemId == R.id.terminal_item) {
-                Intent terminal = new Intent(settings.getContext(),
+                Intent terminal = new Intent(appCtx,
                         com.stryker.terminal.ui.term.NeoTermActivity.class);
                 terminal.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 terminal.putExtra(com.stryker.terminal.ui.term.NeoTermActivity.EXTRA_NEW_SESSION, true);
-                settings.getContext().startActivity(terminal);
+                appCtx.startActivity(terminal);
                 return;
             }
             Fragment target = fragmentFor(itemId);
