@@ -48,7 +48,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class ArsenalDatabaseTab extends Fragment {
 
-    public static final String EXPLOITDB_ROOT = "/opt/exploitdb";
+    // exploitdb is installed from Kali's apt package; its database lives here.
+    public static final String EXPLOITDB_ROOT = "/usr/share/exploitdb";
 
     static final String HUB_EXPLOITS_DIR = "/sdcard/Turul/exploits";
 
@@ -105,8 +106,8 @@ public class ArsenalDatabaseTab extends Fragment {
 
     private static final String[] STAGE_TITLES = {
             "Checking dependencies",
-            "Installing git",
-            "Cloning exploit-db (~200 MB)",
+            "Updating package index",
+            "Installing exploitdb (~1 GB)",
             "Verifying installation",
             "Ready"
     };

@@ -724,9 +724,8 @@ public class Core {
             case "cameradar": return getBoolean("cameradar")
                     || guestFileExists("/usr/bin/cameradar", "/usr/local/bin/cameradar")
                     || hasBinary("cameradar");
-            case "searchsploit": return guestFileExists("/opt/exploitdb/searchsploit",
-                                       "/usr/local/bin/searchsploit")
-                    || hasBinary("searchsploit");
+            case "searchsploit": return hasBinary("searchsploit")
+                    || guestFileExists("/usr/bin/searchsploit", "/usr/local/bin/searchsploit");
             default: return false;
         }
     }
@@ -756,7 +755,8 @@ public class Core {
                 putBoolean("cameradar", false);
                 break;
             case "searchsploit":
-                guestRemove("/opt/exploitdb /usr/local/bin/searchsploit");
+                customChrootCommand(TextUtils.join("; ", Apt.env()) + "; " + Apt.remove("exploitdb"), true);
+                guestRemove("/usr/local/bin/searchsploit");
                 break;
             default:
                 return false;

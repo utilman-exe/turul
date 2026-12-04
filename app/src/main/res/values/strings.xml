@@ -338,10 +338,12 @@ manager</string>
     <string name="arsenal_db_tips_body">Words are AND-matched. Use a CVE number for a direct lookup. Add a platform (linux, windows) to narrow results.</string>
 
     <string name="arsenal_db_install_title">ExploitDB not installed</string>
-    <string name="arsenal_db_install_subtitle">Tap install to clone the searchsploit mirror</string>
+    <string name="arsenal_db_install_subtitle">Tap install to fetch the ExploitDB package (searchsploit)</string>
     <string name="arsenal_db_install_button">Install ExploitDB</string>
     <string name="arsenal_db_install_running">Installing… keep this screen open</string>
     <string name="arsenal_db_install_cloning">Cloning ExploitDB — this is the slow part</string>
+    <string name="arsenal_db_install_updating">Updating the package index</string>
+    <string name="arsenal_db_install_installing">Installing exploitdb — this is the slow part (~1 GB)</string>
     <string name="arsenal_db_install_verifying">Verifying installation</string>
     <string name="arsenal_db_install_done">Installation complete</string>
     <string name="arsenal_db_install_failed">Installation failed — check the log above</string>
