@@ -1,21 +1,30 @@
 <resources>
-    <style name="Theme.Stryker" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/stryker_accent</item>
-        <item name="colorPrimaryDark">?attr/colorSurface</item>
-        <item name="colorPrimaryVariant">@color/stryker_accent</item>
-        <item name="colorOnPrimary">@android:color/white</item>
-        <item name="colorSecondary">@color/stryker_accent</item>
-        <item name="colorSecondaryVariant">@color/stryker_accent_contrast</item>
-        <item name="colorOnSecondary">@color/stryker_accent_contrast</item>
-        <item name="android:navigationBarColor">@color/toolbar_color</item>
-        <item name="android:statusBarColor">@color/toolbar_color</item>
+    <!-- Operator HUD, dark-first. App pins night mode (StrykerApp), so values-night
+         normally wins; this day variant is kept dark too as a safety net. -->
+    <style name="Theme.Stryker" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/hud_accent</item>
+        <item name="colorPrimaryDark">@color/hud_base</item>
+        <item name="colorPrimaryVariant">@color/hud_accent</item>
+        <item name="colorOnPrimary">@color/hud_inverse_fg</item>
+        <item name="colorSecondary">@color/hud_accent</item>
+        <item name="colorSecondaryVariant">@color/hud_accent</item>
+        <item name="colorOnSecondary">@color/hud_inverse_fg</item>
+        <item name="android:colorBackground">@color/hud_base</item>
+        <item name="colorSurface">@color/hud_surface_1</item>
+        <item name="colorOnSurface">@color/hud_text</item>
+        <item name="colorSurfaceVariant">@color/hud_surface_2</item>
+        <item name="colorOnSurfaceVariant">@color/hud_text_dim</item>
+        <item name="colorOutline">@color/hud_hairline</item>
+        <item name="android:navigationBarColor">@color/hud_base</item>
+        <item name="android:statusBarColor">@color/hud_base</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="switchStyle">@style/Widget.Stryker.Switch</item>
         <item name="android:textViewStyle">@style/Widget.Stryker.TextView</item>
         <item name="android:buttonStyle">@style/Widget.Stryker.Button</item>
         <item name="materialCardViewStyle">@style/Widget.Stryker.CardView</item>
         <item name="floatingActionButtonStyle">@style/Widget.Stryker.FAB</item>
         <item name="materialAlertDialogTheme">@style/Widget.Stryker.AlertDialog</item>
-        <item name="backgroundColor">#fff</item>
+        <item name="backgroundColor">@color/hud_base</item>
     </style>
     <style name="Theme.StrykerFloatingDialog" parent="Theme.Stryker">
         <item name="android:background">@android:color/transparent</item>

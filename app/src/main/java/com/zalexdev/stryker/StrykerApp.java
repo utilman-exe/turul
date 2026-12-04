@@ -19,7 +19,14 @@ public class StrykerApp extends com.stryker.terminal.App {
     @Override
     public void onCreate() {
         super.onCreate();
+        // Operator redesign: dark-first. Pin night mode so the HUD theme always applies
+        // regardless of the device's system light/dark setting (Phase 1 ships no light variant).
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+                androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES);
         LogStore store = LogStore.init(this);
+        store.add(LogEntry.INFO, "theme", "night mode pinned: "
+                + androidx.appcompat.app.AppCompatDelegate.getDefaultNightMode()
+                + " (MODE_NIGHT_YES=2)");
         store.add(LogEntry.INFO, "session", "==== Stryker " + BuildConfig.VERSION_NAME
                 + " session start ====");
         String abi = Build.SUPPORTED_ABIS.length > 0 ? Build.SUPPORTED_ABIS[0] : "unknown";

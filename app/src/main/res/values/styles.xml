@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Widget.Stryker.CardView" parent="Widget.Material3.CardView.Filled">
-        <item name="android:backgroundTint">@color/dialog_background_color</item>
+        <item name="android:backgroundTint">@color/hud_surface_1</item>
     </style>
 
     <style name="Widget.Stryker.Button" parent="Widget.Material3.Button">
@@ -14,7 +14,7 @@
     </style>
 
     <style name="Widget.Stryker.CustomBottomSheetStyle" parent="Widget.Material3.BottomSheet.Modal">
-        <item name="backgroundTint">@color/light_contrast</item>
+        <item name="backgroundTint">@color/hud_surface_1</item>
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Stryker.BottomSheet</item>
     </style>
 
@@ -49,7 +49,7 @@
     </style>
 
     <style name="Widget.Stryker.AlertDialog" parent="@style/ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="android:background">@color/light_contrast</item>
+        <item name="android:background">@color/hud_surface_1</item>
     </style>
 
     <style name="Widget.Stryker.Switch" parent="Widget.Material3.CompoundButton.Switch">
