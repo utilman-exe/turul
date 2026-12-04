@@ -155,6 +155,51 @@ public class SettingsHomeFragment extends Fragment {
             unmountLayout.setOnClickListener(v -> confirmUnmount());
             deleteLayout.setOnClickListener(v -> confirmDelete());
         }
+
+        bindEngineRow(view.findViewById(R.id.engine_view),
+                view.findViewById(R.id.engine_state));
+    }
+
+    private void bindEngineRow(View row, android.widget.TextView state) {
+        if (row == null || state == null) return;
+        state.setText(engineLabel(com.zalexdev.stryker.engine.EngineType.active(core)));
+        row.setOnClickListener(v -> showEngineChooser());
+    }
+
+    private String engineLabel(com.zalexdev.stryker.engine.EngineType t) {
+        if (t == com.zalexdev.stryker.engine.EngineType.CHROOT) return "Kali chroot (NetHunter)";
+        if (t == com.zalexdev.stryker.engine.EngineType.UML) return "UML VM (rootless)";
+        return "Rootless VM";
+    }
+
+    private void showEngineChooser() {
+        if (getContext() == null) return;
+        boolean kaliReady = core.checkFolder(com.zalexdev.stryker.utils.Core.CHROOT_ROOT + "/usr");
+        final String[] items = {
+                "Kali chroot (NetHunter)" + (kaliReady ? "" : " — not found"),
+                "UML VM (rootless)"
+        };
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(getContext())
+                .setTitle("Backend engine")
+                .setItems(items, (d, w) -> {
+                    com.zalexdev.stryker.engine.EngineType target = (w == 0)
+                            ? com.zalexdev.stryker.engine.EngineType.CHROOT
+                            : com.zalexdev.stryker.engine.EngineType.UML;
+                    com.zalexdev.stryker.engine.EngineType.persist(core, target);
+                    restartApp();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void restartApp() {
+        if (getActivity() == null) return;
+        android.content.Intent i = new android.content.Intent(
+                requireContext(), com.zalexdev.stryker.MainActivity.class);
+        i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK
+                | android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(i);
+        requireActivity().finishAffinity();
     }
 
     private void bindWifiEngineRow(View view, boolean armed) {
