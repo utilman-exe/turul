@@ -267,6 +267,9 @@ public class AppIntroActivity extends AppCompatActivity {
     private void applyUpdateFlow() {
         EngineType target = updateTarget();
         if (target == null) return;
+        // Persist the chosen engine (incl. CHROOT) so switching away from an explicit
+        // UML/ROOTLESS choice sticks and the rootless active-flag is cleared.
+        EngineType.persist(new com.zalexdev.stryker.utils.Core(this), target);
         pages.clear();
         if (target == EngineType.CHROOT) {
             pages.add(Page.PCHECK);

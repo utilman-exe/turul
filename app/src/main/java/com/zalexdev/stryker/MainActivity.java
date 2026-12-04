@@ -116,6 +116,22 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         core = new Core(this);
+        // Debug-only engine switch (NetHunter integration PoC): `--es force_engine CHROOT|UML|ROOTLESS`
+        // persists the engine through the app's own (encrypted) prefs. Lasting product control is a
+        // Settings switch; this hook is for bring-up/testing only.
+        if (BuildConfig.DEBUG && getIntent() != null) {
+            String fe = getIntent().getStringExtra("force_engine");
+            if (fe != null) {
+                for (com.zalexdev.stryker.engine.EngineType t
+                        : com.zalexdev.stryker.engine.EngineType.values()) {
+                    if (t.name().equalsIgnoreCase(fe)) {
+                        com.zalexdev.stryker.engine.EngineType.persist(core, t);
+                        android.util.Log.i("Stryker", "force_engine -> " + t.name());
+                        break;
+                    }
+                }
+            }
+        }
         com.zalexdev.stryker.logger.LogStore.from(getApplicationContext());
         setContentView(R.layout.activity_main);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

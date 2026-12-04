@@ -154,6 +154,37 @@ public class Slide3 extends Fragment implements IntroPage {
         }
 
         new Thread(() -> {
+            // NetHunter integration (approach #1): if a valid chroot already exists at
+            // CHROOT_ROOT (e.g. Kali NetHunter), ATTACH to it instead of downloading
+            // Stryker's own. Do not clear/wipe — NetHunter owns these files.
+            if (core.checkFolder(Core.CHROOT_ROOT + "/usr")) {
+                log(LogLevel.STEP, "Existing chroot found at " + Core.CHROOT_ROOT + " — attaching");
+                markStage(InstallStage.PREPARING, RowState.DONE);
+                markStage(InstallStage.DOWNLOADING, RowState.DONE);
+                markStage(InstallStage.UNPACKING, RowState.DONE);
+                markStage(InstallStage.MOUNTING, RowState.ACTIVE);
+                boolean mounted = core.mountCore();
+                markStage(InstallStage.MOUNTING, mounted ? RowState.DONE : RowState.FAILED);
+                log(mounted ? LogLevel.SUCCESS : LogLevel.WARN,
+                        mounted ? "Chroot mounted" : "Could not confirm mounts — continuing");
+                markStage(InstallStage.DEPLOYING_EXPLOITS, RowState.ACTIVE);
+                log(LogLevel.STEP, "Deploying Stryker payload (/CORE, /exploits)");
+                if (GuestCore.ensure(core)) {
+                    log(LogLevel.SUCCESS, "Stryker payload unpacked");
+                } else {
+                    log(LogLevel.WARN, "Stryker payload did not verify — /CORE tools may be missing");
+                }
+                markStage(InstallStage.DEPLOYING_EXPLOITS, RowState.DONE);
+                markStage(InstallStage.FINALIZING, RowState.DONE);
+                markStage(InstallStage.DONE, RowState.DONE);
+                setStatus(StatusKind.SUCCESS, "Kali chroot", "Attached — moving on...");
+                log(LogLevel.SUCCESS, "Attached to existing chroot");
+                runOnUi(() -> {
+                    progress.setVisibility(View.INVISIBLE);
+                    core.moveNext(mPager);
+                });
+                return;
+            }
             markStage(InstallStage.PREPARING, RowState.ACTIVE);
             log(LogLevel.STEP, "Preparing storage layout");
             if (!clear()) {
